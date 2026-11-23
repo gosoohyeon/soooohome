@@ -1,0 +1,1531 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>맞춤형 1주일 한식 식단표 생성기</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- 로컬 메뉴 데이터 로드 (같은 폴더의 menu-data.js) -->
+  <script src="menu-data.js"></script>
+  <style>
+    :root {
+      --bg-page: #F8FAFC;
+      --bg-card: #FFFFFF;
+      --accent: #16A34A;
+      --warn: #D97706;
+      --danger: #DC2626;
+    }
+
+    html, body {
+      font-size: 14px;
+      background-color: var(--bg-page);
+      color: #0F172A;
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", "Malgun Gothic", sans-serif;
+    }
+
+    body.modal-open {
+      overflow: hidden;
+    }
+
+    .touch-btn {
+      min-height: 36px;
+    }
+
+    @media (max-width: 1023px) {
+      .touch-btn {
+        min-height: 42px;
+      }
+    }
+
+    #toast-container {
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    /* A4 가로 인쇄 최적화 */
+    @page {
+      size: A4 landscape;
+      margin: 10mm;
+    }
+
+    @media print {
+      * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+
+      body {
+        background: #FFFFFF !important;
+        font-size: 10px !important;
+        color: #111827 !important;
+      }
+
+      .no-print {
+        display: none !important;
+      }
+
+      .print-only {
+        display: block !important;
+      }
+
+      #desktop-grid-wrapper {
+        display: block !important;
+      }
+
+      #mobile-view-wrapper {
+        display: none !important;
+      }
+
+      #weekly-grid {
+        display: grid !important;
+        grid-template-columns: repeat(7, minmax(0, 1fr)) !important;
+        gap: 6px !important;
+      }
+
+      .day-column {
+        border: 1px solid #CBD5E1 !important;
+        border-radius: 6px !important;
+        box-shadow: none !important;
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+
+      .meal-card {
+        padding: 5px !important;
+        box-shadow: none !important;
+        border-bottom: 1px solid #E2E8F0 !important;
+      }
+
+      .meal-item-btn {
+        padding: 1px 2px !important;
+        min-height: auto !important;
+      }
+
+      footer {
+        margin-top: 8px !important;
+        padding: 6px 0 0 0 !important;
+        border-top: 1px solid #CBD5E1 !important;
+        font-size: 9px !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- 인쇄 전용 헤더 -->
+  <div class="print-only hidden mb-3 pb-2 border-b-2 border-green-600">
+    <div class="flex items-end justify-between">
+      <h1 id="print-title" class="text-lg font-bold text-slate-900">[일반 5대 영양소 균형 1주일 식단표]</h1>
+      <span id="print-meta" class="text-xs text-slate-600"></span>
+    </div>
+  </div>
+
+  <!-- 상단 헤더 & 컨트롤 (화면용) -->
+  <header class="no-print bg-white/95 backdrop-blur-xs border-b border-slate-200/90 sticky top-0 z-30 shadow-2xs">
+    <div class="max-w-[1600px] mx-auto px-3 py-2.5">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-2">
+        <div class="flex items-center gap-2">
+          <span class="inline-flex items-center justify-center w-7 h-7 rounded-lg bg-green-600 text-white font-bold text-xs shrink-0 shadow-2xs">식</span>
+          <h1 class="text-lg font-bold text-slate-900 tracking-tight">맞춤형 1주일 한식 식단표</h1>
+          <span id="total-db-badge" class="text-[11px] font-semibold px-2 py-0.5 rounded-md bg-slate-100 text-slate-600">DB 0종</span>
+        </div>
+
+        <!-- 주요 액션 버튼 -->
+        <div class="flex flex-wrap items-center gap-1.5">
+          <div class="inline-flex rounded-lg border border-slate-200 bg-slate-50 p-0.5" role="group" aria-label="끼니 모드 선택">
+            <button id="btn-mode-3" type="button" onclick="App.setMealMode(3)" class="px-2.5 py-1 text-xs font-semibold rounded-md transition bg-green-600 text-white">
+              1일 3끼
+            </button>
+            <button id="btn-mode-2" type="button" onclick="App.setMealMode(2)" class="px-2.5 py-1 text-xs font-medium rounded-md transition text-slate-600 hover:text-slate-900">
+              1일 2끼
+            </button>
+          </div>
+
+          <button type="button" onclick="App.regeneratePlan()" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-green-600 hover:bg-green-700 text-white font-semibold text-xs transition shadow-2xs">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+            식단 다시 생성
+          </button>
+
+          <button type="button" onclick="App.openShoppingModal()" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-900 text-white font-semibold text-xs transition shadow-2xs">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
+            장보기 리스트
+          </button>
+
+          <button type="button" onclick="window.print()" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 font-semibold text-xs transition">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
+            A4 인쇄
+          </button>
+        </div>
+      </div>
+
+      <!-- 카테고리 다중선택 필터 바 -->
+      <div class="mt-2 pt-2 border-t border-slate-100 flex flex-col md:flex-row md:items-center md:justify-between gap-2">
+        <div id="category-chips" class="flex flex-wrap items-center gap-1.5" role="group" aria-label="건강 및 대상별 카테고리 선택"></div>
+        <div class="flex items-center gap-1.5 shrink-0">
+          <span id="selected-count-badge" class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-700">
+            적용 조건 0개
+          </span>
+          <button type="button" onclick="App.resetCategories()" class="px-2.5 py-1 rounded-lg border border-slate-300 bg-white hover:bg-slate-100 text-slate-700 text-xs font-medium transition">
+            선택 초기화
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- 메인 콘텐츠 -->
+  <main class="flex-1 max-w-[1600px] w-full mx-auto px-3 py-3 space-y-2.5">
+    <section id="status-banners" class="no-print space-y-2"></section>
+
+    <!-- 모바일 전용 요일 탭 & 카드 뷰 -->
+    <section id="mobile-view-wrapper" class="lg:hidden space-y-3">
+      <div id="mobile-day-tabs" class="grid grid-cols-7 gap-1 bg-white p-1.5 rounded-xl border border-slate-200 shadow-2xs"></div>
+      <div id="mobile-day-content"></div>
+    </section>
+
+    <!-- 데스크톱 7열 그리드 뷰 (인쇄 시 강제 표시) -->
+    <section id="desktop-grid-wrapper" class="hidden lg:block">
+      <div id="weekly-grid" class="grid grid-cols-7 gap-2.5 items-stretch"></div>
+    </section>
+  </main>
+
+  <!-- 하단 고정 면책 푸터 -->
+  <footer class="bg-white border-t border-slate-200 mt-auto">
+    <div class="max-w-[1600px] mx-auto px-3 py-3 text-xs text-slate-500 leading-relaxed">
+      본 식단표 및 영양 정보는 일반적인 식사 관리 기준을 바탕으로 제공되며, 개인별 질환 상태에 따른 전문의의 의학적 진단이나 처방, 임상영양사의 개별 상담을 대체하지 않습니다.
+    </div>
+  </footer>
+
+  <!-- 메뉴 상세 모달 (레시피 & 영양정보) -->
+  <div id="recipe-modal" class="no-print fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 p-3 sm:p-5" role="dialog" aria-modal="true" aria-labelledby="recipe-modal-title">
+    <div class="bg-white rounded-2xl shadow-2xl w-full max-w-2xl max-h-[90vh] flex flex-col overflow-hidden">
+      <div class="flex items-start justify-between gap-3 px-5 py-4 border-b border-slate-200 bg-slate-50">
+        <div id="recipe-modal-header-content" class="space-y-1.5"></div>
+        <button type="button" onclick="App.closeRecipeModal()" class="touch-btn w-10 h-10 inline-flex items-center justify-center rounded-xl text-slate-500 hover:bg-slate-200 hover:text-slate-900 transition shrink-0" aria-label="모달 닫기">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div id="recipe-modal-body" class="p-5 overflow-y-auto space-y-5"></div>
+    </div>
+  </div>
+
+  <!-- 주간 장보기 리스트 모달 -->
+  <div id="shopping-modal" class="no-print fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 p-3 sm:p-5" role="dialog" aria-modal="true" aria-labelledby="shopping-modal-title">
+    <div class="bg-white rounded-2xl shadow-2xl w-full max-w-2xl max-h-[90vh] flex flex-col overflow-hidden">
+      <div class="flex items-center justify-between gap-3 px-5 py-4 border-b border-slate-200 bg-slate-50 shrink-0">
+        <div>
+          <h2 id="shopping-modal-title" class="text-lg font-bold text-slate-900">주간 장보기 리스트</h2>
+          <p id="shopping-modal-subtitle" class="text-xs text-slate-500 mt-0.5"></p>
+        </div>
+        <button type="button" onclick="App.closeShoppingModal()" class="touch-btn w-10 h-10 inline-flex items-center justify-center rounded-xl text-slate-500 hover:bg-slate-200 hover:text-slate-900 transition shrink-0" aria-label="모달 닫기">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <div class="px-5 py-3 border-b border-slate-200 bg-white flex flex-wrap items-center justify-between gap-3 shrink-0">
+        <div class="flex items-center gap-2">
+          <span class="text-sm font-semibold text-slate-700">인분 기준:</span>
+          <div id="shopping-servings-group" class="inline-flex rounded-lg border border-slate-200 p-0.5 bg-slate-50"></div>
+        </div>
+        <div class="flex items-center gap-1.5">
+          <button id="btn-select-all-checked" type="button" onclick="App.selectAllCheckedItems()" class="px-3 py-1.5 text-xs font-semibold rounded-lg border border-green-600 bg-green-50 hover:bg-green-100 text-green-700 transition">
+            전체 선택
+          </button>
+          <button id="btn-clear-checked" type="button" onclick="App.clearCheckedItems()" class="px-3 py-1.5 text-xs font-semibold rounded-lg border border-slate-300 bg-white hover:bg-slate-100 text-slate-700 transition">
+            체크 전체 해제
+          </button>
+        </div>
+      </div>
+
+      <div id="shopping-modal-body" class="p-5 overflow-y-auto flex-1 space-y-5"></div>
+
+      <div class="px-5 py-3.5 border-t border-slate-200 bg-slate-50 shrink-0 space-y-3 shadow-[0_-4px_12px_rgba(15,23,42,0.06)]">
+        <div class="space-y-1.5">
+          <div class="flex items-center justify-between">
+            <span id="checked-summary-title" class="text-xs font-bold text-slate-800">체크한 재료 (0종)</span>
+            <span class="text-[11px] text-slate-500">체크한 항목만 아래 버튼으로 복사됩니다</span>
+          </div>
+          <div id="checked-items-preview" class="min-h-[44px] max-h-28 overflow-y-auto p-2.5 rounded-xl bg-white border border-slate-200 flex flex-wrap gap-1.5 items-center"></div>
+        </div>
+
+        <button type="button" onclick="App.copyCheckedShoppingText()" class="touch-btn w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-green-600 hover:bg-green-700 text-white font-bold text-sm transition shadow-sm">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3"/></svg>
+          텍스트 복사하기
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 토스트 알림 -->
+  <div id="toast-container" class="no-print fixed bottom-5 left-1/2 -translate-x-1/2 z-[60] pointer-events-none opacity-0 translate-y-2 max-w-md w-[calc(100%-2rem)]">
+    <div id="toast-box" class="bg-slate-900 text-white text-sm font-medium px-4 py-3 rounded-xl shadow-lg text-center leading-snug"></div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. 카테고리 규칙 및 기준 상수 정의
+    // =========================================================================
+    const ALL_CATEGORIES = ["유아식", "저염식", "고혈압", "고지혈증", "당뇨", "통풍"];
+
+    const CATEGORY_META = {
+      "유아식": {
+        desc: "저자극·저염(1끼 나트륨 350mg 이하)·알레르기 표기",
+        maxSodiumPerMeal: 350,
+        maxFatPerMeal: null,
+        excludes: "매운 양념, 질긴 재료, 튀김, 과도한 당·염분"
+      },
+      "저염식": {
+        desc: "1일 나트륨 2,000mg 미만(1끼 650mg 이하)",
+        maxSodiumPerMeal: 650,
+        maxFatPerMeal: null,
+        excludes: "염장류(젓갈·장아찌·김치), 가공육"
+      },
+      "고혈압": {
+        desc: "DASH 기반 저나트륨(1끼 550mg 이하)·고칼륨/칼슘/마그네슘",
+        maxSodiumPerMeal: 550,
+        maxFatPerMeal: null,
+        excludes: "기름진 적색육, 염장식품, 튀김"
+      },
+      "고지혈증": {
+        desc: "포화지방·콜레스테롤 제한(1끼 지방 8g 이하 권장)",
+        maxSodiumPerMeal: null,
+        maxFatPerMeal: 8,
+        excludes: "기름진 육류, 내장, 버터, 마요네즈, 튀김"
+      },
+      "당뇨": {
+        desc: "저GI 복합 탄수화물·단순당 배제·식이섬유 강화",
+        maxSodiumPerMeal: null,
+        maxFatPerMeal: null,
+        excludes: "설탕·물엿, 떡, 당면, 감자, 고구마"
+      },
+      "통풍": {
+        desc: "저퓨린 식단·요산 배출 돕는 채소·해조류·난류/식물성 단백질",
+        maxSodiumPerMeal: null,
+        maxFatPerMeal: null,
+        excludes: "육류 내장, 진한 고기 육수, 등푸른생선, 갑각류·조개류"
+      }
+    };
+
+    const STAPLE_RICE_DB = {
+      "진밥": { name: "진밥", calories: 210, carbs: 46, protein: 4.0, fat: 0.4, sodium: 5, vitamins: ["비타민B1"], minerals: ["마그네슘"] },
+      "연두부채소밥": { name: "연두부채소밥", calories: 225, carbs: 42, protein: 7.5, fat: 2.0, sodium: 15, vitamins: ["비타민A", "비타민B1"], minerals: ["칼슘", "칼륨"] },
+      "부드러운 귀리진밥": { name: "부드러운 귀리진밥", calories: 220, carbs: 41, protein: 6.2, fat: 1.6, sodium: 8, vitamins: ["비타민B1"], minerals: ["마그네슘", "철분"] },
+      "귀리잡곡밥": { name: "귀리잡곡밥", calories: 245, carbs: 48, protein: 7.2, fat: 1.8, sodium: 10, vitamins: ["비타민B1", "비타민E"], minerals: ["마그네슘", "칼륨", "철분"] },
+      "현미곤약밥": { name: "현미곤약밥", calories: 195, carbs: 40, protein: 5.0, fat: 1.2, sodium: 10, vitamins: ["비타민B1"], minerals: ["마그네슘", "칼륨"] },
+      "현미·보리 통곡물밥": { name: "현미·보리 통곡물밥", calories: 250, carbs: 50, protein: 6.5, fat: 1.4, sodium: 8, vitamins: ["비타민B1", "비타민B6"], minerals: ["마그네슘", "칼륨"] },
+      "백미·보리 혼합밥": { name: "백미·보리 혼합밥", calories: 255, carbs: 54, protein: 5.2, fat: 0.7, sodium: 5, vitamins: ["비타민B1"], minerals: ["마그네슘"] },
+      "잡곡밥": { name: "잡곡밥", calories: 260, carbs: 53, protein: 6.0, fat: 1.0, sodium: 6, vitamins: ["비타민B1"], minerals: ["마그네슘", "철분"] },
+      "백미밥": { name: "백미밥", calories: 270, carbs: 59, protein: 4.8, fat: 0.5, sodium: 5, vitamins: ["비타민B1"], minerals: ["인"] }
+    };
+
+    const DAYS = ["월", "화", "수", "목", "금", "토", "일"];
+    const DISH_TYPE_LABELS = { main: "메인반찬", side: "반찬", soup: "국" };
+
+    // =========================================================================
+    // 2. 외부 menu-data.js 조회 및 검증 서비스 계층
+    // =========================================================================
+    const MenuService = {
+      isDataLoaded() {
+        return Array.isArray(window.MENU_DATA) && window.MENU_DATA.length > 0;
+      },
+
+      getAllMenus() {
+        return Array.isArray(window.MENU_DATA) ? window.MENU_DATA : [];
+      },
+
+      validateData() {
+        const list = this.getAllMenus();
+        const seen = new Set();
+        const duplicates = [];
+        list.forEach((item) => {
+          if (seen.has(item.id)) duplicates.push(item.id);
+          seen.add(item.id);
+        });
+        if (duplicates.length > 0) {
+          console.warn("[menu-data.js] 중복된 메뉴 ID 발견:", duplicates);
+        }
+        return { loaded: this.isDataLoaded(), count: list.length, duplicates };
+      },
+
+      getMenuById(id) {
+        return this.getAllMenus().find((m) => m.id === id) || null;
+      },
+
+      filterMenus(selectedCategories) {
+        const all = this.getAllMenus();
+        if (!selectedCategories || selectedCategories.length === 0) {
+          return [...all];
+        }
+        return all.filter((menu) =>
+          selectedCategories.every((cat) => (menu.categories || []).includes(cat))
+        );
+      },
+
+      getPoolsByType(selectedCategories) {
+        const filtered = this.filterMenus(selectedCategories);
+        return {
+          main: filtered.filter((m) => m.dishType === "main"),
+          side: filtered.filter((m) => m.dishType === "side"),
+          soup: filtered.filter((m) => m.dishType === "soup")
+        };
+      },
+
+      getStrictLimits(selectedCategories) {
+        let maxSodium = null;
+        let maxFat = null;
+        const excludes = [];
+
+        selectedCategories.forEach((cat) => {
+          const meta = CATEGORY_META[cat];
+          if (!meta) return;
+          if (meta.maxSodiumPerMeal !== null) {
+            maxSodium = maxSodium === null ? meta.maxSodiumPerMeal : Math.min(maxSodium, meta.maxSodiumPerMeal);
+          }
+          if (meta.maxFatPerMeal !== null) {
+            maxFat = maxFat === null ? meta.maxFatPerMeal : Math.min(maxFat, meta.maxFatPerMeal);
+          }
+          excludes.push(`${cat}: ${meta.excludes}`);
+        });
+
+        return { maxSodium, maxFat, excludes };
+      },
+
+      getStapleRicePool(selectedCategories) {
+        const has = (c) => selectedCategories.includes(c);
+        if (has("유아식")) {
+          if (has("당뇨")) return ["부드러운 귀리진밥"];
+          return ["진밥", "연두부채소밥"];
+        }
+        if (has("당뇨")) return ["귀리잡곡밥", "현미곤약밥"];
+        if (has("고지혈증") || has("고혈압")) return ["현미·보리 통곡물밥"];
+        if (has("통풍") || has("저염식")) return ["백미·보리 혼합밥"];
+        return ["잡곡밥", "백미밥"];
+      },
+
+      generateWeeklyPlan(selectedCategories, mealMode) {
+        const pools = this.getPoolsByType(selectedCategories);
+        const riceOptions = this.getStapleRicePool(selectedCategories);
+        const mealNames = mealMode === 2 ? ["점심", "저녁"] : ["아침", "점심", "저녁"];
+
+        const fallbackStatus = {
+          lowPoolTypes: [],
+          emptyTypes: []
+        };
+
+        ["main", "side", "soup"].forEach((type) => {
+          const len = pools[type].length;
+          if (len === 0) fallbackStatus.emptyTypes.push(DISH_TYPE_LABELS[type]);
+          else if (len < 7) fallbackStatus.lowPoolTypes.push(`${DISH_TYPE_LABELS[type]}(${len}종)`);
+        });
+
+        const shuffle = (arr) => {
+          const copy = [...arr];
+          for (let i = copy.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [copy[i], copy[j]] = [copy[j], copy[i]];
+          }
+          return copy;
+        };
+
+        const queues = {
+          main: shuffle(pools.main),
+          side: shuffle(pools.side),
+          soup: shuffle(pools.soup)
+        };
+
+        const pickMenu = (type, excludeIds) => {
+          const pool = pools[type];
+          if (pool.length === 0) return null;
+
+          const candidates = pool.filter((m) => !excludeIds.has(m.id));
+          if (candidates.length > 0) {
+            const fromQueue = queues[type].find((m) => !excludeIds.has(m.id));
+            if (fromQueue) {
+              queues[type] = queues[type].filter((m) => m.id !== fromQueue.id);
+              if (queues[type].length === 0) queues[type] = shuffle(pool);
+              return fromQueue;
+            }
+            return candidates[Math.floor(Math.random() * candidates.length)];
+          }
+
+          if (queues[type].length === 0) queues[type] = shuffle(pool);
+          return queues[type].shift();
+        };
+
+        const plan = [];
+        let prevDayMainIds = new Set();
+        let prevDaySoupIds = new Set();
+
+        for (let d = 0; d < 7; d++) {
+          const dayUsedMain = new Set();
+          const dayUsedSide = new Set();
+          const dayUsedSoup = new Set();
+          const meals = [];
+
+          for (let mIdx = 0; mIdx < mealNames.length; mIdx++) {
+            const riceName = riceOptions[(d + mIdx) % riceOptions.length];
+            const rice = STAPLE_RICE_DB[riceName];
+
+            const mainExclude = new Set([...dayUsedMain, ...prevDayMainIds]);
+            const soupExclude = new Set([...dayUsedSoup, ...prevDaySoupIds]);
+
+            let main = pickMenu("main", mainExclude);
+            if (!main && pools.main.length > 0) main = pickMenu("main", dayUsedMain);
+
+            const side = pickMenu("side", dayUsedSide);
+
+            let soup = pickMenu("soup", soupExclude);
+            if (!soup && pools.soup.length > 0) soup = pickMenu("soup", dayUsedSoup);
+
+            if (main) dayUsedMain.add(main.id);
+            if (side) dayUsedSide.add(side.id);
+            if (soup) dayUsedSoup.add(soup.id);
+
+            meals.push({
+              mealName: mealNames[mIdx],
+              rice,
+              main,
+              side,
+              soup
+            });
+          }
+
+          prevDayMainIds = dayUsedMain;
+          prevDaySoupIds = dayUsedSoup;
+
+          plan.push({
+            dayIndex: d,
+            dayName: DAYS[d],
+            meals
+          });
+        }
+
+        return { plan, pools, fallbackStatus };
+      },
+
+      calcMealSummary(meal) {
+        const items = [meal.main, meal.side, meal.soup].filter(Boolean);
+        const total = {
+          calories: meal.rice.calories,
+          carbs: meal.rice.carbs,
+          protein: meal.rice.protein,
+          fat: meal.rice.fat,
+          sodium: meal.rice.sodium,
+          vitamins: new Set(meal.rice.vitamins || []),
+          minerals: new Set(meal.rice.minerals || [])
+        };
+
+        items.forEach((item) => {
+          total.calories += item.nutrients.calories;
+          total.carbs += item.nutrients.carbs;
+          total.protein += item.nutrients.protein;
+          total.fat += item.nutrients.fat;
+          total.sodium += item.nutrients.sodium;
+          (item.nutrients.vitamins || []).forEach((v) => total.vitamins.add(v));
+          (item.nutrients.minerals || []).forEach((m) => total.minerals.add(m));
+        });
+
+        const balance = {
+          carbs: total.carbs >= 35,
+          protein: total.protein >= 12,
+          fat: total.fat >= 3,
+          vitamins: total.vitamins.size >= 2,
+          minerals: total.minerals.size >= 2
+        };
+        const metCount = Object.values(balance).filter(Boolean).length;
+
+        return {
+          calories: Math.round(total.calories),
+          carbs: Number(total.carbs.toFixed(1)),
+          protein: Number(total.protein.toFixed(1)),
+          fat: Number(total.fat.toFixed(1)),
+          sodium: Math.round(total.sodium),
+          balance,
+          balancePercent: Math.round((metCount / 5) * 100)
+        };
+      },
+
+      aggregateIngredients(weeklyPlan) {
+        const map = new Map();
+
+        weeklyPlan.forEach((day) => {
+          day.meals.forEach((meal) => {
+            [meal.main, meal.side, meal.soup].filter(Boolean).forEach((menu) => {
+              menu.ingredients.forEach((ing) => {
+                const key = `${ing.name}__${ing.unit}`;
+                if (!map.has(key)) {
+                  map.set(key, {
+                    key,
+                    name: ing.name,
+                    unit: ing.unit,
+                    amount: 0,
+                    martCategory: ing.martCategory || "기타"
+                  });
+                }
+                map.get(key).amount += Number(ing.amount);
+              });
+            });
+          });
+        });
+
+        const grouped = {};
+        const order = ["채소류", "육류/어류", "두부/난류", "해조류/버섯", "양념/오일", "기타"];
+
+        Array.from(map.values()).forEach((item) => {
+          const cat = item.martCategory;
+          if (!grouped[cat]) grouped[cat] = [];
+          grouped[cat].push(item);
+        });
+
+        const sortedGrouped = [];
+        order.forEach((cat) => {
+          if (grouped[cat] && grouped[cat].length > 0) {
+            grouped[cat].sort((a, b) => a.name.localeCompare(b.name, "ko"));
+            sortedGrouped.push({ category: cat, items: grouped[cat] });
+            delete grouped[cat];
+          }
+        });
+        Object.keys(grouped).forEach((cat) => {
+          grouped[cat].sort((a, b) => a.name.localeCompare(b.name, "ko"));
+          sortedGrouped.push({ category: cat, items: grouped[cat] });
+        });
+
+        return sortedGrouped;
+      }
+    };
+
+    // =========================================================================
+    // 3. 유틸리티 함수
+    // =========================================================================
+    function formatNumber(val) {
+      const rounded = Math.round(val * 10) / 10;
+      return Number.isInteger(rounded) ? String(rounded) : rounded.toFixed(1);
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    async function copyTextWithFallback(text) {
+      if (navigator.clipboard && window.isSecureContext) {
+        try {
+          await navigator.clipboard.writeText(text);
+          return true;
+        } catch (e) {
+          // fallback below
+        }
+      }
+      const textarea = document.createElement("textarea");
+      textarea.value = text;
+      textarea.style.position = "fixed";
+      textarea.style.left = "-9999px";
+      textarea.style.top = "0";
+      document.body.appendChild(textarea);
+      textarea.focus();
+      textarea.select();
+      let success = false;
+      try {
+        success = document.execCommand("copy");
+      } catch (e) {
+        success = false;
+      }
+      document.body.removeChild(textarea);
+      return success;
+    }
+
+    // =========================================================================
+    // 4. UI 애플리케이션 컨트롤러
+    // =========================================================================
+    const App = {
+      state: {
+        selectedCategories: [],
+        mealMode: 3,
+        activeMobileDay: 0,
+        plan: [],
+        pools: { main: [], side: [], soup: [] },
+        fallbackStatus: { lowPoolTypes: [], emptyTypes: [] },
+        dataValidation: { loaded: false, count: 0, duplicates: [] },
+        activeRecipeMenuId: null,
+        recipeServings: 1,
+        shoppingServings: 1,
+        checkedItems: new Set(),
+        toastTimer: null
+      },
+
+      init() {
+        this.state.dataValidation = MenuService.validateData();
+        document.getElementById("total-db-badge").textContent = `DB ${this.state.dataValidation.count}종`;
+        this.bindGlobalEvents();
+        this.regeneratePlan();
+      },
+
+      bindGlobalEvents() {
+        document.addEventListener("keydown", (e) => {
+          if (e.key === "Escape") {
+            if (!document.getElementById("recipe-modal").classList.contains("hidden")) {
+              this.closeRecipeModal();
+            } else if (!document.getElementById("shopping-modal").classList.contains("hidden")) {
+              this.closeShoppingModal();
+            }
+          }
+        });
+
+        document.getElementById("recipe-modal").addEventListener("click", (e) => {
+          if (e.target.id === "recipe-modal") this.closeRecipeModal();
+        });
+
+        document.getElementById("shopping-modal").addEventListener("click", (e) => {
+          if (e.target.id === "shopping-modal") this.closeShoppingModal();
+        });
+      },
+
+      showToast(message, isError = false) {
+        const container = document.getElementById("toast-container");
+        const box = document.getElementById("toast-box");
+        box.textContent = message;
+        box.className = isError
+          ? "bg-red-600 text-white text-sm font-medium px-4 py-3 rounded-xl shadow-lg text-center leading-snug"
+          : "bg-slate-900 text-white text-sm font-medium px-4 py-3 rounded-xl shadow-lg text-center leading-snug";
+
+        container.classList.remove("opacity-0", "translate-y-2");
+        container.classList.add("opacity-100", "translate-y-0");
+
+        if (this.state.toastTimer) clearTimeout(this.state.toastTimer);
+        this.state.toastTimer = setTimeout(() => {
+          container.classList.remove("opacity-100", "translate-y-0");
+          container.classList.add("opacity-0", "translate-y-2");
+        }, 3200);
+      },
+
+      toggleCategory(cat) {
+        const idx = this.state.selectedCategories.indexOf(cat);
+        if (idx >= 0) {
+          this.state.selectedCategories.splice(idx, 1);
+        } else {
+          this.state.selectedCategories.push(cat);
+        }
+        this.state.checkedItems.clear();
+        this.regeneratePlan();
+      },
+
+      resetCategories() {
+        this.state.selectedCategories = [];
+        this.state.checkedItems.clear();
+        this.regeneratePlan();
+        this.showToast("선택된 조건이 초기화되어 일반 5대 영양소 균형식으로 편성되었습니다.");
+      },
+
+      setMealMode(mode) {
+        if (this.state.mealMode === mode) return;
+        this.state.mealMode = mode;
+        this.state.checkedItems.clear();
+        this.regeneratePlan();
+      },
+
+      setActiveMobileDay(dayIdx) {
+        this.state.activeMobileDay = dayIdx;
+        this.renderMobileView();
+      },
+
+      regeneratePlan() {
+        const result = MenuService.generateWeeklyPlan(this.state.selectedCategories, this.state.mealMode);
+        this.state.plan = result.plan;
+        this.state.pools = result.pools;
+        this.state.fallbackStatus = result.fallbackStatus;
+        this.state.checkedItems.clear();
+        this.renderAll();
+      },
+
+      swapMeal(dayIdx, mealIdx) {
+        const day = this.state.plan[dayIdx];
+        const meal = day.meals[mealIdx];
+        const pools = this.state.pools;
+
+        const canSwapType = (type) => {
+          const current = meal[type];
+          return pools[type].filter((m) => !current || m.id !== current.id);
+        };
+
+        const otherDayIds = (type) => {
+          const ids = new Set();
+          day.meals.forEach((m, i) => {
+            if (i !== mealIdx && m[type]) ids.add(m[type].id);
+          });
+          return ids;
+        };
+
+        let swappedAny = false;
+        ["main", "side", "soup"].forEach((type) => {
+          const alternatives = canSwapType(type);
+          if (alternatives.length === 0) return;
+
+          const usedToday = otherDayIds(type);
+          const preferred = alternatives.filter((m) => !usedToday.has(m.id));
+          const list = preferred.length > 0 ? preferred : alternatives;
+          meal[type] = list[Math.floor(Math.random() * list.length)];
+          swappedAny = true;
+        });
+
+        if (swappedAny) {
+          this.state.checkedItems.clear();
+          this.renderWeeklyGrid();
+          this.renderMobileView();
+          this.showToast(`${day.dayName}요일 ${meal.mealName} 메뉴가 교체되었습니다.`);
+        }
+      },
+
+      canSwapMeal(meal) {
+        const pools = this.state.pools;
+        return ["main", "side", "soup"].some((type) => {
+          const current = meal[type];
+          return pools[type].some((m) => !current || m.id !== current.id);
+        });
+      },
+
+      renderAll() {
+        this.renderHeaderControls();
+        this.renderStatusBanners();
+        this.renderWeeklyGrid();
+        this.renderMobileView();
+        this.updatePrintHeader();
+      },
+
+      renderHeaderControls() {
+        const btn3 = document.getElementById("btn-mode-3");
+        const btn2 = document.getElementById("btn-mode-2");
+        if (this.state.mealMode === 3) {
+          btn3.className = "px-2.5 py-1 text-xs font-semibold rounded-md transition bg-green-600 text-white";
+          btn2.className = "px-2.5 py-1 text-xs font-medium rounded-md transition text-slate-600 hover:text-slate-900";
+        } else {
+          btn2.className = "px-2.5 py-1 text-xs font-semibold rounded-md transition bg-green-600 text-white";
+          btn3.className = "px-2.5 py-1 text-xs font-medium rounded-md transition text-slate-600 hover:text-slate-900";
+        }
+
+        const container = document.getElementById("category-chips");
+        container.innerHTML = ALL_CATEGORIES.map((cat) => {
+          const selected = this.state.selectedCategories.includes(cat);
+          const activeClasses = selected
+            ? "bg-green-600 text-white border-green-600 shadow-2xs"
+            : "bg-white text-slate-700 border-slate-300 hover:border-green-500 hover:bg-green-50";
+          const checkIcon = selected
+            ? `<svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>`
+            : `<span class="w-3.5 h-3.5 rounded border border-slate-300 bg-slate-50 shrink-0 inline-block"></span>`;
+          return `
+            <button type="button" onclick="App.toggleCategory('${cat}')" aria-pressed="${selected}"
+              class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border text-xs font-semibold transition ${activeClasses}">
+              ${checkIcon}
+              <span>${cat}</span>
+            </button>
+          `;
+        }).join("");
+
+        const badge = document.getElementById("selected-count-badge");
+        const count = this.state.selectedCategories.length;
+        badge.textContent = `적용 조건 ${count}개`;
+        badge.className = count > 0
+          ? "inline-flex items-center px-2.5 py-1 rounded-full text-xs font-bold bg-green-100 text-green-800"
+          : "inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-700";
+      },
+
+      renderStatusBanners() {
+        const container = document.getElementById("status-banners");
+        const selected = this.state.selectedCategories;
+        const limits = MenuService.getStrictLimits(selected);
+        const riceList = MenuService.getStapleRicePool(selected).join(" / ");
+        const { lowPoolTypes, emptyTypes } = this.state.fallbackStatus;
+        const { loaded, duplicates } = this.state.dataValidation;
+
+        let html = "";
+
+        // menu-data.js 로드 실패 또는 문법 오류 경고
+        if (!loaded) {
+          html += `
+            <div class="bg-red-50 border-2 border-red-400 rounded-xl px-4 py-3 text-red-900 text-xs sm:text-sm space-y-1">
+              <div class="font-bold">외부 메뉴 데이터 파일(menu-data.js)을 불러오지 못했습니다.</div>
+              <div>1) <code>index.html</code>과 <code>menu-data.js</code>가 같은 폴더에 있는지 확인해 주세요.</div>
+              <div>2) <code>menu-data.js</code>에 새 메뉴를 추가한 경우 객체 사이 쉼표(<code>,</code>)나 괄호가 빠졌는지 확인해 주세요.</div>
+            </div>
+          `;
+          container.innerHTML = html;
+          return;
+        }
+
+        if (duplicates.length > 0) {
+          html += `
+            <div class="bg-amber-50 border border-amber-300 rounded-xl px-3 py-2 text-amber-900 text-xs">
+              <strong>데이터 점검 알림:</strong> <code>menu-data.js</code>에 중복된 <code>id</code>(${escapeHtml(duplicates.join(", "))})가 있습니다. 고유한 ID로 변경해 주세요.
+            </div>
+          `;
+        }
+
+        if (selected.length > 0) {
+          const limitChips = [];
+          if (limits.maxSodium !== null) limitChips.push(`1끼 Na ${limits.maxSodium}mg 이하`);
+          if (limits.maxFat !== null) limitChips.push(`1끼 지방 ${limits.maxFat}g 이하`);
+          limitChips.push(`주식: ${riceList}`);
+
+          html += `
+            <div class="bg-white border border-green-200/90 rounded-xl px-3 py-2 shadow-2xs flex flex-col md:flex-row md:items-center md:justify-between gap-1.5">
+              <div class="flex flex-wrap items-center gap-2 text-xs">
+                <span class="font-bold px-2 py-0.5 rounded-md bg-green-600 text-white">AND · 금지 우선</span>
+                <span class="font-bold text-slate-900">${selected.join(" · ")}</span>
+                <span class="text-slate-500">(메인 ${this.state.pools.main.length} · 반찬 ${this.state.pools.side.length} · 국 ${this.state.pools.soup.length}종)</span>
+              </div>
+              <div class="flex flex-wrap items-center gap-1">
+                ${limitChips.map((txt) => `<span class="text-[11px] font-semibold px-2 py-0.5 rounded-md bg-green-50 text-green-800 border border-green-200">${escapeHtml(txt)}</span>`).join("")}
+              </div>
+            </div>
+          `;
+        } else {
+          html += `
+            <div class="bg-white border border-slate-200/90 rounded-xl px-3 py-2 shadow-2xs flex flex-wrap items-center justify-between gap-2 text-xs">
+              <span class="text-slate-700"><strong class="text-slate-900">일반 5대 영양소 균형식</strong> 적용 중 (상단 카테고리 선택 시 맞춤 필터링)</span>
+              <span class="font-semibold px-2 py-0.5 rounded-md bg-slate-100 text-slate-700">주식: ${escapeHtml(riceList)}</span>
+            </div>
+          `;
+        }
+
+        if (lowPoolTypes.length > 0) {
+          html += `
+            <div class="bg-amber-50 border border-amber-300 rounded-xl px-3 py-2 flex items-center gap-2 text-amber-900 text-xs">
+              <svg class="w-4 h-4 text-amber-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
+              <span><strong>안전 메뉴 순환 편성:</strong> ${escapeHtml(lowPoolTypes.join(", "))} 후보가 7종 미만이어서 안전 메뉴만 순환 편성되었습니다.</span>
+            </div>
+          `;
+        }
+
+        if (emptyTypes.length > 0) {
+          html += `
+            <div class="bg-red-50 border border-red-300 rounded-xl px-3 py-2 flex items-center justify-between gap-2 text-red-900 text-xs">
+              <span><strong>조건 충족 메뉴 없음 (${escapeHtml(emptyTypes.join(", "))}):</strong> 위험 메뉴 대체 없이 미배정 유지되었습니다.</span>
+              <button type="button" onclick="App.resetCategories()" class="shrink-0 px-2.5 py-1 rounded-lg bg-red-600 hover:bg-red-700 text-white font-semibold">조건 초기화</button>
+            </div>
+          `;
+        }
+
+        container.innerHTML = html;
+      },
+
+      buildMealCardHtml(dayIdx, mealIdx, meal, isMobile = false) {
+        const summary = MenuService.calcMealSummary(meal);
+        const swappable = this.canSwapMeal(meal);
+        const limits = MenuService.getStrictLimits(this.state.selectedCategories);
+        const sodiumWarn = limits.maxSodium !== null && summary.sodium > limits.maxSodium;
+
+        const renderMenuSlot = (type, item) => {
+          const label = DISH_TYPE_LABELS[type];
+          const tagColor = type === "main"
+            ? "bg-green-100 text-green-800"
+            : type === "side"
+              ? "bg-purple-100 text-purple-800"
+              : "bg-sky-100 text-sky-800";
+
+          if (!item) {
+            return `
+              <div class="flex items-center justify-between gap-1 py-0.5 px-1.5 rounded-md bg-red-50 border border-red-200 text-[11px] text-red-700">
+                <span class="font-semibold">${label}</span>
+                <span>미배정</span>
+              </div>
+            `;
+          }
+
+          return `
+            <button type="button" onclick="App.openRecipeModal('${item.id}')" title="${escapeHtml(item.name)}"
+              class="meal-item-btn w-full text-left flex items-center gap-1 py-0.5 px-1 rounded-md hover:bg-emerald-50/80 transition group">
+              <span class="shrink-0 text-[10px] font-bold px-1 rounded leading-4 ${tagColor}">${label === "메인반찬" ? "메인" : label}</span>
+              <span class="text-xs font-medium text-slate-800 group-hover:text-green-700 group-hover:underline truncate">${escapeHtml(item.name)}</span>
+            </button>
+          `;
+        };
+
+        const badges = [
+          { key: "carbs", label: "탄" },
+          { key: "protein", label: "단" },
+          { key: "fat", label: "지" },
+          { key: "vitamins", label: "비" },
+          { key: "minerals", label: "무" }
+        ].map((b) => {
+          const ok = summary.balance[b.key];
+          return `<span class="inline-flex items-center justify-center w-4 h-4 rounded-md text-[9px] font-bold ${ok ? "bg-green-100 text-green-800" : "bg-slate-100 text-slate-400"}">${b.label}</span>`;
+        }).join("");
+
+        const cardWrapperClass = isMobile
+          ? "meal-card bg-white rounded-xl border border-slate-200 shadow-2xs p-3 space-y-1.5"
+          : "meal-card bg-white border-b border-slate-200/80 p-2 space-y-1";
+
+        return `
+          <div class="${cardWrapperClass}">
+            <div class="flex items-center justify-between gap-1 pb-1 border-b border-slate-100">
+              <span class="text-xs font-bold text-slate-800">${meal.mealName}</span>
+              <div class="flex items-center gap-1">
+                <span class="text-[10px] font-semibold ${sodiumWarn ? "text-amber-700" : "text-slate-500"}">${summary.calories}kcal</span>
+                <button type="button"
+                  onclick="App.swapMeal(${dayIdx}, ${mealIdx})"
+                  ${swappable ? "" : "disabled"}
+                  title="${swappable ? "이 끼니 메뉴 교체" : "교체할 대체 후보 없음"}"
+                  class="no-print px-1.5 py-0.5 rounded-md text-[10px] font-semibold border transition ${
+                    swappable
+                      ? "border-slate-200 text-slate-600 hover:border-green-500 hover:text-green-700 hover:bg-green-50"
+                      : "border-slate-200 bg-slate-100 text-slate-400 cursor-not-allowed"
+                  }">
+                  교체
+                </button>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-1 px-1.5 py-0.5 rounded-md bg-slate-50/90 border border-slate-100">
+              <span class="shrink-0 text-[10px] font-bold px-1 rounded leading-4 bg-amber-100 text-amber-800">주식</span>
+              <span class="text-[11px] font-semibold text-slate-700 truncate">${escapeHtml(meal.rice.name)}</span>
+            </div>
+
+            <div class="space-y-0.5">
+              ${renderMenuSlot("main", meal.main)}
+              ${renderMenuSlot("side", meal.side)}
+              ${renderMenuSlot("soup", meal.soup)}
+            </div>
+
+            <div class="pt-1 border-t border-slate-100 flex items-center justify-between gap-1">
+              <div class="flex items-center gap-0.5">${badges}</div>
+              <span class="text-[10px] font-semibold ${sodiumWarn ? "text-amber-700" : "text-slate-500"}">Na ${summary.sodium}mg</span>
+            </div>
+          </div>
+        `;
+      },
+
+      buildDaySummaryHtml(day, isMobile = false) {
+        let totalCarbs = 0, totalProtein = 0, totalFat = 0, totalSodium = 0;
+        let balanceSum = 0;
+
+        day.meals.forEach((meal) => {
+          const s = MenuService.calcMealSummary(meal);
+          totalCarbs += s.carbs;
+          totalProtein += s.protein;
+          totalFat += s.fat;
+          totalSodium += s.sodium;
+          balanceSum += s.balancePercent;
+        });
+
+        const avgBalance = Math.round(balanceSum / day.meals.length);
+        const wrapperClass = isMobile
+          ? "bg-slate-50 rounded-xl border border-slate-200 p-3 text-xs space-y-1.5"
+          : "bg-slate-50/90 p-2 text-[10px] space-y-1 mt-auto";
+
+        return `
+          <div class="${wrapperClass}">
+            <div class="grid grid-cols-3 gap-1 text-center">
+              <div class="bg-white border border-slate-200/70 rounded-md py-0.5"><span class="text-slate-400">탄</span> <strong>${formatNumber(totalCarbs)}g</strong></div>
+              <div class="bg-white border border-slate-200/70 rounded-md py-0.5"><span class="text-slate-400">단</span> <strong>${formatNumber(totalProtein)}g</strong></div>
+              <div class="bg-white border border-slate-200/70 rounded-md py-0.5"><span class="text-slate-400">지</span> <strong>${formatNumber(totalFat)}g</strong></div>
+            </div>
+            <div class="flex items-center justify-between text-slate-600 px-0.5">
+              <span>Na <strong>${totalSodium}mg</strong></span>
+              <span>균형 <strong class="text-green-700">${avgBalance}%</strong></span>
+            </div>
+          </div>
+        `;
+      },
+
+      renderWeeklyGrid() {
+        const grid = document.getElementById("weekly-grid");
+        grid.innerHTML = this.state.plan.map((day, dayIdx) => {
+          const dayTotalKcal = day.meals.reduce((sum, m) => sum + MenuService.calcMealSummary(m).calories, 0);
+          return `
+            <div class="day-column bg-white rounded-xl border border-slate-200/90 shadow-xs overflow-hidden flex flex-col">
+              <div class="bg-emerald-50/90 text-slate-800 border-b border-emerald-100 px-2.5 py-2 flex items-center justify-between">
+                <span class="font-bold text-xs tracking-wide">${day.dayName}요일</span>
+                <span class="text-[11px] font-bold text-green-700">${dayTotalKcal} kcal</span>
+              </div>
+              <div class="flex-1 flex flex-col">
+                ${day.meals.map((meal, mealIdx) => this.buildMealCardHtml(dayIdx, mealIdx, meal, false)).join("")}
+                ${this.buildDaySummaryHtml(day, false)}
+              </div>
+            </div>
+          `;
+        }).join("");
+      },
+
+      renderMobileView() {
+        const tabs = document.getElementById("mobile-day-tabs");
+        const content = document.getElementById("mobile-day-content");
+
+        tabs.innerHTML = DAYS.map((d, idx) => {
+          const active = idx === this.state.activeMobileDay;
+          return `
+            <button type="button" onclick="App.setActiveMobileDay(${idx})"
+              class="touch-btn rounded-lg text-sm font-bold transition ${
+                active ? "bg-green-600 text-white shadow-2xs" : "text-slate-600 hover:bg-slate-100"
+              }">
+              ${d}
+            </button>
+          `;
+        }).join("");
+
+        const day = this.state.plan[this.state.activeMobileDay];
+        if (!day) return;
+
+        content.innerHTML = `
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between px-1">
+              <h2 class="text-base font-bold text-slate-900">${day.dayName}요일 식단 (${this.state.mealMode}끼)</h2>
+              <span class="text-xs text-slate-500">메뉴 클릭 시 상세 레시피 확인</span>
+            </div>
+            ${day.meals.map((meal, mealIdx) => this.buildMealCardHtml(day.dayIndex, mealIdx, meal, true)).join("")}
+            ${this.buildDaySummaryHtml(day, true)}
+          </div>
+        `;
+      },
+
+      updatePrintHeader() {
+        const titleEl = document.getElementById("print-title");
+        const metaEl = document.getElementById("print-meta");
+        const cats = this.state.selectedCategories;
+        titleEl.textContent = cats.length > 0
+          ? `[${cats.join(" · ")} 맞춤 1주일 식단표]`
+          : "[일반 5대 영양소 균형 1주일 식단표]";
+        const today = new Date();
+        metaEl.textContent = `1일 ${this.state.mealMode}끼 기준 · 생성일 ${today.getFullYear()}.${String(today.getMonth() + 1).padStart(2, "0")}.${String(today.getDate()).padStart(2, "0")}`;
+      },
+
+      // =========================================================================
+      // 5. 메뉴 상세 모달 (레시피 & 영양정보)
+      // =========================================================================
+      openRecipeModal(menuId) {
+        const menu = MenuService.getMenuById(menuId);
+        if (!menu) return;
+        this.state.activeRecipeMenuId = menuId;
+        this.state.recipeServings = 1;
+        this.renderRecipeModal();
+
+        const modal = document.getElementById("recipe-modal");
+        modal.classList.remove("hidden");
+        modal.classList.add("flex");
+        document.body.classList.add("modal-open");
+      },
+
+      closeRecipeModal() {
+        const modal = document.getElementById("recipe-modal");
+        modal.classList.add("hidden");
+        modal.classList.remove("flex");
+        document.body.classList.remove("modal-open");
+      },
+
+      setRecipeServings(n) {
+        this.state.recipeServings = n;
+        this.renderRecipeModal();
+      },
+
+      renderRecipeModal() {
+        const menu = MenuService.getMenuById(this.state.activeRecipeMenuId);
+        if (!menu) return;
+        const servings = this.state.recipeServings;
+        const n = menu.nutrients;
+
+        const headerEl = document.getElementById("recipe-modal-header-content");
+        const catTags = menu.categories.map((c) => {
+          const isSelected = this.state.selectedCategories.includes(c);
+          return `<span class="text-xs px-2 py-0.5 rounded-full font-semibold border ${
+            isSelected ? "bg-green-600 text-white border-green-600" : "bg-white text-slate-600 border-slate-200"
+          }">${c}</span>`;
+        }).join("");
+
+        headerEl.innerHTML = `
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="text-xs font-bold px-2 py-0.5 rounded-md bg-green-100 text-green-800">${DISH_TYPE_LABELS[menu.dishType]}</span>
+            <h2 id="recipe-modal-title" class="text-lg font-bold text-slate-900">${escapeHtml(menu.name)}</h2>
+          </div>
+          <div class="flex flex-wrap items-center gap-3 text-xs text-slate-600">
+            <span>조리시간 <strong>${menu.cookingTimeMin}분</strong></span>
+            <span>난이도 <strong>${menu.difficulty}</strong></span>
+            <span>1인분 기준 <strong>${menu.servingSizeGram}g</strong></span>
+          </div>
+          <div class="flex flex-wrap gap-1.5 pt-1">${catTags}</div>
+        `;
+
+        const cKcal = n.carbs * 4;
+        const pKcal = n.protein * 4;
+        const fKcal = n.fat * 9;
+        const sumKcal = cKcal + pKcal + fKcal || 1;
+        const cPct = Math.round((cKcal / sumKcal) * 100);
+        const pPct = Math.round((pKcal / sumKcal) * 100);
+        const fPct = Math.max(0, 100 - cPct - pPct);
+
+        const targetCats = this.state.selectedCategories.length > 0 ? this.state.selectedCategories : ALL_CATEGORIES;
+        const indicatorCards = targetCats.map((cat) => {
+          if (cat === "유아식") {
+            const allergenText = menu.allergens.length > 0 ? menu.allergens.join(", ") : "주요 알레르기 없음";
+            return `
+              <div class="p-2.5 rounded-xl bg-amber-50 border border-amber-200">
+                <div class="text-[11px] font-bold text-amber-800">유아식 · 알레르기</div>
+                <div class="text-xs font-semibold text-slate-900 mt-0.5">${escapeHtml(allergenText)}</div>
+              </div>
+            `;
+          }
+          if (cat === "저염식") {
+            const pct = Math.round((n.sodium / 2000) * 100);
+            return `
+              <div class="p-2.5 rounded-xl bg-sky-50 border border-sky-200">
+                <div class="text-[11px] font-bold text-sky-800">저염식 · 나트륨</div>
+                <div class="text-xs font-semibold text-slate-900 mt-0.5">${n.sodium}mg (1일 기준 ${pct}%)</div>
+              </div>
+            `;
+          }
+          if (cat === "고혈압") {
+            const dashMinerals = ["칼륨", "칼슘", "마그네슘"].filter((m) => (n.minerals || []).includes(m));
+            return `
+              <div class="p-2.5 rounded-xl bg-emerald-50 border border-emerald-200">
+                <div class="text-[11px] font-bold text-emerald-800">고혈압 · DASH 무기질</div>
+                <div class="text-xs font-semibold text-slate-900 mt-0.5">Na ${n.sodium}mg · ${dashMinerals.length ? dashMinerals.join("/") : "기본 함유"}</div>
+              </div>
+            `;
+          }
+          if (cat === "고지혈증") {
+            return `
+              <div class="p-2.5 rounded-xl bg-teal-50 border border-teal-200">
+                <div class="text-[11px] font-bold text-teal-800">고지혈증 · 지방 구성</div>
+                <div class="text-xs font-semibold text-slate-900 mt-0.5">포화지방 ${n.saturatedFat}g / 총지방 ${n.fat}g</div>
+              </div>
+            `;
+          }
+          if (cat === "당뇨") {
+            return `
+              <div class="p-2.5 rounded-xl bg-indigo-50 border border-indigo-200">
+                <div class="text-[11px] font-bold text-indigo-800">당뇨 · 혈당 지표</div>
+                <div class="text-xs font-semibold text-slate-900 mt-0.5">당류 ${n.sugar}g · 탄수화물 ${n.carbs}g · GI ${n.giLevel}</div>
+              </div>
+            `;
+          }
+          if (cat === "통풍") {
+            const isCaution = n.purineLevel !== "낮음";
+            return `
+              <div class="p-2.5 rounded-xl ${isCaution ? "bg-red-50 border-red-200" : "bg-purple-50 border-purple-200"} border">
+                <div class="text-[11px] font-bold ${isCaution ? "text-red-700" : "text-purple-800"}">통풍 · 퓨린 등급</div>
+                <div class="text-xs font-semibold text-slate-900 mt-0.5">퓨린 ${n.purineLevel}</div>
+              </div>
+            `;
+          }
+          return "";
+        }).join("");
+
+        const mainIngs = menu.ingredients.filter((i) => i.group !== "양념");
+        const seasonIngs = menu.ingredients.filter((i) => i.group === "양념");
+
+        const renderIngList = (list) => list.map((i) => `
+          <li class="flex items-center justify-between py-1.5 border-b border-slate-100 last:border-b-0 text-sm">
+            <span class="text-slate-700">${escapeHtml(i.name)}</span>
+            <span class="font-bold text-slate-900">${formatNumber(i.amount * servings)}${escapeHtml(i.unit)}</span>
+          </li>
+        `).join("");
+
+        const bodyEl = document.getElementById("recipe-modal-body");
+        bodyEl.innerHTML = `
+          <section class="space-y-3">
+            <h3 class="text-sm font-bold text-slate-900">1인분 영양정보</h3>
+            <div class="grid grid-cols-5 gap-2 text-center">
+              <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200">
+                <div class="text-[11px] text-slate-500">열량</div>
+                <div class="text-sm font-bold text-slate-900 mt-0.5">${n.calories}<span class="text-[11px] font-normal">kcal</span></div>
+              </div>
+              <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200">
+                <div class="text-[11px] text-slate-500">탄수화물</div>
+                <div class="text-sm font-bold text-slate-900 mt-0.5">${n.carbs}g</div>
+              </div>
+              <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200">
+                <div class="text-[11px] text-slate-500">단백질</div>
+                <div class="text-sm font-bold text-slate-900 mt-0.5">${n.protein}g</div>
+              </div>
+              <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200">
+                <div class="text-[11px] text-slate-500">지방</div>
+                <div class="text-sm font-bold text-slate-900 mt-0.5">${n.fat}g</div>
+              </div>
+              <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200">
+                <div class="text-[11px] text-slate-500">나트륨</div>
+                <div class="text-sm font-bold text-slate-900 mt-0.5">${n.sodium}mg</div>
+              </div>
+            </div>
+
+            <div class="space-y-1.5">
+              <div class="flex items-center justify-between text-xs text-slate-600">
+                <span class="font-semibold">탄·단·지 열량 구성비</span>
+                <div class="flex items-center gap-3">
+                  <span><i class="inline-block w-2.5 h-2.5 rounded-sm bg-emerald-500 mr-1"></i>탄 ${cPct}%</span>
+                  <span><i class="inline-block w-2.5 h-2.5 rounded-sm bg-sky-500 mr-1"></i>단 ${pPct}%</span>
+                  <span><i class="inline-block w-2.5 h-2.5 rounded-sm bg-amber-500 mr-1"></i>지 ${fPct}%</span>
+                </div>
+              </div>
+              <div class="w-full h-3 rounded-full overflow-hidden flex bg-slate-100">
+                <div style="width: ${cPct}%" class="bg-emerald-500 h-full"></div>
+                <div style="width: ${pPct}%" class="bg-sky-500 h-full"></div>
+                <div style="width: ${fPct}%" class="bg-amber-500 h-full"></div>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-1.5">
+              ${(n.vitamins || []).map((v) => `<span class="text-xs px-2 py-0.5 rounded-md bg-green-50 text-green-800 border border-green-200">${escapeHtml(v)}</span>`).join("")}
+              ${(n.minerals || []).map((m) => `<span class="text-xs px-2 py-0.5 rounded-md bg-slate-100 text-slate-700 border border-slate-200">${escapeHtml(m)}</span>`).join("")}
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1">
+              ${indicatorCards}
+            </div>
+          </section>
+
+          <section class="space-y-4 pt-3 border-t border-slate-200">
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="text-sm font-bold text-slate-900">재료 계량</h3>
+              <div class="inline-flex rounded-lg border border-slate-200 p-0.5 bg-slate-50">
+                ${[1, 2, 3, 4].map((cnt) => `
+                  <button type="button" onclick="App.setRecipeServings(${cnt})"
+                    class="px-3 py-1 text-xs font-bold rounded-md transition ${
+                      servings === cnt ? "bg-green-600 text-white" : "text-slate-600 hover:text-slate-900"
+                    }">
+                    ${cnt}인분
+                  </button>
+                `).join("")}
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+                <div class="text-xs font-bold text-slate-500 mb-2">주재료</div>
+                <ul>${renderIngList(mainIngs)}</ul>
+              </div>
+              <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+                <div class="text-xs font-bold text-slate-500 mb-2">양념</div>
+                <ul>${seasonIngs.length ? renderIngList(seasonIngs) : '<li class="text-xs text-slate-400">별도 양념 없음</li>'}</ul>
+              </div>
+            </div>
+
+            <div class="space-y-2">
+              <h3 class="text-sm font-bold text-slate-900">조리 순서</h3>
+              <ol class="space-y-2">
+                ${menu.steps.map((step, idx) => `
+                  <li class="flex items-start gap-2.5 text-sm text-slate-700 leading-relaxed">
+                    <span class="shrink-0 w-6 h-6 rounded-full bg-green-600 text-white text-xs font-bold inline-flex items-center justify-center mt-0.5">${idx + 1}</span>
+                    <span>${escapeHtml(step)}</span>
+                  </li>
+                `).join("")}
+              </ol>
+            </div>
+
+            <div class="p-3.5 rounded-xl bg-green-50 border border-green-200 text-sm text-green-900 leading-relaxed">
+              <div class="text-xs font-bold text-green-800 mb-1">맞춤 조리 팁</div>
+              ${escapeHtml(menu.healthTip)}
+            </div>
+          </section>
+        `;
+      },
+
+      // =========================================================================
+      // 6. 주간 장보기 리스트 모달
+      // =========================================================================
+      openShoppingModal() {
+        this.renderShoppingModal();
+        const modal = document.getElementById("shopping-modal");
+        modal.classList.remove("hidden");
+        modal.classList.add("flex");
+        document.body.classList.add("modal-open");
+      },
+
+      closeShoppingModal() {
+        const modal = document.getElementById("shopping-modal");
+        modal.classList.add("hidden");
+        modal.classList.remove("flex");
+        document.body.classList.remove("modal-open");
+      },
+
+      setShoppingServings(n) {
+        this.state.shoppingServings = n;
+        this.renderShoppingModal();
+      },
+
+      toggleShoppingItem(key) {
+        if (this.state.checkedItems.has(key)) {
+          this.state.checkedItems.delete(key);
+        } else {
+          this.state.checkedItems.add(key);
+        }
+        this.renderShoppingModal();
+      },
+
+      selectAllCheckedItems() {
+        const grouped = MenuService.aggregateIngredients(this.state.plan);
+        let addedCount = 0;
+        grouped.forEach((group) => {
+          group.items.forEach((item) => {
+            if (!this.state.checkedItems.has(item.key)) {
+              this.state.checkedItems.add(item.key);
+              addedCount++;
+            }
+          });
+        });
+        if (addedCount === 0) return;
+        this.renderShoppingModal();
+        this.showToast(`전체 재료 ${this.state.checkedItems.size}종이 모두 선택되었습니다.`);
+      },
+
+      clearCheckedItems() {
+        if (this.state.checkedItems.size === 0) return;
+        this.state.checkedItems.clear();
+        this.renderShoppingModal();
+        this.showToast("체크된 재료가 모두 해제되었습니다.");
+      },
+
+      renderShoppingModal() {
+        const grouped = MenuService.aggregateIngredients(this.state.plan);
+        const servings = this.state.shoppingServings;
+        const totalCount = grouped.reduce((acc, g) => acc + g.items.length, 0);
+
+        const checkedItemsList = [];
+        grouped.forEach((group) => {
+          group.items.forEach((item) => {
+            if (this.state.checkedItems.has(item.key)) {
+              checkedItemsList.push({ ...item, category: group.category });
+            }
+          });
+        });
+
+        const checkedCount = checkedItemsList.length;
+        const condText = this.state.selectedCategories.length > 0
+          ? this.state.selectedCategories.join(" · ")
+          : "일반 5대 영양소 균형식";
+
+        document.getElementById("shopping-modal-subtitle").textContent =
+          `${condText} / 7일(${this.state.mealMode}끼) 합산 총 ${totalCount}종 · 선택 ${checkedCount}종`;
+
+        document.getElementById("shopping-servings-group").innerHTML = [1, 2, 3, 4].map((cnt) => `
+          <button type="button" onclick="App.setShoppingServings(${cnt})"
+            class="px-3 py-1.5 text-xs font-bold rounded-md transition ${
+              servings === cnt ? "bg-green-600 text-white" : "text-slate-600 hover:text-slate-900"
+            }">
+            ${cnt}인분
+          </button>
+        `).join("");
+
+        const selectAllBtn = document.getElementById("btn-select-all-checked");
+        const isAllSelected = totalCount === 0 || checkedCount === totalCount;
+        selectAllBtn.disabled = isAllSelected;
+        selectAllBtn.className = isAllSelected
+          ? "px-3 py-1.5 text-xs font-semibold rounded-lg border border-slate-200 bg-slate-50 text-slate-400 cursor-not-allowed"
+          : "px-3 py-1.5 text-xs font-semibold rounded-lg border border-green-600 bg-green-50 hover:bg-green-100 text-green-700 transition";
+
+        const clearBtn = document.getElementById("btn-clear-checked");
+        clearBtn.disabled = checkedCount === 0;
+        clearBtn.className = checkedCount === 0
+          ? "px-3 py-1.5 text-xs font-semibold rounded-lg border border-slate-200 bg-slate-50 text-slate-400 cursor-not-allowed"
+          : "px-3 py-1.5 text-xs font-semibold rounded-lg border border-slate-300 bg-white hover:bg-slate-100 text-slate-700 transition";
+
+        const body = document.getElementById("shopping-modal-body");
+        if (totalCount === 0) {
+          body.innerHTML = `<div class="text-center py-10 text-slate-500 text-sm">현재 편성된 메뉴가 없어 장보기 품목이 비어 있습니다.</div>`;
+        } else {
+          body.innerHTML = grouped.map((group) => `
+            <div class="space-y-2">
+              <h3 class="text-xs font-bold text-slate-500 uppercase tracking-wide flex items-center gap-1.5">
+                <span class="w-2 h-2 rounded-full bg-green-600 inline-block"></span>
+                ${escapeHtml(group.category)} (${group.items.length})
+              </h3>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                ${group.items.map((item) => {
+                  const checked = this.state.checkedItems.has(item.key);
+                  const safeKey = item.key.replace(/'/g, "\\'");
+                  return `
+                    <label class="touch-btn flex items-center justify-between gap-2 px-3 py-2 rounded-xl border cursor-pointer transition ${
+                      checked ? "bg-green-50/80 border-green-500 shadow-2xs" : "bg-white border-slate-200 hover:border-green-400"
+                    }">
+                      <span class="flex items-center gap-2.5 min-w-0">
+                        <input type="checkbox" ${checked ? "checked" : ""} onchange="App.toggleShoppingItem('${safeKey}')"
+                          class="w-4 h-4 rounded border-slate-300 text-green-600 focus:ring-green-500 shrink-0" />
+                        <span class="text-sm font-medium truncate ${checked ? "font-bold text-green-950" : "text-slate-800"}">${escapeHtml(item.name)}</span>
+                      </span>
+                      <span class="text-sm font-bold shrink-0 text-green-700">
+                        ${formatNumber(item.amount * servings)}${escapeHtml(item.unit)}
+                      </span>
+                    </label>
+                  `;
+                }).join("")}
+              </div>
+            </div>
+          `).join("");
+        }
+
+        document.getElementById("checked-summary-title").textContent = `체크한 재료 (${checkedCount}종)`;
+        const previewEl = document.getElementById("checked-items-preview");
+
+        if (checkedCount === 0) {
+          previewEl.innerHTML = `<span class="text-xs text-slate-400">위 목록에서 필요한 재료를 체크하면 이곳에 모아집니다.</span>`;
+        } else {
+          previewEl.innerHTML = checkedItemsList.map((item) => {
+            const safeKey = item.key.replace(/'/g, "\\'");
+            return `
+              <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-green-50 border border-green-200 text-xs font-semibold text-green-900">
+                <span>${escapeHtml(item.name)} <strong class="text-green-700">${formatNumber(item.amount * servings)}${escapeHtml(item.unit)}</strong></span>
+                <button type="button" onclick="App.toggleShoppingItem('${safeKey}')" class="text-green-600 hover:text-red-600 ml-0.5 font-bold leading-none" aria-label="${escapeHtml(item.name)} 체크 해제">×</button>
+              </span>
+            `;
+          }).join("");
+        }
+      },
+
+      buildCheckedShoppingText() {
+        const grouped = MenuService.aggregateIngredients(this.state.plan);
+        const servings = this.state.shoppingServings;
+        const condText = this.state.selectedCategories.length > 0
+          ? this.state.selectedCategories.join(" · ")
+          : "일반 5대 영양소 균형식";
+
+        const filteredGroups = [];
+        let itemCount = 0;
+
+        grouped.forEach((group) => {
+          const items = group.items.filter((item) => this.state.checkedItems.has(item.key));
+          if (items.length > 0) {
+            filteredGroups.push({ category: group.category, items });
+            itemCount += items.length;
+          }
+        });
+
+        if (itemCount === 0) return null;
+
+        const lines = [
+          "[맞춤 주간 장보기 리스트]",
+          `조건: ${condText} / ${servings}인분 기준 (체크 ${itemCount}종)`,
+          ""
+        ];
+
+        filteredGroups.forEach((group) => {
+          lines.push(`■ ${group.category}`);
+          group.items.forEach((item) => {
+            lines.push(`- ${item.name} ${formatNumber(item.amount * servings)}${item.unit}`);
+          });
+          lines.push("");
+        });
+
+        return {
+          text: lines.join("\n").trim(),
+          count: itemCount
+        };
+      },
+
+      async copyCheckedShoppingText() {
+        const result = this.buildCheckedShoppingText();
+        if (!result) {
+          this.showToast("복사할 체크된 재료가 없습니다. 먼저 재료를 체크해 주세요.", true);
+          return;
+        }
+        const copied = await copyTextWithFallback(result.text);
+        if (copied) {
+          this.showToast(`체크한 재료 ${result.count}종의 텍스트가 클립보드에 복사되었습니다.`);
+        } else {
+          this.showToast("복사에 실패했습니다. 브라우저 권한을 확인해 주세요.", true);
+        }
+      }
+    };
+
+    window.addEventListener("DOMContentLoaded", () => App.init());
+  </script>
+</body>
+</html>
