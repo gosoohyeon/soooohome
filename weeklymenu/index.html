@@ -1,9 +1,11 @@
 <!DOCTYPE html>
 <html lang="ko">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>맞춤형 1주일 한식 식단표 생성기</title>
+  <title>맞춤형 1주일 식단표 플래너 v2.0</title>
+  <meta name="description" content="5대 영양소 균형과 6대 건강 조건 기반 다중 1주일 식단표 생성·편집 및 통합 장보기 리스트" />
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- 로컬 메뉴 데이터 로드 (같은 폴더의 menu-data.js) -->
   <script src="menu-data.js"></script>
@@ -16,7 +18,8 @@
       --danger: #DC2626;
     }
 
-    html, body {
+    html,
+    body {
       font-size: 14px;
       background-color: var(--bg-page);
       color: #0F172A;
@@ -39,6 +42,16 @@
 
     #toast-container {
       transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    /* 가로 스크롤 탭 바 숨김 처리 */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
     }
 
     /* A4 가로 인쇄 최적화 */
@@ -109,62 +122,97 @@
     }
   </style>
 </head>
+
 <body class="min-h-screen flex flex-col">
 
   <!-- 인쇄 전용 헤더 -->
   <div class="print-only hidden mb-3 pb-2 border-b-2 border-green-600">
     <div class="flex items-end justify-between">
-      <h1 id="print-title" class="text-lg font-bold text-slate-900">[일반 5대 영양소 균형 1주일 식단표]</h1>
+      <h1 id="print-title" class="text-lg font-bold text-slate-900">[맞춤 1주일 식단표]</h1>
       <span id="print-meta" class="text-xs text-slate-600"></span>
     </div>
   </div>
 
-  <!-- 상단 헤더 & 컨트롤 (화면용) -->
-  <header class="no-print bg-white/95 backdrop-blur-xs border-b border-slate-200/90 sticky top-0 z-30 shadow-2xs">
-    <div class="max-w-[1600px] mx-auto px-3 py-2.5">
+  <!-- 상단 헤더 & 컨트롤 -->
+  <header class="no-print bg-white/95 backdrop-blur-sm border-b border-slate-200 sticky top-0 z-30 shadow-sm">
+    <div class="max-w-[1600px] mx-auto px-3 py-2 space-y-2">
+      <!-- 1행: 타이틀 + 주요 액션 버튼 -->
       <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-2">
         <div class="flex items-center gap-2">
-          <span class="inline-flex items-center justify-center w-7 h-7 rounded-lg bg-green-600 text-white font-bold text-xs shrink-0 shadow-2xs">식</span>
-          <h1 class="text-lg font-bold text-slate-900 tracking-tight">맞춤형 1주일 한식 식단표</h1>
-          <span id="total-db-badge" class="text-[11px] font-semibold px-2 py-0.5 rounded-md bg-slate-100 text-slate-600">DB 0종</span>
+          <span
+            class="inline-flex items-center justify-center w-7 h-7 rounded-lg bg-green-600 text-white font-bold text-xs shrink-0 shadow-sm">식</span>
+          <h1 class="text-base sm:text-lg font-bold text-slate-900 tracking-tight">맞춤형 1주일 식단표</h1>
+          <span id="total-db-badge"
+            class="text-[11px] font-semibold px-2 py-0.5 rounded-md bg-slate-100 text-slate-600">DB 0종</span>
         </div>
 
-        <!-- 주요 액션 버튼 -->
         <div class="flex flex-wrap items-center gap-1.5">
-          <div class="inline-flex rounded-lg border border-slate-200 bg-slate-50 p-0.5" role="group" aria-label="끼니 모드 선택">
-            <button id="btn-mode-3" type="button" onclick="App.setMealMode(3)" class="px-2.5 py-1 text-xs font-semibold rounded-md transition bg-green-600 text-white">
+          <!-- 끼니 모드 토글 -->
+          <div class="inline-flex rounded-lg border border-slate-200 bg-slate-50 p-0.5" role="group"
+            aria-label="끼니 모드 선택">
+            <button id="btn-mode-3" type="button" onclick="App.setMealMode(3)"
+              class="px-2.5 py-1 text-xs font-semibold rounded-md transition bg-green-600 text-white">
               1일 3끼
             </button>
-            <button id="btn-mode-2" type="button" onclick="App.setMealMode(2)" class="px-2.5 py-1 text-xs font-medium rounded-md transition text-slate-600 hover:text-slate-900">
+            <button id="btn-mode-2" type="button" onclick="App.setMealMode(2)"
+              class="px-2.5 py-1 text-xs font-medium rounded-md transition text-slate-600 hover:text-slate-900">
               1일 2끼
             </button>
           </div>
 
-          <button type="button" onclick="App.regeneratePlan()" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-green-600 hover:bg-green-700 text-white font-semibold text-xs transition shadow-2xs">
-            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
-            식단 다시 생성
+          <!-- 전체 새로 생성 -->
+          <button type="button" onclick="App.requestFullRegenerate()" title="7일 식단 전체를 새로 생성"
+            class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-green-600 hover:bg-green-700 text-white font-semibold text-xs transition shadow-sm">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round"
+                d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+            </svg>
+            전체 새로 생성
           </button>
 
-          <button type="button" onclick="App.openShoppingModal()" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-900 text-white font-semibold text-xs transition shadow-2xs">
-            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
+          <!-- 통합 검색 -->
+          <button type="button" onclick="App.openSearchModal()"
+            class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg border border-green-600 bg-green-50 hover:bg-green-100 text-green-800 font-semibold text-xs transition shadow-sm">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round"
+                d="M21 21l-4.35-4.35M11 19a8 8 0 100-16 8 8 0 000 16z" />
+            </svg>
+            재료·메뉴 검색
+          </button>
+
+          <!-- 장보기 리스트 -->
+          <button type="button" onclick="App.openShoppingModal()"
+            class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-900 text-white font-semibold text-xs transition shadow-sm">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round"
+                d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
+            </svg>
             장보기 리스트
           </button>
 
-          <button type="button" onclick="window.print()" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 font-semibold text-xs transition">
-            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
+          <!-- A4 인쇄 -->
+          <button type="button" onclick="window.print()"
+            class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 font-semibold text-xs transition">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round"
+                d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
+            </svg>
             A4 인쇄
           </button>
         </div>
       </div>
 
-      <!-- 카테고리 다중선택 필터 바 -->
-      <div class="mt-2 pt-2 border-t border-slate-100 flex flex-col md:flex-row md:items-center md:justify-between gap-2">
-        <div id="category-chips" class="flex flex-wrap items-center gap-1.5" role="group" aria-label="건강 및 대상별 카테고리 선택"></div>
+      <!-- 2행: 6종 건강 카테고리 다중선택 필터 바 -->
+      <div class="pt-1.5 border-t border-slate-100 flex flex-col md:flex-row md:items-center md:justify-between gap-2">
+        <div id="category-chips" class="flex flex-wrap items-center gap-1.5" role="group" aria-label="건강 및 대상별 카테고리 선택">
+        </div>
         <div class="flex items-center gap-1.5 shrink-0">
-          <span id="selected-count-badge" class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-700">
+          <span id="selected-count-badge"
+            class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-700">
             적용 조건 0개
           </span>
-          <button type="button" onclick="App.resetCategories()" class="px-2.5 py-1 rounded-lg border border-slate-300 bg-white hover:bg-slate-100 text-slate-700 text-xs font-medium transition">
+          <button type="button" onclick="App.resetCategories()"
+            class="px-2.5 py-1 rounded-lg border border-slate-300 bg-white hover:bg-slate-100 text-slate-700 text-xs font-medium transition">
             선택 초기화
           </button>
         </div>
@@ -178,7 +226,8 @@
 
     <!-- 모바일 전용 요일 탭 & 카드 뷰 -->
     <section id="mobile-view-wrapper" class="lg:hidden space-y-3">
-      <div id="mobile-day-tabs" class="grid grid-cols-7 gap-1 bg-white p-1.5 rounded-xl border border-slate-200 shadow-2xs"></div>
+      <div id="mobile-day-tabs"
+        class="grid grid-cols-7 gap-1 bg-white p-1.5 rounded-xl border border-slate-200 shadow-sm"></div>
       <div id="mobile-day-content"></div>
     </section>
 
@@ -195,114 +244,219 @@
     </div>
   </footer>
 
-  <!-- 메뉴 상세 모달 (레시피 & 영양정보) -->
-  <div id="recipe-modal" class="no-print fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 p-3 sm:p-5" role="dialog" aria-modal="true" aria-labelledby="recipe-modal-title">
-    <div class="bg-white rounded-2xl shadow-2xl w-full max-w-2xl max-h-[90vh] flex flex-col overflow-hidden">
-      <div class="flex items-start justify-between gap-3 px-5 py-4 border-b border-slate-200 bg-slate-50">
-        <div id="recipe-modal-header-content" class="space-y-1.5"></div>
-        <button type="button" onclick="App.closeRecipeModal()" class="touch-btn w-10 h-10 inline-flex items-center justify-center rounded-xl text-slate-500 hover:bg-slate-200 hover:text-slate-900 transition shrink-0" aria-label="모달 닫기">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+  <!-- 확인 공용 다이얼로그 모달 -->
+  <div id="plan-dialog-modal" class="no-print fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 p-4"
+    role="dialog" aria-modal="true" aria-labelledby="plan-dialog-title">
+    <div class="bg-white rounded-2xl shadow-2xl w-full max-w-md overflow-hidden">
+      <div class="flex items-center justify-between px-5 py-3.5 border-b border-slate-200 bg-slate-50">
+        <h2 id="plan-dialog-title" class="text-base font-bold text-slate-900">확인</h2>
+        <button type="button" onclick="App.closePlanDialog()"
+          class="w-9 h-9 inline-flex items-center justify-center rounded-lg text-slate-500 hover:bg-slate-200 transition"
+          aria-label="닫기">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
         </button>
       </div>
-      <div id="recipe-modal-body" class="p-5 overflow-y-auto space-y-5"></div>
+      <div id="plan-dialog-body" class="p-5 space-y-4"></div>
+    </div>
+  </div>
+
+  <!-- 메뉴명·재료명 통합 검색 모달 -->
+  <div id="search-modal"
+    class="no-print fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 p-3 sm:p-5" role="dialog"
+    aria-modal="true" aria-labelledby="search-modal-title">
+    <div class="bg-white rounded-2xl shadow-2xl w-full max-w-2xl max-h-[90vh] flex flex-col overflow-hidden">
+      <!-- 모달 헤더 -->
+      <div class="flex items-center justify-between gap-3 px-5 py-3.5 border-b border-slate-200 bg-slate-50 shrink-0">
+        <div>
+          <h2 id="search-modal-title" class="text-lg font-bold text-slate-900">메뉴명 · 재료명 통합 검색</h2>
+          <p class="text-xs text-slate-500 mt-0.5">공백·쉼표(,)로 여러 키워드를 입력해 검색하고 원하는 요일·끼니에 바로 담을 수 있습니다.</p>
+        </div>
+        <button type="button" onclick="App.closeSearchModal()"
+          class="touch-btn w-10 h-10 inline-flex items-center justify-center rounded-xl text-slate-500 hover:bg-slate-200 hover:text-slate-900 transition shrink-0"
+          aria-label="모달 닫기">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Pull 동선(특정 슬롯 선택) 안내 배너 -->
+      <div id="search-pull-banner"
+        class="hidden px-5 py-2.5 bg-emerald-50 border-b border-emerald-200 flex items-center justify-between gap-2 text-xs text-emerald-900 shrink-0">
+      </div>
+
+      <!-- 고정 검색 입력 및 필터 영역 -->
+      <div class="px-5 py-3 border-b border-slate-200 bg-white space-y-2.5 shrink-0">
+        <div class="relative flex items-center">
+          <svg class="w-4 h-4 text-slate-400 absolute left-3.5 pointer-events-none" fill="none" stroke="currentColor"
+            stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round"
+              d="M21 21l-4.35-4.35M11 19a8 8 0 100-16 8 8 0 000 16z" />
+          </svg>
+          <input id="search-ingredient-input" type="text" autocomplete="off"
+            placeholder="메뉴명 또는 재료명 입력 (예: 미역국, 두부 애호박, 계란, 무)" oninput="App.onSearchInput(this.value)"
+            onkeydown="if(event.key==='Enter'){ App.executeSearchImmediate(); }"
+            class="w-full pl-10 pr-10 py-2.5 rounded-xl border border-slate-300 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:border-green-600 focus:ring-2 focus:ring-green-100 transition" />
+          <button id="search-clear-btn" type="button" onclick="App.clearSearchInput()"
+            class="hidden absolute right-2.5 w-7 h-7 rounded-full items-center justify-center text-slate-400 hover:bg-slate-100 hover:text-slate-700 transition"
+            aria-label="검색어 지우기">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+
+        <!-- 검색 대상 탭 + 분류 필터 + 빠른 검색 -->
+        <div id="search-mode-bar" class="flex flex-wrap items-center justify-between gap-2"></div>
+
+        <!-- 건강 조건 연동 & 주재료 필터 바 -->
+        <div id="search-controls-bar"
+          class="pt-2 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2"></div>
+      </div>
+
+      <!-- 검색 상태/제외 건수 안내 바 -->
+      <div id="search-status-bar"
+        class="px-5 py-2 bg-slate-50 border-b border-slate-200 text-xs text-slate-600 shrink-0 hidden"></div>
+
+      <!-- 검색 결과 목록 -->
+      <div id="search-results-body" class="p-4 sm:p-5 overflow-y-auto flex-1 space-y-2.5"></div>
     </div>
   </div>
 
   <!-- 주간 장보기 리스트 모달 -->
-  <div id="shopping-modal" class="no-print fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 p-3 sm:p-5" role="dialog" aria-modal="true" aria-labelledby="shopping-modal-title">
+  <div id="shopping-modal"
+    class="no-print fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 p-3 sm:p-5" role="dialog"
+    aria-modal="true" aria-labelledby="shopping-modal-title">
     <div class="bg-white rounded-2xl shadow-2xl w-full max-w-2xl max-h-[90vh] flex flex-col overflow-hidden">
-      <div class="flex items-center justify-between gap-3 px-5 py-4 border-b border-slate-200 bg-slate-50 shrink-0">
+      <!-- 모달 헤더 -->
+      <div class="flex items-center justify-between gap-3 px-5 py-3.5 border-b border-slate-200 bg-slate-50 shrink-0">
         <div>
           <h2 id="shopping-modal-title" class="text-lg font-bold text-slate-900">주간 장보기 리스트</h2>
           <p id="shopping-modal-subtitle" class="text-xs text-slate-500 mt-0.5"></p>
         </div>
-        <button type="button" onclick="App.closeShoppingModal()" class="touch-btn w-10 h-10 inline-flex items-center justify-center rounded-xl text-slate-500 hover:bg-slate-200 hover:text-slate-900 transition shrink-0" aria-label="모달 닫기">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        <button type="button" onclick="App.closeShoppingModal()"
+          class="touch-btn w-10 h-10 inline-flex items-center justify-center rounded-xl text-slate-500 hover:bg-slate-200 hover:text-slate-900 transition shrink-0"
+          aria-label="모달 닫기">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
         </button>
       </div>
 
-      <div class="px-5 py-3 border-b border-slate-200 bg-white flex flex-wrap items-center justify-between gap-3 shrink-0">
-        <div class="flex items-center gap-2">
-          <span class="text-sm font-semibold text-slate-700">인분 기준:</span>
-          <div id="shopping-servings-group" class="inline-flex rounded-lg border border-slate-200 p-0.5 bg-slate-50"></div>
-        </div>
+      <!-- 인분 · 요일 범위 선택 패널 -->
+      <div id="shopping-plans-panel"
+        class="px-5 py-3 border-b border-slate-200 bg-slate-50/70 space-y-2 shrink-0"></div>
+
+      <!-- 일괄 선택/해제 바 -->
+      <div
+        class="px-5 py-2.5 border-b border-slate-200 bg-white flex flex-wrap items-center justify-between gap-2 shrink-0">
+        <span id="shopping-total-badge" class="text-xs font-bold text-slate-700">합산 재료 0종</span>
         <div class="flex items-center gap-1.5">
-          <button id="btn-select-all-checked" type="button" onclick="App.selectAllCheckedItems()" class="px-3 py-1.5 text-xs font-semibold rounded-lg border border-green-600 bg-green-50 hover:bg-green-100 text-green-700 transition">
+          <button id="btn-select-all-checked" type="button" onclick="App.selectAllCheckedItems()"
+            class="px-3 py-1.5 text-xs font-semibold rounded-lg border border-green-600 bg-green-50 hover:bg-green-100 text-green-700 transition">
             전체 선택
           </button>
-          <button id="btn-clear-checked" type="button" onclick="App.clearCheckedItems()" class="px-3 py-1.5 text-xs font-semibold rounded-lg border border-slate-300 bg-white hover:bg-slate-100 text-slate-700 transition">
+          <button id="btn-clear-checked" type="button" onclick="App.clearCheckedItems()"
+            class="px-3 py-1.5 text-xs font-semibold rounded-lg border border-slate-300 bg-white hover:bg-slate-100 text-slate-700 transition">
             체크 전체 해제
           </button>
         </div>
       </div>
 
+      <!-- 장보기 재료 목록 -->
       <div id="shopping-modal-body" class="p-5 overflow-y-auto flex-1 space-y-5"></div>
 
-      <div class="px-5 py-3.5 border-t border-slate-200 bg-slate-50 shrink-0 space-y-3 shadow-[0_-4px_12px_rgba(15,23,42,0.06)]">
+      <!-- 하단 고정 푸터: 체크한 재료 미리보기 + 텍스트 복사하기 -->
+      <div
+        class="px-5 py-3.5 border-t border-slate-200 bg-slate-50 shrink-0 space-y-2.5 shadow-[0_-4px_12px_rgba(15,23,42,0.06)]">
         <div class="space-y-1.5">
           <div class="flex items-center justify-between">
             <span id="checked-summary-title" class="text-xs font-bold text-slate-800">체크한 재료 (0종)</span>
             <span class="text-[11px] text-slate-500">체크한 항목만 아래 버튼으로 복사됩니다</span>
           </div>
-          <div id="checked-items-preview" class="min-h-[44px] max-h-28 overflow-y-auto p-2.5 rounded-xl bg-white border border-slate-200 flex flex-wrap gap-1.5 items-center"></div>
+          <div id="checked-items-preview"
+            class="min-h-[40px] max-h-24 overflow-y-auto p-2 rounded-xl bg-white border border-slate-200 flex flex-wrap gap-1.5 items-center">
+          </div>
         </div>
 
-        <button type="button" onclick="App.copyCheckedShoppingText()" class="touch-btn w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-green-600 hover:bg-green-700 text-white font-bold text-sm transition shadow-sm">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3"/></svg>
+        <button type="button" onclick="App.copyCheckedShoppingText()"
+          class="touch-btn w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-green-600 hover:bg-green-700 text-white font-bold text-sm transition shadow-sm">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round"
+              d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3" />
+          </svg>
           텍스트 복사하기
         </button>
       </div>
     </div>
   </div>
 
-  <!-- 토스트 알림 -->
-  <div id="toast-container" class="no-print fixed bottom-5 left-1/2 -translate-x-1/2 z-[60] pointer-events-none opacity-0 translate-y-2 max-w-md w-[calc(100%-2rem)]">
-    <div id="toast-box" class="bg-slate-900 text-white text-sm font-medium px-4 py-3 rounded-xl shadow-lg text-center leading-snug"></div>
+  <!-- 메뉴 상세 모달 (레시피 & 영양정보 - z-60) -->
+  <div id="recipe-modal"
+    class="no-print fixed inset-0 z-[60] hidden items-center justify-center bg-slate-900/60 p-3 sm:p-5" role="dialog"
+    aria-modal="true" aria-labelledby="recipe-modal-title">
+    <div class="bg-white rounded-2xl shadow-2xl w-full max-w-2xl max-h-[90vh] flex flex-col overflow-hidden">
+      <div class="flex items-start justify-between gap-3 px-5 py-4 border-b border-slate-200 bg-slate-50">
+        <div id="recipe-modal-header-content" class="flex-1 min-w-0"></div>
+        <button type="button" onclick="App.closeRecipeModal()"
+          class="touch-btn w-10 h-10 inline-flex items-center justify-center rounded-xl text-slate-500 hover:bg-slate-200 hover:text-slate-900 transition shrink-0"
+          aria-label="모달 닫기">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <div id="recipe-modal-body" class="p-4 sm:p-5 overflow-y-auto space-y-4"></div>
+    </div>
+  </div>
+
+  <!-- 이미지 확대 라이트박스 (z-70) -->
+  <div id="image-lightbox" onclick="App.closeImageLightbox()"
+    class="no-print fixed inset-0 z-[70] hidden items-center justify-center bg-slate-900/85 backdrop-blur-sm p-4 cursor-zoom-out"
+    role="dialog" aria-modal="true" aria-label="메뉴 이미지 크게 보기">
+    <button type="button" onclick="App.closeImageLightbox()"
+      class="fixed top-4 right-4 w-11 h-11 inline-flex items-center justify-center rounded-full bg-white/15 hover:bg-white/25 text-white transition"
+      aria-label="확대 닫기">
+      <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+      </svg>
+    </button>
+    <div class="flex flex-col items-center gap-3 max-w-[92vw]">
+      <img id="lightbox-img" src="" alt=""
+        class="max-w-[92vw] max-h-[82vh] object-contain rounded-xl shadow-2xl bg-slate-950" />
+      <div class="text-center space-y-0.5">
+        <p id="lightbox-caption" class="text-sm font-bold text-white"></p>
+        <p class="text-xs text-slate-300">화면을 다시 클릭하거나 ESC 키를 누르면 닫힙니다</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 토스트 알림 (z-80) -->
+  <div id="toast-container"
+    class="no-print fixed bottom-5 left-1/2 -translate-x-1/2 z-[80] pointer-events-none opacity-0 translate-y-2 max-w-md w-[calc(100%-2rem)]">
+    <div id="toast-box"
+      class="bg-slate-900 text-white text-sm font-medium px-4 py-3 rounded-xl shadow-lg text-center leading-snug"></div>
   </div>
 
   <script>
     // =========================================================================
-    // 1. 카테고리 규칙 및 기준 상수 정의
+    // 1. 상수 및 사전 정의
     // =========================================================================
+    const STORAGE_KEY = "MEAL_PLANNER_STATE_V2";
     const ALL_CATEGORIES = ["유아식", "저염식", "고혈압", "고지혈증", "당뇨", "통풍"];
+    const DAYS = ["월", "화", "수", "목", "금", "토", "일"];
+    const DISH_TYPES = ["main", "side", "soup"];
+    const DISH_TYPE_LABELS = { main: "메인반찬", side: "반찬", soup: "국" };
 
     const CATEGORY_META = {
-      "유아식": {
-        desc: "저자극·저염(1끼 나트륨 350mg 이하)·알레르기 표기",
-        maxSodiumPerMeal: 350,
-        maxFatPerMeal: null,
-        excludes: "매운 양념, 질긴 재료, 튀김, 과도한 당·염분"
-      },
-      "저염식": {
-        desc: "1일 나트륨 2,000mg 미만(1끼 650mg 이하)",
-        maxSodiumPerMeal: 650,
-        maxFatPerMeal: null,
-        excludes: "염장류(젓갈·장아찌·김치), 가공육"
-      },
-      "고혈압": {
-        desc: "DASH 기반 저나트륨(1끼 550mg 이하)·고칼륨/칼슘/마그네슘",
-        maxSodiumPerMeal: 550,
-        maxFatPerMeal: null,
-        excludes: "기름진 적색육, 염장식품, 튀김"
-      },
-      "고지혈증": {
-        desc: "포화지방·콜레스테롤 제한(1끼 지방 8g 이하 권장)",
-        maxSodiumPerMeal: null,
-        maxFatPerMeal: 8,
-        excludes: "기름진 육류, 내장, 버터, 마요네즈, 튀김"
-      },
-      "당뇨": {
-        desc: "저GI 복합 탄수화물·단순당 배제·식이섬유 강화",
-        maxSodiumPerMeal: null,
-        maxFatPerMeal: null,
-        excludes: "설탕·물엿, 떡, 당면, 감자, 고구마"
-      },
-      "통풍": {
-        desc: "저퓨린 식단·요산 배출 돕는 채소·해조류·난류/식물성 단백질",
-        maxSodiumPerMeal: null,
-        maxFatPerMeal: null,
-        excludes: "육류 내장, 진한 고기 육수, 등푸른생선, 갑각류·조개류"
-      }
+      "유아식": { maxSodiumPerMeal: 350, maxFatPerMeal: null, excludes: "매운 양념, 질긴 재료, 튀김, 과도한 당·염분" },
+      "저염식": { maxSodiumPerMeal: 650, maxFatPerMeal: null, excludes: "염장류(젓갈·장아찌·김치), 가공육" },
+      "고혈압": { maxSodiumPerMeal: 550, maxFatPerMeal: null, excludes: "기름진 적색육, 염장식품, 튀김" },
+      "고지혈증": { maxSodiumPerMeal: null, maxFatPerMeal: 8, excludes: "기름진 육류, 내장, 버터, 마요네즈, 튀김" },
+      "당뇨": { maxSodiumPerMeal: null, maxFatPerMeal: null, excludes: "설탕·물엿, 떡, 당면, 감자, 고구마" },
+      "통풍": { maxSodiumPerMeal: null, maxFatPerMeal: null, excludes: "육류 내장, 진한 고기 육수, 등푸른생선, 갑각류·조개류" }
     };
 
     const STAPLE_RICE_DB = {
@@ -317,13 +471,116 @@
       "백미밥": { name: "백미밥", calories: 270, carbs: 59, protein: 4.8, fat: 0.5, sodium: 5, vitamins: ["비타민B1"], minerals: ["인"] }
     };
 
-    const DAYS = ["월", "화", "수", "목", "금", "토", "일"];
-    const DISH_TYPE_LABELS = { main: "메인반찬", side: "반찬", soup: "국" };
+    const INGREDIENT_SYNONYMS = {
+      "계란": ["계란", "달걀", "메추리알"],
+      "달걀": ["달걀", "계란", "메추리알"],
+      "쇠고기": ["쇠고기", "소고기", "한우"],
+      "소고기": ["소고기", "쇠고기", "한우"],
+      "돼지고기": ["돼지고기", "돼지안심", "돼지등심", "돈육"],
+      "돈육": ["돈육", "돼지고기", "돼지안심", "돼지등심"],
+      "닭": ["닭", "닭고기", "닭가슴살", "닭안심", "닭다리"],
+      "닭고기": ["닭고기", "닭가슴살", "닭안심", "닭다리"],
+      "파": ["파", "대파", "쪽파", "실파"],
+      "김": ["김", "재래김", "구운김", "돌김", "파래김"],
+      "배추": ["배추", "알배추", "봄동", "단배추"],
+      "두부": ["두부", "부침용 두부", "찌개용 두부", "연두부", "순두부"],
+      "버섯": ["버섯", "표고버섯", "느타리버섯", "새송이버섯", "팽이버섯", "양송이버섯", "목이버섯"],
+      "호박": ["호박", "애호박", "단호박", "늙은호박"],
+      "조개": ["조개", "바지락", "모시조개", "홍합", "꼬막", "가리비", "백합"],
+      "고추": ["고추", "청양고추", "홍고추", "풋고추", "오이고추", "꽈리고추"],
+      "깨": ["깨", "통깨", "참깨", "검은깨", "들깨", "들깨가루", "깨소금"]
+    };
+
+    const FALSE_POSITIVE_EXCLUSIONS = {
+      "무": ["무염", "무조미", "무가당", "우무", "단무지"],
+      "파": ["양파", "파프리카", "파래", "파슬리", "파인애플"],
+      "배": ["배추", "알배추", "양배추", "단배추"],
+      "감": ["감자"],
+      "김": ["김치", "튀김"],
+      "굴": ["굴소스", "굴비"],
+      "마": ["마늘", "마요네즈", "다시마", "고구마", "마가린", "마라"],
+      "밤": ["밤고구마"],
+      "콩": ["콩나물", "콩기름"],
+      "고구마": ["고구마줄기", "고구마순"],
+      "배추": ["양배추"]
+    };
 
     // =========================================================================
-    // 2. 외부 menu-data.js 조회 및 검증 서비스 계층
+    // 2. 유틸리티 함수
+    // =========================================================================
+    function formatNumber(val) {
+      const rounded = Math.round(val * 10) / 10;
+      return Number.isInteger(rounded) ? String(rounded) : rounded.toFixed(1);
+    }
+
+    function escapeHtml(str) {
+      return String(str == null ? "" : str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function uid(prefix = "plan") {
+      return `${prefix}_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 6)}`;
+    }
+
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function formatDayRange(dayIndices) {
+      if (!Array.isArray(dayIndices) || dayIndices.length === 0) return "요일 미선택";
+      const sorted = [...new Set(dayIndices)].sort((a, b) => a - b);
+      if (sorted.length === 7) return "월~일";
+      if (sorted.length === 5 && sorted[0] === 0 && sorted[4] === 4) return "월~금";
+      if (sorted.length === 2 && sorted[0] === 5 && sorted[1] === 6) return "토·일";
+      return sorted.map((d) => DAYS[d]).join("·");
+    }
+
+    async function copyTextWithFallback(text) {
+      if (navigator.clipboard && window.isSecureContext) {
+        try {
+          await navigator.clipboard.writeText(text);
+          return true;
+        } catch (e) { }
+      }
+      const textarea = document.createElement("textarea");
+      textarea.value = text;
+      textarea.style.position = "fixed";
+      textarea.style.left = "-9999px";
+      textarea.style.top = "0";
+      document.body.appendChild(textarea);
+      textarea.focus();
+      textarea.select();
+      let success = false;
+      try {
+        success = document.execCommand("copy");
+      } catch (e) {
+        success = false;
+      }
+      document.body.removeChild(textarea);
+      return success;
+    }
+
+    // =========================================================================
+    // 3. 메뉴 데이터 · 필터링 · 검색 · 식단 편성 서비스 계층
     // =========================================================================
     const MenuService = {
+      _indexMap: null,
+
+      buildIndex() {
+        this._indexMap = new Map();
+        const list = this.getAllMenus();
+        list.forEach((m) => this._indexMap.set(m.id, m));
+      },
+
       isDataLoaded() {
         return Array.isArray(window.MENU_DATA) && window.MENU_DATA.length > 0;
       },
@@ -333,6 +590,7 @@
       },
 
       validateData() {
+        this.buildIndex();
         const list = this.getAllMenus();
         const seen = new Set();
         const duplicates = [];
@@ -340,28 +598,28 @@
           if (seen.has(item.id)) duplicates.push(item.id);
           seen.add(item.id);
         });
-        if (duplicates.length > 0) {
-          console.warn("[menu-data.js] 중복된 메뉴 ID 발견:", duplicates);
-        }
         return { loaded: this.isDataLoaded(), count: list.length, duplicates };
       },
 
       getMenuById(id) {
-        return this.getAllMenus().find((m) => m.id === id) || null;
+        if (!id) return null;
+        if (!this._indexMap) this.buildIndex();
+        return this._indexMap.get(id) || null;
       },
 
-      filterMenus(selectedCategories) {
-        const all = this.getAllMenus();
-        if (!selectedCategories || selectedCategories.length === 0) {
-          return [...all];
-        }
-        return all.filter((menu) =>
-          selectedCategories.every((cat) => (menu.categories || []).includes(cat))
-        );
+      satisfiesCategories(menu, selectedCategories) {
+        if (!menu) return true;
+        if (!selectedCategories || selectedCategories.length === 0) return true;
+        return selectedCategories.every((cat) => (menu.categories || []).includes(cat));
+      },
+
+      getMissingCategories(menu, selectedCategories) {
+        if (!menu || !selectedCategories || selectedCategories.length === 0) return [];
+        return selectedCategories.filter((cat) => !(menu.categories || []).includes(cat));
       },
 
       getPoolsByType(selectedCategories) {
-        const filtered = this.filterMenus(selectedCategories);
+        const filtered = this.getAllMenus().filter((m) => this.satisfiesCategories(m, selectedCategories));
         return {
           main: filtered.filter((m) => m.dishType === "main"),
           side: filtered.filter((m) => m.dishType === "side"),
@@ -369,12 +627,21 @@
         };
       },
 
+      getFallbackStatus(pools) {
+        const lowPoolTypes = [];
+        const emptyTypes = [];
+        DISH_TYPES.forEach((type) => {
+          const len = pools[type].length;
+          if (len === 0) emptyTypes.push(DISH_TYPE_LABELS[type]);
+          else if (len < 7) lowPoolTypes.push(`${DISH_TYPE_LABELS[type]}(${len}종)`);
+        });
+        return { lowPoolTypes, emptyTypes };
+      },
+
       getStrictLimits(selectedCategories) {
         let maxSodium = null;
         let maxFat = null;
-        const excludes = [];
-
-        selectedCategories.forEach((cat) => {
+        (selectedCategories || []).forEach((cat) => {
           const meta = CATEGORY_META[cat];
           if (!meta) return;
           if (meta.maxSodiumPerMeal !== null) {
@@ -383,14 +650,12 @@
           if (meta.maxFatPerMeal !== null) {
             maxFat = maxFat === null ? meta.maxFatPerMeal : Math.min(maxFat, meta.maxFatPerMeal);
           }
-          excludes.push(`${cat}: ${meta.excludes}`);
         });
-
-        return { maxSodium, maxFat, excludes };
+        return { maxSodium, maxFat };
       },
 
       getStapleRicePool(selectedCategories) {
-        const has = (c) => selectedCategories.includes(c);
+        const has = (c) => (selectedCategories || []).includes(c);
         if (has("유아식")) {
           if (has("당뇨")) return ["부드러운 귀리진밥"];
           return ["진밥", "연두부채소밥"];
@@ -401,35 +666,44 @@
         return ["잡곡밥", "백미밥"];
       },
 
-      generateWeeklyPlan(selectedCategories, mealMode) {
-        const pools = this.getPoolsByType(selectedCategories);
+      /**
+       * 빈 7일 식단 뼈대 생성
+       */
+      createEmptyDays(selectedCategories, mealMode) {
         const riceOptions = this.getStapleRicePool(selectedCategories);
         const mealNames = mealMode === 2 ? ["점심", "저녁"] : ["아침", "점심", "저녁"];
+        const days = [];
+        for (let d = 0; d < 7; d++) {
+          const meals = mealNames.map((mealName, mIdx) => ({
+            mealName,
+            riceName: riceOptions[(d + mIdx) % riceOptions.length],
+            skipped: false,
+            slots: {
+              main: { menuId: null, source: "auto" },
+              side: { menuId: null, source: "auto" },
+              soup: { menuId: null, source: "auto" }
+            }
+          }));
+          days.push({ dayIndex: d, meals });
+        }
+        return days;
+      },
 
-        const fallbackStatus = {
-          lowPoolTypes: [],
-          emptyTypes: []
-        };
-
-        ["main", "side", "soup"].forEach((type) => {
-          const len = pools[type].length;
-          if (len === 0) fallbackStatus.emptyTypes.push(DISH_TYPE_LABELS[type]);
-          else if (len < 7) fallbackStatus.lowPoolTypes.push(`${DISH_TYPE_LABELS[type]}(${len}종)`);
-        });
-
-        const shuffle = (arr) => {
-          const copy = [...arr];
-          for (let i = copy.length - 1; i > 0; i--) {
-            const j = Math.floor(Math.random() * (i + 1));
-            [copy[i], copy[j]] = [copy[j], copy[i]];
-          }
-          return copy;
-        };
+      /**
+       * 7일 식단 자동 채우기 (외식 끼니 보존·빈 슬롯 전용 채우기·중복 방지 반영)
+       */
+      fillPlanDays(existingDays, selectedCategories, mealMode, options = {}) {
+        const { preserveSkipped = false, fillEmptyOnly = false } = options;
+        const pools = this.getPoolsByType(selectedCategories);
+        const riceOptions = this.getStapleRicePool(selectedCategories);
+        const baseDays = preserveSkipped && Array.isArray(existingDays) && existingDays.length === 7
+          ? JSON.parse(JSON.stringify(existingDays))
+          : this.createEmptyDays(selectedCategories, mealMode);
 
         const queues = {
-          main: shuffle(pools.main),
-          side: shuffle(pools.side),
-          soup: shuffle(pools.soup)
+          main: shuffleArray(pools.main),
+          side: shuffleArray(pools.side),
+          soup: shuffleArray(pools.soup)
         };
 
         const pickMenu = (type, excludeIds) => {
@@ -441,80 +715,99 @@
             const fromQueue = queues[type].find((m) => !excludeIds.has(m.id));
             if (fromQueue) {
               queues[type] = queues[type].filter((m) => m.id !== fromQueue.id);
-              if (queues[type].length === 0) queues[type] = shuffle(pool);
+              if (queues[type].length === 0) queues[type] = shuffleArray(pool);
               return fromQueue;
             }
             return candidates[Math.floor(Math.random() * candidates.length)];
           }
 
-          if (queues[type].length === 0) queues[type] = shuffle(pool);
+          if (queues[type].length === 0) queues[type] = shuffleArray(pool);
           return queues[type].shift();
         };
 
-        const plan = [];
         let prevDayMainIds = new Set();
         let prevDaySoupIds = new Set();
 
         for (let d = 0; d < 7; d++) {
-          const dayUsedMain = new Set();
-          const dayUsedSide = new Set();
-          const dayUsedSoup = new Set();
-          const meals = [];
+          const day = baseDays[d];
+          const dayUsed = { main: new Set(), side: new Set(), soup: new Set() };
 
-          for (let mIdx = 0; mIdx < mealNames.length; mIdx++) {
-            const riceName = riceOptions[(d + mIdx) % riceOptions.length];
-            const rice = STAPLE_RICE_DB[riceName];
-
-            const mainExclude = new Set([...dayUsedMain, ...prevDayMainIds]);
-            const soupExclude = new Set([...dayUsedSoup, ...prevDaySoupIds]);
-
-            let main = pickMenu("main", mainExclude);
-            if (!main && pools.main.length > 0) main = pickMenu("main", dayUsedMain);
-
-            const side = pickMenu("side", dayUsedSide);
-
-            let soup = pickMenu("soup", soupExclude);
-            if (!soup && pools.soup.length > 0) soup = pickMenu("soup", dayUsedSoup);
-
-            if (main) dayUsedMain.add(main.id);
-            if (side) dayUsedSide.add(side.id);
-            if (soup) dayUsedSoup.add(soup.id);
-
-            meals.push({
-              mealName: mealNames[mIdx],
-              rice,
-              main,
-              side,
-              soup
+          // 1단계: 빈 슬롯 전용 채우기 시 기존 배치된 메뉴를 중복 제외 목록에 먼저 등록
+          if (fillEmptyOnly) {
+            day.meals.forEach((meal) => {
+              if (meal.skipped) return;
+              DISH_TYPES.forEach((type) => {
+                const slot = meal.slots[type];
+                if (slot && slot.menuId) {
+                  dayUsed[type].add(slot.menuId);
+                }
+              });
             });
           }
 
-          prevDayMainIds = dayUsedMain;
-          prevDaySoupIds = dayUsedSoup;
+          // 2단계: 대상 슬롯 채우기
+          day.meals.forEach((meal, mIdx) => {
+            meal.riceName = riceOptions[(d + mIdx) % riceOptions.length];
+            if (meal.skipped) return;
 
-          plan.push({
-            dayIndex: d,
-            dayName: DAYS[d],
-            meals
+            DISH_TYPES.forEach((type) => {
+              const slot = meal.slots[type];
+              if (fillEmptyOnly && slot && slot.menuId) {
+                return; // 기존 메뉴 보존
+              }
+
+              const excludeIds = new Set(dayUsed[type]);
+              if (type === "main") prevDayMainIds.forEach((id) => excludeIds.add(id));
+              if (type === "soup") prevDaySoupIds.forEach((id) => excludeIds.add(id));
+
+              let picked = pickMenu(type, excludeIds);
+              if (!picked && pools[type].length > 0) {
+                picked = pickMenu(type, dayUsed[type]);
+              }
+
+              meal.slots[type] = {
+                menuId: picked ? picked.id : null,
+                source: "auto"
+              };
+
+              if (picked) dayUsed[type].add(picked.id);
+            });
           });
+
+          prevDayMainIds = dayUsed.main;
+          prevDaySoupIds = dayUsed.soup;
         }
 
-        return { plan, pools, fallbackStatus };
+        return baseDays;
       },
 
+      /**
+       * 끼니별 영양 합계 및 5대 영양소 균형 계산
+       */
       calcMealSummary(meal) {
-        const items = [meal.main, meal.side, meal.soup].filter(Boolean);
+        if (meal.skipped) {
+          return {
+            skipped: true,
+            calories: 0, carbs: 0, protein: 0, fat: 0, sodium: 0,
+            balance: { carbs: false, protein: false, fat: false, vitamins: false, minerals: false },
+            balancePercent: 0
+          };
+        }
+
+        const rice = STAPLE_RICE_DB[meal.riceName] || STAPLE_RICE_DB["잡곡밥"];
+        const menus = DISH_TYPES.map((t) => this.getMenuById(meal.slots[t]?.menuId)).filter(Boolean);
+
         const total = {
-          calories: meal.rice.calories,
-          carbs: meal.rice.carbs,
-          protein: meal.rice.protein,
-          fat: meal.rice.fat,
-          sodium: meal.rice.sodium,
-          vitamins: new Set(meal.rice.vitamins || []),
-          minerals: new Set(meal.rice.minerals || [])
+          calories: rice.calories,
+          carbs: rice.carbs,
+          protein: rice.protein,
+          fat: rice.fat,
+          sodium: rice.sodium,
+          vitamins: new Set(rice.vitamins || []),
+          minerals: new Set(rice.minerals || [])
         };
 
-        items.forEach((item) => {
+        menus.forEach((item) => {
           total.calories += item.nutrients.calories;
           total.carbs += item.nutrients.carbs;
           total.protein += item.nutrients.protein;
@@ -534,6 +827,7 @@
         const metCount = Object.values(balance).filter(Boolean).length;
 
         return {
+          skipped: false,
           calories: Math.round(total.calories),
           carbs: Number(total.carbs.toFixed(1)),
           protein: Number(total.protein.toFixed(1)),
@@ -544,24 +838,200 @@
         };
       },
 
-      aggregateIngredients(weeklyPlan) {
-        const map = new Map();
+      /**
+       * 재료명 1개와 검색어 1개 정밀 매칭 (1글자 오탐 방지 + 동의어 확장)
+       */
+      matchIngredientKeyword(rawIngName, rawKeyword) {
+        const keyword = rawKeyword.trim().toLowerCase();
+        if (!keyword) return false;
 
-        weeklyPlan.forEach((day) => {
-          day.meals.forEach((meal) => {
-            [meal.main, meal.side, meal.soup].filter(Boolean).forEach((menu) => {
-              menu.ingredients.forEach((ing) => {
-                const key = `${ing.name}__${ing.unit}`;
-                if (!map.has(key)) {
-                  map.set(key, {
-                    key,
-                    name: ing.name,
-                    unit: ing.unit,
-                    amount: 0,
-                    martCategory: ing.martCategory || "기타"
-                  });
+        const cleaned = String(rawIngName || "")
+          .replace(/\([^)]*\)/g, "")
+          .trim()
+          .toLowerCase();
+        if (!cleaned) return false;
+
+        const exclusions = FALSE_POSITIVE_EXCLUSIONS[keyword];
+        if (exclusions && exclusions.some((ex) => cleaned.includes(ex))) {
+          return false;
+        }
+
+        const variants = INGREDIENT_SYNONYMS[keyword] || [keyword];
+        const tokens = cleaned.split(/[\s·\/\-]+/).filter(Boolean);
+
+        return variants.some((v) => {
+          const vLower = v.toLowerCase();
+          if (vLower.length === 1) {
+            return cleaned === vLower || tokens.includes(vLower);
+          }
+          return cleaned.includes(vLower);
+        });
+      },
+
+      matchMenuNameKeyword(menuName, rawKeyword) {
+        const keyword = rawKeyword.trim().toLowerCase();
+        if (!keyword) return false;
+        const nameLower = String(menuName || "").toLowerCase();
+        const exclusions = FALSE_POSITIVE_EXCLUSIONS[keyword];
+        if (exclusions && exclusions.some((ex) => nameLower.includes(ex))) {
+          // 메뉴명 내에 제외어만 포함된 경우(예: 무염 고등어) 오탐 방지
+          const stripped = exclusions.reduce((acc, ex) => acc.replaceAll(ex, ""), nameLower);
+          const variants = INGREDIENT_SYNONYMS[keyword] || [keyword];
+          return variants.some((v) => stripped.includes(v.toLowerCase()));
+        }
+        const variants = INGREDIENT_SYNONYMS[keyword] || [keyword];
+        return variants.some((v) => nameLower.includes(v.toLowerCase()));
+      },
+
+      /**
+       * 메뉴명·재료명 통합 검색 (AND 조건, 분류 필터, 주재료 우선 정렬, 건강 조건 연동)
+       */
+      searchMenus(rawQuery, selectedCategories, options = {}) {
+        const {
+          searchMode = "all",        // 'all' | 'ingredient' | 'name'
+          dishType = "all",          // 'all' | 'main' | 'side' | 'soup'
+          respectHealth = true,
+          mainOnly = false
+        } = options;
+
+        const keywords = Array.from(
+          new Set(
+            String(rawQuery || "")
+              .split(/[\s,]+/)
+              .map((k) => k.trim())
+              .filter(Boolean)
+          )
+        );
+
+        const allMenus = this.getAllMenus().filter((m) => dishType === "all" || m.dishType === dishType);
+        const allMatches = [];
+
+        // 검색어가 비어있고 Pull(특정 슬롯 선택) 또는 분류 탐색 시 전체 후보 반환 가능
+        if (keywords.length === 0) {
+          allMenus.forEach((menu) => {
+            const isHealthSafe = this.satisfiesCategories(menu, selectedCategories);
+            allMatches.push({
+              menu,
+              isHealthSafe,
+              missingCategories: this.getMissingCategories(menu, selectedCategories),
+              nameHits: 0,
+              mainKeywordHits: 0,
+              matchedIngredients: []
+            });
+          });
+        } else {
+          allMenus.forEach((menu) => {
+            const ingPool = mainOnly
+              ? (menu.ingredients || []).filter((i) => i.group !== "양념")
+              : (menu.ingredients || []);
+
+            const matchedIngMap = new Map();
+            let nameHits = 0;
+            let mainKeywordHits = 0;
+
+            const allKeywordsMatched = keywords.every((kw) => {
+              let hitName = false;
+              let hitIng = false;
+
+              if (searchMode === "all" || searchMode === "name") {
+                hitName = this.matchMenuNameKeyword(menu.name, kw);
+                if (hitName) nameHits++;
+              }
+
+              if (searchMode === "all" || searchMode === "ingredient") {
+                const matchedInMenu = ingPool.filter((ing) => this.matchIngredientKeyword(ing.name, kw));
+                if (matchedInMenu.length > 0) {
+                  hitIng = true;
+                  if (matchedInMenu.some((ing) => ing.group !== "양념")) {
+                    mainKeywordHits++;
+                  }
+                  matchedInMenu.forEach((ing) => matchedIngMap.set(ing.name, ing));
                 }
-                map.get(key).amount += Number(ing.amount);
+              }
+
+              if (searchMode === "name") return hitName;
+              if (searchMode === "ingredient") return hitIng;
+              return hitName || hitIng;
+            });
+
+            if (!allKeywordsMatched) return;
+
+            const isHealthSafe = this.satisfiesCategories(menu, selectedCategories);
+            allMatches.push({
+              menu,
+              isHealthSafe,
+              missingCategories: this.getMissingCategories(menu, selectedCategories),
+              nameHits,
+              mainKeywordHits,
+              matchedIngredients: Array.from(matchedIngMap.values())
+            });
+          });
+        }
+
+        // 정렬: 1) 건강 조건 충족 우선 -> 2) 메뉴명 직접 일치 우선 -> 3) 주재료 일치 수 -> 4) 가나다순
+        allMatches.sort((a, b) => {
+          if (a.isHealthSafe !== b.isHealthSafe) return a.isHealthSafe ? -1 : 1;
+          if (b.nameHits !== a.nameHits) return b.nameHits - a.nameHits;
+          if (b.mainKeywordHits !== a.mainKeywordHits) return b.mainKeywordHits - a.mainKeywordHits;
+          return a.menu.name.localeCompare(b.menu.name, "ko");
+        });
+
+        const safeMatches = allMatches.filter((m) => m.isHealthSafe);
+        const excludedCount = allMatches.length - safeMatches.length;
+        const displayed = respectHealth && selectedCategories.length > 0 ? safeMatches : allMatches;
+
+        return {
+          keywords,
+          safeMatches,
+          allMatches,
+          displayed,
+          excludedCount
+        };
+      },
+
+      /**
+       * 다중 식단표별 개별 인분·요일 범위 합산 장보기 계산
+       */
+      aggregateMultiPlanIngredients(plans, planConfigs) {
+        const map = new Map();
+        const activeSummaries = [];
+
+        plans.forEach((plan) => {
+          const cfg = planConfigs[plan.id];
+          if (!cfg || !cfg.checked) return;
+
+          const servings = Math.max(1, Math.min(4, Number(cfg.servings) || 1));
+          const selectedDaySet = new Set(Array.isArray(cfg.days) ? cfg.days : [0, 1, 2, 3, 4, 5, 6]);
+          if (selectedDaySet.size === 0) return;
+
+          activeSummaries.push({
+            id: plan.id,
+            title: plan.title,
+            categories: plan.selectedCategories || [],
+            servings,
+            dayRangeText: formatDayRange(Array.from(selectedDaySet))
+          });
+
+          (plan.days || []).forEach((day) => {
+            if (!selectedDaySet.has(day.dayIndex)) return;
+            (day.meals || []).forEach((meal) => {
+              if (meal.skipped) return;
+              DISH_TYPES.forEach((type) => {
+                const menu = this.getMenuById(meal.slots[type]?.menuId);
+                if (!menu) return;
+                (menu.ingredients || []).forEach((ing) => {
+                  const key = `${ing.name}__${ing.unit}`;
+                  if (!map.has(key)) {
+                    map.set(key, {
+                      key,
+                      name: ing.name,
+                      unit: ing.unit,
+                      amount: 0,
+                      martCategory: ing.martCategory || "기타"
+                    });
+                  }
+                  map.get(key).amount += Number(ing.amount) * servings;
+                });
               });
             });
           });
@@ -589,97 +1059,204 @@
           sortedGrouped.push({ category: cat, items: grouped[cat] });
         });
 
-        return sortedGrouped;
+        return { grouped: sortedGrouped, activeSummaries };
       }
     };
 
     // =========================================================================
-    // 3. 유틸리티 함수
-    // =========================================================================
-    function formatNumber(val) {
-      const rounded = Math.round(val * 10) / 10;
-      return Number.isInteger(rounded) ? String(rounded) : rounded.toFixed(1);
-    }
-
-    function escapeHtml(str) {
-      return String(str)
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;")
-        .replace(/'/g, "&#39;");
-    }
-
-    async function copyTextWithFallback(text) {
-      if (navigator.clipboard && window.isSecureContext) {
-        try {
-          await navigator.clipboard.writeText(text);
-          return true;
-        } catch (e) {
-          // fallback below
-        }
-      }
-      const textarea = document.createElement("textarea");
-      textarea.value = text;
-      textarea.style.position = "fixed";
-      textarea.style.left = "-9999px";
-      textarea.style.top = "0";
-      document.body.appendChild(textarea);
-      textarea.focus();
-      textarea.select();
-      let success = false;
-      try {
-        success = document.execCommand("copy");
-      } catch (e) {
-        success = false;
-      }
-      document.body.removeChild(textarea);
-      return success;
-    }
-
-    // =========================================================================
-    // 4. UI 애플리케이션 컨트롤러
+    // 4. 애플리케이션 상태 및 UI 컨트롤러
     // =========================================================================
     const App = {
       state: {
-        selectedCategories: [],
-        mealMode: 3,
+        // 영속화 대상 (localStorage)
+        activePlanId: null,
+        plans: [],
+        shopping: {
+          selectedPlanConfigs: {}, // { [planId]: { checked, servings, days: [0..6] } }
+          checkedIngredientKeys: []
+        },
+
+        // 런타임 UI 상태
         activeMobileDay: 0,
-        plan: [],
-        pools: { main: [], side: [], soup: [] },
-        fallbackStatus: { lowPoolTypes: [], emptyTypes: [] },
         dataValidation: { loaded: false, count: 0, duplicates: [] },
         activeRecipeMenuId: null,
         recipeServings: 1,
-        shoppingServings: 1,
-        checkedItems: new Set(),
+
+        // 검색 모달 상태
+        searchQuery: "",
+        searchMode: "all",       // 'all' | 'ingredient' | 'name'
+        searchDishType: "all",   // 'all' | 'main' | 'side' | 'soup'
+        searchRespectHealth: true,
+        searchMainOnly: false,
+        searchLimit: 30,
+        searchPullTarget: null,  // null | { dayIndex, mealIndex, dishType }
+        searchPushMenuId: null,  // Push 담기 패널이 열린 메뉴 ID
+        searchPushDraft: { dayIndex: 0, mealIndex: 0 },
+        searchDebounceTimer: null,
+
+        // 토스트
         toastTimer: null
       },
 
       init() {
         this.state.dataValidation = MenuService.validateData();
         document.getElementById("total-db-badge").textContent = `DB ${this.state.dataValidation.count}종`;
+        this.loadFromStorage();
         this.bindGlobalEvents();
-        this.regeneratePlan();
+        this.renderAll();
+      },
+
+      // =======================================================================
+      // 4.1 localStorage 영속화 및 복구
+      // =======================================================================
+      createNewPlanObject(title, selectedCategories = [], mealMode = 3, autoFill = true) {
+        const days = autoFill
+          ? MenuService.fillPlanDays(null, selectedCategories, mealMode)
+          : MenuService.createEmptyDays(selectedCategories, mealMode);
+        return {
+          id: uid("plan"),
+          title,
+          selectedCategories: [...selectedCategories],
+          mealMode,
+          defaultServings: 2,
+          createdAt: new Date().toISOString(),
+          days
+        };
+      },
+
+      loadFromStorage() {
+        let restored = false;
+        let recoveredMissingCount = 0;
+
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (parsed && Array.isArray(parsed.plans) && parsed.plans.length > 0) {
+              const activePlan = parsed.plans.find((p) => p.id === parsed.activePlanId) || parsed.plans[0];
+              this.state.plans = [activePlan];
+              this.state.activePlanId = activePlan.id;
+              this.state.shopping = {
+                selectedPlanConfigs: parsed.shopping?.selectedPlanConfigs || {},
+                checkedIngredientKeys: Array.isArray(parsed.shopping?.checkedIngredientKeys)
+                  ? parsed.shopping.checkedIngredientKeys
+                  : []
+              };
+
+              // 삭제된 menuId 참조 안전 복구 및 레거시 잠금 속성 정리
+              (activePlan.days || []).forEach((day) => {
+                (day.meals || []).forEach((meal) => {
+                  DISH_TYPES.forEach((type) => {
+                    const slot = meal.slots?.[type];
+                    if (slot && "locked" in slot) {
+                      delete slot.locked;
+                    }
+                    if (this.state.dataValidation.loaded && slot && slot.menuId && !MenuService.getMenuById(slot.menuId)) {
+                      meal.slots[type] = { menuId: null, source: "auto" };
+                      recoveredMissingCount++;
+                    }
+                  });
+                });
+              });
+              restored = true;
+            }
+          }
+        } catch (err) {
+          console.warn("localStorage 복원 실패, 기본 식단표로 초기화:", err);
+        }
+
+        if (!restored) {
+          const defaultPlan = this.createNewPlanObject("맞춤형 1주일 식단표", [], 3, true);
+          this.state.plans = [defaultPlan];
+          this.state.activePlanId = defaultPlan.id;
+          this.state.shopping = {
+            selectedPlanConfigs: {
+              [defaultPlan.id]: { checked: true, servings: 2, days: [0, 1, 2, 3, 4, 5, 6] }
+            },
+            checkedIngredientKeys: []
+          };
+        }
+
+        this.syncShoppingConfigs();
+        this.saveToStorage();
+
+        if (recoveredMissingCount > 0) {
+          setTimeout(() => {
+            this.showToast(`DB에서 삭제된 메뉴 ${recoveredMissingCount}건이 빈 슬롯으로 안전 복구되었습니다.`);
+          }, 300);
+        }
+      },
+
+      saveToStorage() {
+        try {
+          const payload = {
+            version: 2,
+            activePlanId: this.state.activePlanId,
+            plans: this.state.plans,
+            shopping: this.state.shopping
+          };
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+        } catch (err) {
+          console.warn("localStorage 저장 실패:", err);
+        }
+      },
+
+      syncShoppingConfigs() {
+        const prevConfigs = this.state.shopping.selectedPlanConfigs || {};
+        const plan = this.getActivePlan();
+        if (!plan) return;
+
+        const existing = prevConfigs[plan.id];
+        this.state.shopping.selectedPlanConfigs = {
+          [plan.id]: {
+            checked: true,
+            servings: existing?.servings || plan.defaultServings || 2,
+            days: Array.isArray(existing?.days) ? existing.days : [0, 1, 2, 3, 4, 5, 6]
+          }
+        };
+      },
+
+      getActivePlan() {
+        return this.state.plans.find((p) => p.id === this.state.activePlanId) || this.state.plans[0];
+      },
+
+      // =======================================================================
+      // 4.2 전역 이벤트 및 모달 스택 관리
+      // =======================================================================
+      updateBodyModalLock() {
+        const modalIds = ["image-lightbox", "recipe-modal", "shopping-modal", "search-modal", "plan-dialog-modal"];
+        const anyOpen = modalIds.some((id) => {
+          const el = document.getElementById(id);
+          return el && !el.classList.contains("hidden");
+        });
+        document.body.classList.toggle("modal-open", anyOpen);
       },
 
       bindGlobalEvents() {
         document.addEventListener("keydown", (e) => {
           if (e.key === "Escape") {
-            if (!document.getElementById("recipe-modal").classList.contains("hidden")) {
+            if (!document.getElementById("image-lightbox").classList.contains("hidden")) {
+              this.closeImageLightbox();
+            } else if (!document.getElementById("recipe-modal").classList.contains("hidden")) {
               this.closeRecipeModal();
+            } else if (!document.getElementById("plan-dialog-modal").classList.contains("hidden")) {
+              this.closePlanDialog();
             } else if (!document.getElementById("shopping-modal").classList.contains("hidden")) {
               this.closeShoppingModal();
+            } else if (!document.getElementById("search-modal").classList.contains("hidden")) {
+              this.closeSearchModal();
             }
           }
         });
 
-        document.getElementById("recipe-modal").addEventListener("click", (e) => {
-          if (e.target.id === "recipe-modal") this.closeRecipeModal();
-        });
-
-        document.getElementById("shopping-modal").addEventListener("click", (e) => {
-          if (e.target.id === "shopping-modal") this.closeShoppingModal();
+        ["recipe-modal", "shopping-modal", "search-modal", "plan-dialog-modal"].forEach((id) => {
+          document.getElementById(id).addEventListener("click", (e) => {
+            if (e.target.id !== id) return;
+            if (id === "recipe-modal") this.closeRecipeModal();
+            else if (id === "shopping-modal") this.closeShoppingModal();
+            else if (id === "search-modal") this.closeSearchModal();
+            else if (id === "plan-dialog-modal") this.closePlanDialog();
+          });
         });
       },
 
@@ -701,29 +1278,228 @@
         }, 3200);
       },
 
+      // =======================================================================
+      // 4.3 확인 다이얼로그 관리
+      // =======================================================================
+      openPlanDialog(title, bodyHtml) {
+        document.getElementById("plan-dialog-title").textContent = title;
+        document.getElementById("plan-dialog-body").innerHTML = bodyHtml;
+        const modal = document.getElementById("plan-dialog-modal");
+        modal.classList.remove("hidden");
+        modal.classList.add("flex");
+        this.updateBodyModalLock();
+      },
+
+      closePlanDialog() {
+        const modal = document.getElementById("plan-dialog-modal");
+        modal.classList.add("hidden");
+        modal.classList.remove("flex");
+        this.updateBodyModalLock();
+      },
+
+      // =======================================================================
+      // 4.4 식단표 필터·편성·메뉴 새로고침/외식 편집
+      // =======================================================================
       toggleCategory(cat) {
-        const idx = this.state.selectedCategories.indexOf(cat);
-        if (idx >= 0) {
-          this.state.selectedCategories.splice(idx, 1);
-        } else {
-          this.state.selectedCategories.push(cat);
-        }
-        this.state.checkedItems.clear();
-        this.regeneratePlan();
+        const plan = this.getActivePlan();
+        const idx = plan.selectedCategories.indexOf(cat);
+        if (idx >= 0) plan.selectedCategories.splice(idx, 1);
+        else plan.selectedCategories.push(cat);
+
+        // 외식 끼니는 유지하고 새 건강 조건으로 식단 갱신
+        plan.days = MenuService.fillPlanDays(plan.days, plan.selectedCategories, plan.mealMode, { preserveSkipped: true });
+        this.saveToStorage();
+        this.renderAll();
       },
 
       resetCategories() {
-        this.state.selectedCategories = [];
-        this.state.checkedItems.clear();
-        this.regeneratePlan();
-        this.showToast("선택된 조건이 초기화되어 일반 5대 영양소 균형식으로 편성되었습니다.");
+        const plan = this.getActivePlan();
+        plan.selectedCategories = [];
+        plan.days = MenuService.fillPlanDays(plan.days, plan.selectedCategories, plan.mealMode, { preserveSkipped: true });
+        this.saveToStorage();
+        this.renderAll();
+        this.showToast("건강 조건이 초기화되어 일반 균형식으로 갱신되었습니다.");
       },
 
       setMealMode(mode) {
-        if (this.state.mealMode === mode) return;
-        this.state.mealMode = mode;
-        this.state.checkedItems.clear();
-        this.regeneratePlan();
+        const plan = this.getActivePlan();
+        if (plan.mealMode === mode) return;
+        const riceOptions = MenuService.getStapleRicePool(plan.selectedCategories);
+
+        if (mode === 2) {
+          // 아침 제거, 점심·저녁 유지
+          plan.days.forEach((day) => {
+            day.meals = day.meals.filter((m) => m.mealName !== "아침");
+          });
+        } else {
+          // 아침 추가(빈 슬롯 생성 후 자동 채우기), 기존 점심·저녁 보존
+          plan.days.forEach((day, dIdx) => {
+            if (!day.meals.some((m) => m.mealName === "아침")) {
+              day.meals.unshift({
+                mealName: "아침",
+                riceName: riceOptions[dIdx % riceOptions.length],
+                skipped: false,
+                slots: {
+                  main: { menuId: null, source: "auto" },
+                  side: { menuId: null, source: "auto" },
+                  soup: { menuId: null, source: "auto" }
+                }
+              });
+            }
+          });
+          plan.days = MenuService.fillPlanDays(plan.days, plan.selectedCategories, 3, {
+            preserveSkipped: true,
+            fillEmptyOnly: true
+          });
+        }
+
+        plan.mealMode = mode;
+        this.saveToStorage();
+        this.renderAll();
+        this.showToast(`1일 ${mode}끼 모드로 전환되었습니다.`);
+      },
+
+      countSkippedMeals(plan) {
+        let count = 0;
+        (plan.days || []).forEach((d) => {
+          (d.meals || []).forEach((m) => {
+            if (m.skipped) count++;
+          });
+        });
+        return count;
+      },
+
+      requestFullRegenerate() {
+        const plan = this.getActivePlan();
+        const skippedCount = this.countSkippedMeals(plan);
+        if (skippedCount === 0) {
+          this.confirmFullRegenerate();
+          return;
+        }
+        this.openPlanDialog("전체 새로 생성 확인", `
+          <div class="space-y-4">
+            <p class="text-sm text-slate-700 leading-relaxed">
+              현재 식단표에 <strong>외식 설정(${skippedCount}건)</strong>이 포함되어 있습니다.<br/>
+              전체 새로 생성을 진행하면 외식 설정이 모두 초기화됩니다.
+            </p>
+            <div class="flex flex-wrap justify-end gap-2">
+              <button type="button" onclick="App.closePlanDialog()" class="px-4 py-2 rounded-xl border border-slate-300 text-xs font-semibold text-slate-700 hover:bg-slate-50">
+                취소
+              </button>
+              <button type="button" onclick="App.confirmFullRegenerate()" class="px-4 py-2 rounded-xl bg-green-600 hover:bg-green-700 text-white text-xs font-bold">
+                전체 새로 생성
+              </button>
+            </div>
+          </div>
+        `);
+      },
+
+      confirmFullRegenerate() {
+        const plan = this.getActivePlan();
+        plan.days = MenuService.fillPlanDays(null, plan.selectedCategories, plan.mealMode);
+        this.saveToStorage();
+        this.closePlanDialog();
+        this.renderAll();
+        this.showToast("7일 식단이 전체 새로 생성되었습니다.");
+      },
+
+      toggleSkipMeal(dayIdx, mealIdx) {
+        const plan = this.getActivePlan();
+        const meal = plan.days[dayIdx]?.meals[mealIdx];
+        if (!meal) return;
+        meal.skipped = !meal.skipped;
+        this.saveToStorage();
+        this.renderWeeklyGrid();
+        this.renderMobileView();
+        this.showToast(
+          meal.skipped
+            ? `${DAYS[dayIdx]}요일 ${meal.mealName}을 외식/생략으로 표시했습니다. (장보기 제외)`
+            : `${DAYS[dayIdx]}요일 ${meal.mealName} 식단이 복원되었습니다.`
+        );
+      },
+
+      canSwapSlot(plan, meal, dishType) {
+        if (meal.skipped) return false;
+        const slot = meal.slots[dishType];
+        const pools = MenuService.getPoolsByType(plan.selectedCategories);
+        return pools[dishType].some((m) => m.id !== slot?.menuId);
+      },
+
+      swapSlot(dayIdx, mealIdx, dishType) {
+        const plan = this.getActivePlan();
+        const day = plan.days[dayIdx];
+        const meal = day?.meals[mealIdx];
+        if (!meal || meal.skipped) return;
+
+        const slot = meal.slots[dishType] || { menuId: null, source: "auto" };
+        const pools = MenuService.getPoolsByType(plan.selectedCategories);
+        const alternatives = pools[dishType].filter((m) => m.id !== slot.menuId);
+        if (alternatives.length === 0) {
+          this.showToast(`교체할 다른 ${DISH_TYPE_LABELS[dishType]} 후보가 없습니다.`, true);
+          return;
+        }
+
+        const usedToday = new Set();
+        day.meals.forEach((m, i) => {
+          if (i !== mealIdx && !m.skipped && m.slots[dishType]?.menuId) {
+            usedToday.add(m.slots[dishType].menuId);
+          }
+        });
+
+        const preferred = alternatives.filter((m) => !usedToday.has(m.id));
+        const list = preferred.length > 0 ? preferred : alternatives;
+        const picked = list[Math.floor(Math.random() * list.length)];
+        meal.slots[dishType] = { menuId: picked.id, source: "auto" };
+
+        this.saveToStorage();
+        this.renderWeeklyGrid();
+        this.renderMobileView();
+        this.showToast(`${DAYS[dayIdx]}요일 ${meal.mealName} ${DISH_TYPE_LABELS[dishType]}이(가) '${picked.name}'(으)로 변경되었습니다.`);
+      },
+
+      swapMeal(dayIdx, mealIdx) {
+        const plan = this.getActivePlan();
+        const day = plan.days[dayIdx];
+        const meal = day.meals[mealIdx];
+        if (meal.skipped) return;
+
+        const pools = MenuService.getPoolsByType(plan.selectedCategories);
+        let swappedAny = false;
+
+        DISH_TYPES.forEach((type) => {
+          const slot = meal.slots[type] || { menuId: null, source: "auto" };
+          const alternatives = pools[type].filter((m) => m.id !== slot.menuId);
+          if (alternatives.length === 0) return;
+
+          const usedToday = new Set();
+          day.meals.forEach((m, i) => {
+            if (i !== mealIdx && !m.skipped && m.slots[type]?.menuId) {
+              usedToday.add(m.slots[type].menuId);
+            }
+          });
+
+          const preferred = alternatives.filter((m) => !usedToday.has(m.id));
+          const list = preferred.length > 0 ? preferred : alternatives;
+          const picked = list[Math.floor(Math.random() * list.length)];
+          meal.slots[type] = { menuId: picked.id, source: "auto" };
+          swappedAny = true;
+        });
+
+        if (swappedAny) {
+          this.saveToStorage();
+          this.renderWeeklyGrid();
+          this.renderMobileView();
+          this.showToast(`${DAYS[dayIdx]}요일 ${meal.mealName} 메뉴가 교체되었습니다.`);
+        }
+      },
+
+      canSwapMeal(plan, meal) {
+        if (meal.skipped) return false;
+        const pools = MenuService.getPoolsByType(plan.selectedCategories);
+        return DISH_TYPES.some((type) => {
+          const slot = meal.slots[type];
+          return pools[type].some((m) => m.id !== slot?.menuId);
+        });
       },
 
       setActiveMobileDay(dayIdx) {
@@ -731,61 +1507,9 @@
         this.renderMobileView();
       },
 
-      regeneratePlan() {
-        const result = MenuService.generateWeeklyPlan(this.state.selectedCategories, this.state.mealMode);
-        this.state.plan = result.plan;
-        this.state.pools = result.pools;
-        this.state.fallbackStatus = result.fallbackStatus;
-        this.state.checkedItems.clear();
-        this.renderAll();
-      },
-
-      swapMeal(dayIdx, mealIdx) {
-        const day = this.state.plan[dayIdx];
-        const meal = day.meals[mealIdx];
-        const pools = this.state.pools;
-
-        const canSwapType = (type) => {
-          const current = meal[type];
-          return pools[type].filter((m) => !current || m.id !== current.id);
-        };
-
-        const otherDayIds = (type) => {
-          const ids = new Set();
-          day.meals.forEach((m, i) => {
-            if (i !== mealIdx && m[type]) ids.add(m[type].id);
-          });
-          return ids;
-        };
-
-        let swappedAny = false;
-        ["main", "side", "soup"].forEach((type) => {
-          const alternatives = canSwapType(type);
-          if (alternatives.length === 0) return;
-
-          const usedToday = otherDayIds(type);
-          const preferred = alternatives.filter((m) => !usedToday.has(m.id));
-          const list = preferred.length > 0 ? preferred : alternatives;
-          meal[type] = list[Math.floor(Math.random() * list.length)];
-          swappedAny = true;
-        });
-
-        if (swappedAny) {
-          this.state.checkedItems.clear();
-          this.renderWeeklyGrid();
-          this.renderMobileView();
-          this.showToast(`${day.dayName}요일 ${meal.mealName} 메뉴가 교체되었습니다.`);
-        }
-      },
-
-      canSwapMeal(meal) {
-        const pools = this.state.pools;
-        return ["main", "side", "soup"].some((type) => {
-          const current = meal[type];
-          return pools[type].some((m) => !current || m.id !== current.id);
-        });
-      },
-
+      // =======================================================================
+      // 4.5 메인 UI 렌더링
+      // =======================================================================
       renderAll() {
         this.renderHeaderControls();
         this.renderStatusBanners();
@@ -795,9 +1519,10 @@
       },
 
       renderHeaderControls() {
+        const plan = this.getActivePlan();
         const btn3 = document.getElementById("btn-mode-3");
         const btn2 = document.getElementById("btn-mode-2");
-        if (this.state.mealMode === 3) {
+        if (plan.mealMode === 3) {
           btn3.className = "px-2.5 py-1 text-xs font-semibold rounded-md transition bg-green-600 text-white";
           btn2.className = "px-2.5 py-1 text-xs font-medium rounded-md transition text-slate-600 hover:text-slate-900";
         } else {
@@ -807,9 +1532,9 @@
 
         const container = document.getElementById("category-chips");
         container.innerHTML = ALL_CATEGORIES.map((cat) => {
-          const selected = this.state.selectedCategories.includes(cat);
+          const selected = plan.selectedCategories.includes(cat);
           const activeClasses = selected
-            ? "bg-green-600 text-white border-green-600 shadow-2xs"
+            ? "bg-green-600 text-white border-green-600 shadow-sm"
             : "bg-white text-slate-700 border-slate-300 hover:border-green-500 hover:bg-green-50";
           const checkIcon = selected
             ? `<svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>`
@@ -824,7 +1549,7 @@
         }).join("");
 
         const badge = document.getElementById("selected-count-badge");
-        const count = this.state.selectedCategories.length;
+        const count = plan.selectedCategories.length;
         badge.textContent = `적용 조건 ${count}개`;
         badge.className = count > 0
           ? "inline-flex items-center px-2.5 py-1 rounded-full text-xs font-bold bg-green-100 text-green-800"
@@ -833,31 +1558,32 @@
 
       renderStatusBanners() {
         const container = document.getElementById("status-banners");
-        const selected = this.state.selectedCategories;
-        const limits = MenuService.getStrictLimits(selected);
-        const riceList = MenuService.getStapleRicePool(selected).join(" / ");
-        const { lowPoolTypes, emptyTypes } = this.state.fallbackStatus;
         const { loaded, duplicates } = this.state.dataValidation;
 
-        let html = "";
-
-        // menu-data.js 로드 실패 또는 문법 오류 경고
         if (!loaded) {
-          html += `
+          container.innerHTML = `
             <div class="bg-red-50 border-2 border-red-400 rounded-xl px-4 py-3 text-red-900 text-xs sm:text-sm space-y-1">
               <div class="font-bold">외부 메뉴 데이터 파일(menu-data.js)을 불러오지 못했습니다.</div>
               <div>1) <code>index.html</code>과 <code>menu-data.js</code>가 같은 폴더에 있는지 확인해 주세요.</div>
-              <div>2) <code>menu-data.js</code>에 새 메뉴를 추가한 경우 객체 사이 쉼표(<code>,</code>)나 괄호가 빠졌는지 확인해 주세요.</div>
+              <div>2) <code>menu-data.js</code>에 새 메뉴를 추가한 경우 쉼표(<code>,</code>)나 괄호 문법 오류를 확인해 주세요.</div>
             </div>
           `;
-          container.innerHTML = html;
           return;
         }
+
+        const plan = this.getActivePlan();
+        const selected = plan.selectedCategories;
+        const pools = MenuService.getPoolsByType(selected);
+        const fallback = MenuService.getFallbackStatus(pools);
+        const limits = MenuService.getStrictLimits(selected);
+        const riceList = MenuService.getStapleRicePool(selected).join(" / ");
+
+        let html = "";
 
         if (duplicates.length > 0) {
           html += `
             <div class="bg-amber-50 border border-amber-300 rounded-xl px-3 py-2 text-amber-900 text-xs">
-              <strong>데이터 점검 알림:</strong> <code>menu-data.js</code>에 중복된 <code>id</code>(${escapeHtml(duplicates.join(", "))})가 있습니다. 고유한 ID로 변경해 주세요.
+              <strong>데이터 점검 알림:</strong> <code>menu-data.js</code>에 중복된 <code>id</code>(${escapeHtml(duplicates.join(", "))})가 있습니다.
             </div>
           `;
         }
@@ -869,11 +1595,11 @@
           limitChips.push(`주식: ${riceList}`);
 
           html += `
-            <div class="bg-white border border-green-200/90 rounded-xl px-3 py-2 shadow-2xs flex flex-col md:flex-row md:items-center md:justify-between gap-1.5">
+            <div class="bg-white border border-green-200 rounded-xl px-3 py-2 shadow-sm flex flex-col md:flex-row md:items-center md:justify-between gap-1.5">
               <div class="flex flex-wrap items-center gap-2 text-xs">
                 <span class="font-bold px-2 py-0.5 rounded-md bg-green-600 text-white">AND · 금지 우선</span>
                 <span class="font-bold text-slate-900">${selected.join(" · ")}</span>
-                <span class="text-slate-500">(메인 ${this.state.pools.main.length} · 반찬 ${this.state.pools.side.length} · 국 ${this.state.pools.soup.length}종)</span>
+                <span class="text-slate-500">(안전 풀: 메인 ${pools.main.length} · 반찬 ${pools.side.length} · 국 ${pools.soup.length}종)</span>
               </div>
               <div class="flex flex-wrap items-center gap-1">
                 ${limitChips.map((txt) => `<span class="text-[11px] font-semibold px-2 py-0.5 rounded-md bg-green-50 text-green-800 border border-green-200">${escapeHtml(txt)}</span>`).join("")}
@@ -882,26 +1608,26 @@
           `;
         } else {
           html += `
-            <div class="bg-white border border-slate-200/90 rounded-xl px-3 py-2 shadow-2xs flex flex-wrap items-center justify-between gap-2 text-xs">
-              <span class="text-slate-700"><strong class="text-slate-900">일반 5대 영양소 균형식</strong> 적용 중 (상단 카테고리 선택 시 맞춤 필터링)</span>
+            <div class="bg-white border border-slate-200 rounded-xl px-3 py-2 shadow-sm flex flex-wrap items-center justify-between gap-2 text-xs">
+              <span class="text-slate-700"><strong class="text-slate-900">일반 5대 영양소 균형식</strong> · 메뉴별 새로고침·직접 수정·외식 설정 지원</span>
               <span class="font-semibold px-2 py-0.5 rounded-md bg-slate-100 text-slate-700">주식: ${escapeHtml(riceList)}</span>
             </div>
           `;
         }
 
-        if (lowPoolTypes.length > 0) {
+        if (fallback.lowPoolTypes.length > 0) {
           html += `
             <div class="bg-amber-50 border border-amber-300 rounded-xl px-3 py-2 flex items-center gap-2 text-amber-900 text-xs">
               <svg class="w-4 h-4 text-amber-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
-              <span><strong>안전 메뉴 순환 편성:</strong> ${escapeHtml(lowPoolTypes.join(", "))} 후보가 7종 미만이어서 안전 메뉴만 순환 편성되었습니다.</span>
+              <span><strong>안전 메뉴 순환 편성:</strong> ${escapeHtml(fallback.lowPoolTypes.join(", "))} 후보가 7종 미만이어서 안전 메뉴만 순환 편성됩니다.</span>
             </div>
           `;
         }
 
-        if (emptyTypes.length > 0) {
+        if (fallback.emptyTypes.length > 0) {
           html += `
             <div class="bg-red-50 border border-red-300 rounded-xl px-3 py-2 flex items-center justify-between gap-2 text-red-900 text-xs">
-              <span><strong>조건 충족 메뉴 없음 (${escapeHtml(emptyTypes.join(", "))}):</strong> 위험 메뉴 대체 없이 미배정 유지되었습니다.</span>
+              <span><strong>안전 조건 충족 메뉴 없음 (${escapeHtml(fallback.emptyTypes.join(", "))}):</strong> 금지 우선 원칙에 따라 미배정 유지되었습니다.</span>
               <button type="button" onclick="App.resetCategories()" class="shrink-0 px-2.5 py-1 rounded-lg bg-red-600 hover:bg-red-700 text-white font-semibold">조건 초기화</button>
             </div>
           `;
@@ -910,14 +1636,40 @@
         container.innerHTML = html;
       },
 
-      buildMealCardHtml(dayIdx, mealIdx, meal, isMobile = false) {
+      buildMealCardHtml(plan, dayIdx, mealIdx, meal, isMobile = false) {
         const summary = MenuService.calcMealSummary(meal);
-        const swappable = this.canSwapMeal(meal);
-        const limits = MenuService.getStrictLimits(this.state.selectedCategories);
-        const sodiumWarn = limits.maxSodium !== null && summary.sodium > limits.maxSodium;
+        const swappable = this.canSwapMeal(plan, meal);
+        const limits = MenuService.getStrictLimits(plan.selectedCategories);
+        const sodiumWarn = !meal.skipped && limits.maxSodium !== null && summary.sodium > limits.maxSodium;
+        const rice = STAPLE_RICE_DB[meal.riceName] || STAPLE_RICE_DB["잡곡밥"];
 
-        const renderMenuSlot = (type, item) => {
+        const cardWrapperClass = isMobile
+          ? `meal-card rounded-xl border p-3 space-y-1.5 shadow-sm ${meal.skipped ? "bg-slate-50 border-slate-200 opacity-75" : "bg-white border-slate-200"}`
+          : `meal-card border-b border-slate-200/80 p-2 space-y-1 ${meal.skipped ? "bg-slate-50/90 opacity-75" : "bg-white"}`;
+
+        if (meal.skipped) {
+          return `
+            <div class="${cardWrapperClass}">
+              <div class="flex items-center justify-between gap-1 pb-1 border-b border-slate-200/70">
+                <span class="text-xs font-bold text-slate-500">${meal.mealName}</span>
+                <button type="button" onclick="App.toggleSkipMeal(${dayIdx}, ${mealIdx})"
+                  class="no-print px-2 py-0.5 rounded-md text-[10px] font-bold border border-green-500 bg-white text-green-700 hover:bg-green-50 transition">
+                  식단 복원
+                </button>
+              </div>
+              <div class="py-4 text-center space-y-0.5">
+                <div class="text-xs font-bold text-slate-500">외식 / 식사 생략</div>
+                <div class="text-[10px] text-slate-400">영양 합계 · 장보기 제외</div>
+              </div>
+            </div>
+          `;
+        }
+
+        const renderMenuSlot = (type) => {
+          const slot = meal.slots[type] || { menuId: null, source: "auto" };
+          const item = MenuService.getMenuById(slot.menuId);
           const label = DISH_TYPE_LABELS[type];
+          const shortLabel = label === "메인반찬" ? "메인" : label;
           const tagColor = type === "main"
             ? "bg-green-100 text-green-800"
             : type === "side"
@@ -926,19 +1678,48 @@
 
           if (!item) {
             return `
-              <div class="flex items-center justify-between gap-1 py-0.5 px-1.5 rounded-md bg-red-50 border border-red-200 text-[11px] text-red-700">
-                <span class="font-semibold">${label}</span>
-                <span>미배정</span>
+              <div class="flex items-center justify-between gap-1 py-0.5 px-1 rounded-md border border-dashed border-slate-300 bg-slate-50/70">
+                <div class="flex items-center gap-1 min-w-0">
+                  <span class="shrink-0 text-[10px] font-bold px-1 rounded leading-4 ${tagColor} opacity-75">${shortLabel}</span>
+                  <span class="text-[11px] text-slate-400 truncate">비어 있음</span>
+                </div>
+                <button type="button" onclick="App.openSearchForSlot(${dayIdx}, ${mealIdx}, '${type}')"
+                  class="no-print shrink-0 px-1.5 py-0.5 rounded text-[10px] font-bold text-green-700 hover:bg-green-100 transition">
+                  + 선택
+                </button>
               </div>
             `;
           }
 
+          const missingCats = MenuService.getMissingCategories(item, plan.selectedCategories);
+          const hasViolation = missingCats.length > 0;
+          const slotSwappable = this.canSwapSlot(plan, meal, type);
+
           return `
-            <button type="button" onclick="App.openRecipeModal('${item.id}')" title="${escapeHtml(item.name)}"
-              class="meal-item-btn w-full text-left flex items-center gap-1 py-0.5 px-1 rounded-md hover:bg-emerald-50/80 transition group">
-              <span class="shrink-0 text-[10px] font-bold px-1 rounded leading-4 ${tagColor}">${label === "메인반찬" ? "메인" : label}</span>
-              <span class="text-xs font-medium text-slate-800 group-hover:text-green-700 group-hover:underline truncate">${escapeHtml(item.name)}</span>
-            </button>
+            <div class="flex items-center justify-between gap-0.5 py-0.5 px-1 rounded-md hover:bg-emerald-50/80 transition group">
+              <button type="button" onclick="App.openRecipeModal('${item.id}')" title="${escapeHtml(item.name)}${hasViolation ? " (주의: " + missingCats.join("·") + " 조건 제외)" : ""}"
+                class="meal-item-btn flex-1 min-w-0 text-left flex items-center gap-1">
+                <span class="shrink-0 text-[10px] font-bold px-1 rounded leading-4 ${tagColor}">${shortLabel}</span>
+                <span class="text-xs font-medium text-slate-800 group-hover:text-green-700 group-hover:underline truncate">${escapeHtml(item.name)}</span>
+                ${hasViolation ? `<span title="${escapeHtml(missingCats.join("·"))} 조건 미충족 메뉴" class="shrink-0 text-[9px] font-bold px-1 rounded bg-red-100 text-red-700">주의</span>` : ""}
+              </button>
+
+              <!-- 슬롯 개별 액션: 새로고침 / 수정(검색) -->
+              <div class="no-print shrink-0 flex items-center gap-0.5">
+                <button type="button" onclick="App.swapSlot(${dayIdx}, ${mealIdx}, '${type}')" ${slotSwappable ? "" : "disabled"}
+                  title="${slotSwappable ? `다른 ${label}으로 새로고침` : `교체할 다른 ${label} 후보 없음`}"
+                  aria-label="${label} 새로고침"
+                  class="p-0.5 rounded transition ${slotSwappable ? "text-slate-300 hover:text-green-700 hover:bg-green-100" : "text-slate-200 cursor-not-allowed"}">
+                  <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+                </button>
+                <button type="button" onclick="App.openSearchForSlot(${dayIdx}, ${mealIdx}, '${type}')"
+                  title="검색해서 다른 ${label}으로 수정"
+                  aria-label="${label} 수정"
+                  class="p-0.5 rounded text-slate-300 hover:text-green-700 hover:bg-green-100 transition">
+                  <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"/></svg>
+                </button>
+              </div>
+            </div>
           `;
         };
 
@@ -950,42 +1731,42 @@
           { key: "minerals", label: "무" }
         ].map((b) => {
           const ok = summary.balance[b.key];
-          return `<span class="inline-flex items-center justify-center w-4 h-4 rounded-md text-[9px] font-bold ${ok ? "bg-green-100 text-green-800" : "bg-slate-100 text-slate-400"}">${b.label}</span>`;
+          return `<span class="inline-flex items-center justify-center w-4 h-4 rounded text-[9px] font-bold ${ok ? "bg-green-100 text-green-800" : "bg-slate-100 text-slate-400"}">${b.label}</span>`;
         }).join("");
-
-        const cardWrapperClass = isMobile
-          ? "meal-card bg-white rounded-xl border border-slate-200 shadow-2xs p-3 space-y-1.5"
-          : "meal-card bg-white border-b border-slate-200/80 p-2 space-y-1";
 
         return `
           <div class="${cardWrapperClass}">
             <div class="flex items-center justify-between gap-1 pb-1 border-b border-slate-100">
-              <span class="text-xs font-bold text-slate-800">${meal.mealName}</span>
               <div class="flex items-center gap-1">
-                <span class="text-[10px] font-semibold ${sodiumWarn ? "text-amber-700" : "text-slate-500"}">${summary.calories}kcal</span>
-                <button type="button"
-                  onclick="App.swapMeal(${dayIdx}, ${mealIdx})"
-                  ${swappable ? "" : "disabled"}
-                  title="${swappable ? "이 끼니 메뉴 교체" : "교체할 대체 후보 없음"}"
-                  class="no-print px-1.5 py-0.5 rounded-md text-[10px] font-semibold border transition ${
-                    swappable
-                      ? "border-slate-200 text-slate-600 hover:border-green-500 hover:text-green-700 hover:bg-green-50"
-                      : "border-slate-200 bg-slate-100 text-slate-400 cursor-not-allowed"
-                  }">
+                <span class="text-xs font-bold text-slate-800">${meal.mealName}</span>
+                <span class="text-[10px] font-semibold ${sodiumWarn ? "text-amber-700" : "text-slate-400"}">${summary.calories}kcal</span>
+              </div>
+              <div class="no-print flex items-center gap-1">
+                <button type="button" onclick="App.swapMeal(${dayIdx}, ${mealIdx})" ${swappable ? "" : "disabled"}
+                  title="${swappable ? "이 끼니 메뉴 랜덤 교체" : "교체할 후보 없음"}"
+                  class="px-1.5 py-0.5 rounded text-[10px] font-semibold border transition ${swappable
+            ? "border-slate-200 text-slate-600 hover:border-green-500 hover:text-green-700 hover:bg-green-50"
+            : "border-slate-200 bg-slate-100 text-slate-400 cursor-not-allowed"
+          }">
                   교체
+                </button>
+                <button type="button" onclick="App.toggleSkipMeal(${dayIdx}, ${mealIdx})"
+                  title="이 끼니를 외식/생략으로 표시 (장보기 제외)"
+                  class="px-1.5 py-0.5 rounded text-[10px] font-semibold border border-slate-200 text-slate-500 hover:border-amber-400 hover:text-amber-700 hover:bg-amber-50 transition">
+                  외식
                 </button>
               </div>
             </div>
 
-            <div class="flex items-center gap-1 px-1.5 py-0.5 rounded-md bg-slate-50/90 border border-slate-100">
+            <div class="flex items-center gap-1 px-1.5 py-0.5 rounded-md bg-slate-50 border border-slate-100">
               <span class="shrink-0 text-[10px] font-bold px-1 rounded leading-4 bg-amber-100 text-amber-800">주식</span>
-              <span class="text-[11px] font-semibold text-slate-700 truncate">${escapeHtml(meal.rice.name)}</span>
+              <span class="text-[11px] font-semibold text-slate-700 truncate">${escapeHtml(rice.name)}</span>
             </div>
 
             <div class="space-y-0.5">
-              ${renderMenuSlot("main", meal.main)}
-              ${renderMenuSlot("side", meal.side)}
-              ${renderMenuSlot("soup", meal.soup)}
+              ${renderMenuSlot("main")}
+              ${renderMenuSlot("side")}
+              ${renderMenuSlot("soup")}
             </div>
 
             <div class="pt-1 border-t border-slate-100 flex items-center justify-between gap-1">
@@ -998,10 +1779,12 @@
 
       buildDaySummaryHtml(day, isMobile = false) {
         let totalCarbs = 0, totalProtein = 0, totalFat = 0, totalSodium = 0;
-        let balanceSum = 0;
+        let balanceSum = 0, activeMeals = 0;
 
         day.meals.forEach((meal) => {
           const s = MenuService.calcMealSummary(meal);
+          if (s.skipped) return;
+          activeMeals++;
           totalCarbs += s.carbs;
           totalProtein += s.protein;
           totalFat += s.fat;
@@ -1009,7 +1792,7 @@
           balanceSum += s.balancePercent;
         });
 
-        const avgBalance = Math.round(balanceSum / day.meals.length);
+        const avgBalance = activeMeals > 0 ? Math.round(balanceSum / activeMeals) : 0;
         const wrapperClass = isMobile
           ? "bg-slate-50 rounded-xl border border-slate-200 p-3 text-xs space-y-1.5"
           : "bg-slate-50/90 p-2 text-[10px] space-y-1 mt-auto";
@@ -1030,17 +1813,18 @@
       },
 
       renderWeeklyGrid() {
+        const plan = this.getActivePlan();
         const grid = document.getElementById("weekly-grid");
-        grid.innerHTML = this.state.plan.map((day, dayIdx) => {
+        grid.innerHTML = plan.days.map((day, dayIdx) => {
           const dayTotalKcal = day.meals.reduce((sum, m) => sum + MenuService.calcMealSummary(m).calories, 0);
           return `
-            <div class="day-column bg-white rounded-xl border border-slate-200/90 shadow-xs overflow-hidden flex flex-col">
-              <div class="bg-emerald-50/90 text-slate-800 border-b border-emerald-100 px-2.5 py-2 flex items-center justify-between">
-                <span class="font-bold text-xs tracking-wide">${day.dayName}요일</span>
+            <div class="day-column bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden flex flex-col">
+              <div class="bg-emerald-50 text-slate-800 border-b border-emerald-100 px-2.5 py-2 flex items-center justify-between">
+                <span class="font-bold text-xs tracking-wide">${DAYS[dayIdx]}요일</span>
                 <span class="text-[11px] font-bold text-green-700">${dayTotalKcal} kcal</span>
               </div>
               <div class="flex-1 flex flex-col">
-                ${day.meals.map((meal, mealIdx) => this.buildMealCardHtml(dayIdx, mealIdx, meal, false)).join("")}
+                ${day.meals.map((meal, mealIdx) => this.buildMealCardHtml(plan, dayIdx, mealIdx, meal, false)).join("")}
                 ${this.buildDaySummaryHtml(day, false)}
               </div>
             </div>
@@ -1049,6 +1833,7 @@
       },
 
       renderMobileView() {
+        const plan = this.getActivePlan();
         const tabs = document.getElementById("mobile-day-tabs");
         const content = document.getElementById("mobile-day-content");
 
@@ -1056,43 +1841,452 @@
           const active = idx === this.state.activeMobileDay;
           return `
             <button type="button" onclick="App.setActiveMobileDay(${idx})"
-              class="touch-btn rounded-lg text-sm font-bold transition ${
-                active ? "bg-green-600 text-white shadow-2xs" : "text-slate-600 hover:bg-slate-100"
-              }">
+              class="touch-btn rounded-lg text-sm font-bold transition ${active ? "bg-green-600 text-white shadow-sm" : "text-slate-600 hover:bg-slate-100"
+            }">
               ${d}
             </button>
           `;
         }).join("");
 
-        const day = this.state.plan[this.state.activeMobileDay];
+        const day = plan.days[this.state.activeMobileDay];
         if (!day) return;
 
         content.innerHTML = `
           <div class="space-y-2.5">
             <div class="flex items-center justify-between px-1">
-              <h2 class="text-base font-bold text-slate-900">${day.dayName}요일 식단 (${this.state.mealMode}끼)</h2>
-              <span class="text-xs text-slate-500">메뉴 클릭 시 상세 레시피 확인</span>
+              <h2 class="text-base font-bold text-slate-900">${DAYS[day.dayIndex]}요일 식단 (${plan.mealMode}끼)</h2>
+              <span class="text-xs text-slate-500">메뉴 클릭 시 레시피 · 연필 클릭 시 수정</span>
             </div>
-            ${day.meals.map((meal, mealIdx) => this.buildMealCardHtml(day.dayIndex, mealIdx, meal, true)).join("")}
+            ${day.meals.map((meal, mealIdx) => this.buildMealCardHtml(plan, day.dayIndex, mealIdx, meal, true)).join("")}
             ${this.buildDaySummaryHtml(day, true)}
           </div>
         `;
       },
 
       updatePrintHeader() {
+        const plan = this.getActivePlan();
         const titleEl = document.getElementById("print-title");
         const metaEl = document.getElementById("print-meta");
-        const cats = this.state.selectedCategories;
-        titleEl.textContent = cats.length > 0
-          ? `[${cats.join(" · ")} 맞춤 1주일 식단표]`
-          : "[일반 5대 영양소 균형 1주일 식단표]";
+        const catStr = plan.selectedCategories.length > 0 ? ` (${plan.selectedCategories.join(" · ")})` : " (일반 5대 영양소 균형식)";
+        titleEl.textContent = `[맞춤형 1주일 식단표${catStr}]`;
         const today = new Date();
-        metaEl.textContent = `1일 ${this.state.mealMode}끼 기준 · 생성일 ${today.getFullYear()}.${String(today.getMonth() + 1).padStart(2, "0")}.${String(today.getDate()).padStart(2, "0")}`;
+        metaEl.textContent = `1일 ${plan.mealMode}끼 기준 · 출력일 ${today.getFullYear()}.${String(today.getMonth() + 1).padStart(2, "0")}.${String(today.getDate()).padStart(2, "0")}`;
       },
 
-      // =========================================================================
-      // 5. 메뉴 상세 모달 (레시피 & 영양정보)
-      // =========================================================================
+      // =======================================================================
+      // 4.6 메뉴명·재료명 통합 검색 모달 (Push & Pull 양방향 담기)
+      // =======================================================================
+      openSearchModal() {
+        this.state.searchPullTarget = null;
+        this.state.searchPushMenuId = null;
+        this.state.searchDishType = "all";
+        this.state.searchLimit = 30;
+        this.state.searchRespectHealth = true;
+        this.state.searchPushDraft = {
+          dayIndex: this.state.activeMobileDay || 0,
+          mealIndex: 0
+        };
+        this._showSearchModalUI();
+      },
+
+      openSearchForSlot(dayIndex, mealIndex, dishType) {
+        this.state.searchPullTarget = { dayIndex, mealIndex, dishType };
+        this.state.searchPushMenuId = null;
+        this.state.searchDishType = dishType;
+        this.state.searchLimit = 30;
+        this.state.searchRespectHealth = true;
+        this._showSearchModalUI();
+      },
+
+      _showSearchModalUI() {
+        const modal = document.getElementById("search-modal");
+        modal.classList.remove("hidden");
+        modal.classList.add("flex");
+        this.updateBodyModalLock();
+
+        const input = document.getElementById("search-ingredient-input");
+        input.value = this.state.searchQuery;
+        this.updateSearchClearBtn();
+        this.renderSearchModal();
+        setTimeout(() => input.focus(), 50);
+      },
+
+      closeSearchModal() {
+        const modal = document.getElementById("search-modal");
+        modal.classList.add("hidden");
+        modal.classList.remove("flex");
+        this.state.searchPullTarget = null;
+        this.state.searchPushMenuId = null;
+        this.updateBodyModalLock();
+      },
+
+      cancelPullMode() {
+        this.state.searchPullTarget = null;
+        this.state.searchDishType = "all";
+        this.renderSearchModal();
+      },
+
+      updateSearchClearBtn() {
+        const clearBtn = document.getElementById("search-clear-btn");
+        if (this.state.searchQuery.trim().length > 0) {
+          clearBtn.classList.remove("hidden");
+          clearBtn.classList.add("inline-flex");
+        } else {
+          clearBtn.classList.add("hidden");
+          clearBtn.classList.remove("inline-flex");
+        }
+      },
+
+      onSearchInput(val) {
+        this.state.searchQuery = val;
+        this.state.searchLimit = 30;
+        this.updateSearchClearBtn();
+        if (this.state.searchDebounceTimer) clearTimeout(this.state.searchDebounceTimer);
+        this.state.searchDebounceTimer = setTimeout(() => this.renderSearchModal(), 250);
+      },
+
+      executeSearchImmediate() {
+        if (this.state.searchDebounceTimer) clearTimeout(this.state.searchDebounceTimer);
+        this.state.searchLimit = 30;
+        this.renderSearchModal();
+      },
+
+      clearSearchInput() {
+        const input = document.getElementById("search-ingredient-input");
+        input.value = "";
+        this.state.searchQuery = "";
+        this.state.searchLimit = 30;
+        this.updateSearchClearBtn();
+        this.renderSearchModal();
+        input.focus();
+      },
+
+      setSearchMode(mode) {
+        this.state.searchMode = mode;
+        this.state.searchLimit = 30;
+        this.renderSearchModal();
+      },
+
+      setSearchDishType(type) {
+        this.state.searchDishType = type;
+        this.state.searchLimit = 30;
+        this.renderSearchModal();
+      },
+
+      setSearchRespectHealth(respect) {
+        this.state.searchRespectHealth = respect;
+        this.state.searchLimit = 30;
+        this.renderSearchModal();
+      },
+
+      setSearchMainOnly(mainOnly) {
+        this.state.searchMainOnly = mainOnly;
+        this.state.searchLimit = 30;
+        this.renderSearchModal();
+      },
+
+      loadMoreSearchResults() {
+        this.state.searchLimit += 30;
+        this.renderSearchModal();
+      },
+
+      // Pull: 특정 슬롯에 즉시 반영
+      applyPullMenuToSlot(menuId) {
+        const target = this.state.searchPullTarget;
+        const menu = MenuService.getMenuById(menuId);
+        if (!target || !menu) return;
+
+        const plan = this.getActivePlan();
+        const meal = plan.days[target.dayIndex]?.meals[target.mealIndex];
+        if (!meal) return;
+
+        meal.skipped = false;
+        meal.slots[target.dishType] = { menuId: menu.id, source: "manual" };
+        this.saveToStorage();
+        this.closeSearchModal();
+        this.renderWeeklyGrid();
+        this.renderMobileView();
+        this.showToast(`${DAYS[target.dayIndex]}요일 ${meal.mealName}에 '${menu.name}'을(를) 배치했습니다.`);
+      },
+
+      // Push: 카드 내 식단 담기 선택기 토글
+      togglePushPanel(menuId) {
+        if (this.state.searchPushMenuId === menuId) {
+          this.state.searchPushMenuId = null;
+        } else {
+          this.state.searchPushMenuId = menuId;
+          const targetPlan = this.getActivePlan();
+          if (this.state.searchPushDraft.mealIndex >= targetPlan.mealMode) {
+            this.state.searchPushDraft.mealIndex = 0;
+          }
+        }
+        this.renderSearchModal();
+      },
+
+      updatePushDraft(field, value) {
+        this.state.searchPushDraft[field] = Number(value);
+        this.renderSearchModal();
+      },
+
+      confirmPushMenu(menuId) {
+        const menu = MenuService.getMenuById(menuId);
+        if (!menu) return;
+        const { dayIndex, mealIndex } = this.state.searchPushDraft;
+        const targetPlan = this.getActivePlan();
+        const meal = targetPlan.days[dayIndex]?.meals[mealIndex];
+        if (!meal) return;
+
+        meal.skipped = false;
+        meal.slots[menu.dishType] = { menuId: menu.id, source: "manual" };
+        this.state.searchPushMenuId = null;
+        this.saveToStorage();
+        this.renderAll();
+        this.renderSearchModal();
+
+        const missingCats = MenuService.getMissingCategories(menu, targetPlan.selectedCategories);
+        const warnSuffix = missingCats.length > 0 ? ` (주의: ${missingCats.join("·")} 조건 제외)` : "";
+        this.showToast(`${DAYS[dayIndex]}요일 ${meal.mealName}에 '${menu.name}' 담기 완료${warnSuffix}`);
+      },
+
+      renderSearchModal() {
+        const activePlan = this.getActivePlan();
+        const selectedCats = activePlan.selectedCategories;
+        const hasHealthFilter = selectedCats.length > 0;
+        const pullTarget = this.state.searchPullTarget;
+
+        // Pull 모드 안내 배너
+        const pullBanner = document.getElementById("search-pull-banner");
+        if (pullTarget) {
+          const targetMeal = activePlan.days[pullTarget.dayIndex]?.meals[pullTarget.mealIndex];
+          pullBanner.classList.remove("hidden");
+          pullBanner.innerHTML = `
+            <span><strong>${DAYS[pullTarget.dayIndex]}요일 ${targetMeal?.mealName || ""} · ${DISH_TYPE_LABELS[pullTarget.dishType]}</strong> 슬롯에 넣을 메뉴를 선택하세요.</span>
+            <button type="button" onclick="App.cancelPullMode()" class="shrink-0 underline font-semibold text-emerald-800 hover:text-emerald-950">일반 검색으로 전환</button>
+          `;
+        } else {
+          pullBanner.classList.add("hidden");
+        }
+
+        // 검색 실행
+        const result = MenuService.searchMenus(this.state.searchQuery, selectedCats, {
+          searchMode: this.state.searchMode,
+          dishType: pullTarget ? pullTarget.dishType : this.state.searchDishType,
+          respectHealth: this.state.searchRespectHealth,
+          mainOnly: this.state.searchMainOnly
+        });
+
+        // 검색 대상 탭 + 분류 필터 바
+        const modeBar = document.getElementById("search-mode-bar");
+        const modeTabs = [
+          { id: "all", label: "통합(메뉴+재료)" },
+          { id: "ingredient", label: "재료명만" },
+          { id: "name", label: "메뉴명만" }
+        ].map((t) => `
+          <button type="button" onclick="App.setSearchMode('${t.id}')"
+            class="px-2.5 py-1 rounded-md text-xs font-semibold transition ${this.state.searchMode === t.id ? "bg-slate-900 text-white" : "text-slate-600 hover:text-slate-900"
+          }">${t.label}</button>
+        `).join("");
+
+        const dishChips = [
+          { id: "all", label: "전체" },
+          { id: "main", label: "메인반찬" },
+          { id: "side", label: "반찬" },
+          { id: "soup", label: "국" }
+        ].map((d) => {
+          const activeType = pullTarget ? pullTarget.dishType : this.state.searchDishType;
+          const isLockedByPull = Boolean(pullTarget && d.id !== pullTarget.dishType);
+          return `
+            <button type="button" ${isLockedByPull ? "disabled" : `onclick="App.setSearchDishType('${d.id}')"`}
+              class="px-2.5 py-1 rounded-full text-xs font-semibold border transition ${activeType === d.id
+              ? "bg-green-600 text-white border-green-600"
+              : isLockedByPull
+                ? "bg-slate-50 text-slate-300 border-slate-200 cursor-not-allowed"
+                : "bg-white text-slate-600 border-slate-300 hover:border-green-500"
+            }">${d.label}</button>
+          `;
+        }).join("");
+
+        modeBar.innerHTML = `
+          <div class="inline-flex rounded-lg border border-slate-200 p-0.5 bg-slate-50">${modeTabs}</div>
+          <div class="flex flex-wrap items-center gap-1">${dishChips}</div>
+        `;
+
+        // 건강 조건 연동 & 주재료 필터 바
+        const controlsBar = document.getElementById("search-controls-bar");
+        const healthControlHtml = hasHealthFilter
+          ? `
+            <div class="inline-flex rounded-lg border border-slate-200 p-0.5 bg-slate-50 text-xs">
+              <button type="button" onclick="App.setSearchRespectHealth(true)"
+                class="px-2.5 py-1 rounded-md font-semibold transition ${this.state.searchRespectHealth ? "bg-green-600 text-white" : "text-slate-600 hover:text-slate-900"
+          }">
+                선택 조건 적용 (${result.safeMatches.length}건)
+              </button>
+              <button type="button" onclick="App.setSearchRespectHealth(false)"
+                class="px-2.5 py-1 rounded-md font-semibold transition ${!this.state.searchRespectHealth ? "bg-slate-800 text-white" : "text-slate-600 hover:text-slate-900"
+          }">
+                전체 DB 보기 (${result.allMatches.length}건)
+              </button>
+            </div>
+          `
+          : `<span class="text-xs text-slate-500 font-medium">전체 DB 대상 검색 중 (건강 조건 미선택)</span>`;
+
+        const showMainOnlyToggle = this.state.searchMode !== "name";
+        const mainOnlyControlHtml = showMainOnlyToggle
+          ? `
+            <div class="inline-flex rounded-lg border border-slate-200 p-0.5 bg-slate-50 text-xs">
+              <button type="button" onclick="App.setSearchMainOnly(false)"
+                class="px-2 py-1 rounded-md font-semibold transition ${!this.state.searchMainOnly ? "bg-slate-900 text-white" : "text-slate-600 hover:text-slate-900"
+          }">양념 포함</button>
+              <button type="button" onclick="App.setSearchMainOnly(true)"
+                class="px-2 py-1 rounded-md font-semibold transition ${this.state.searchMainOnly ? "bg-slate-900 text-white" : "text-slate-600 hover:text-slate-900"
+          }">주재료만</button>
+            </div>
+          `
+          : "";
+
+        controlsBar.innerHTML = `${healthControlHtml}${mainOnlyControlHtml}`;
+
+        // 상태 바
+        const statusBar = document.getElementById("search-status-bar");
+        const body = document.getElementById("search-results-body");
+        const hasKeywords = result.keywords.length > 0;
+        const kwText = hasKeywords ? result.keywords.map((k) => `'${escapeHtml(k)}'`).join(" + ") : "전체 목록";
+
+        statusBar.classList.remove("hidden");
+        if (hasHealthFilter && this.state.searchRespectHealth) {
+          statusBar.innerHTML = `
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span>${kwText} 결과: <strong class="text-green-700">${result.displayed.length}건</strong> (${escapeHtml(selectedCats.join("·"))} 충족)</span>
+              ${result.excludedCount > 0
+              ? `<span class="text-amber-700 font-semibold">조건 미충족 ${result.excludedCount}건 제외됨 (전체 DB ${result.allMatches.length}건)</span>`
+              : `<span class="text-slate-500">전체 ${result.allMatches.length}건 모두 조건 충족</span>`}
+            </div>
+          `;
+        } else if (hasHealthFilter && !this.state.searchRespectHealth) {
+          statusBar.innerHTML = `
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span>${kwText} 전체 DB 결과: <strong class="text-slate-900">${result.displayed.length}건</strong></span>
+              <span class="text-amber-700 font-semibold">선택 조건 미충족 ${result.excludedCount}건에 주의 배지 표시</span>
+            </div>
+          `;
+        } else {
+          statusBar.innerHTML = `<span>${kwText} 결과: <strong class="text-green-700">${result.displayed.length}건</strong></span>`;
+        }
+
+        // 결과 0건 처리
+        if (result.displayed.length === 0) {
+          if (hasHealthFilter && this.state.searchRespectHealth && result.allMatches.length > 0) {
+            body.innerHTML = `
+              <div class="py-8 px-4 text-center space-y-3 bg-amber-50/70 border border-amber-200 rounded-xl">
+                <p class="text-sm font-bold text-amber-900">현재 선택된 '${escapeHtml(selectedCats.join(" · "))}' 조건 충족 메뉴가 0건입니다.</p>
+                <p class="text-xs text-amber-800">전체 DB에는 일치 메뉴가 <strong>${result.allMatches.length}건</strong> 있으나 금지 우선 원칙에 따라 제외되었습니다.</p>
+                <button type="button" onclick="App.setSearchRespectHealth(false)" class="px-4 py-2 rounded-lg bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold transition">
+                  주의 배지와 함께 전체 DB ${result.allMatches.length}건 보기
+                </button>
+              </div>
+            `;
+          } else {
+            body.innerHTML = `
+              <div class="py-10 text-center space-y-1.5">
+                <p class="text-sm font-bold text-slate-700">조건에 일치하는 메뉴가 없습니다.</p>
+                <p class="text-xs text-slate-500">동의어(계란↔달걀, 쇠고기↔소고기) 자동 매칭이 지원됩니다. 다른 키워드나 필터로 검색해 보세요.</p>
+              </div>
+            `;
+          }
+          return;
+        }
+
+        // 결과 카드 렌더링 (상위 searchLimit)
+        const visibleItems = result.displayed.slice(0, this.state.searchLimit);
+        const remainingCount = result.displayed.length - visibleItems.length;
+        const dishBadgeMap = {
+          main: { label: "메인", cls: "bg-green-100 text-green-800" },
+          side: { label: "반찬", cls: "bg-purple-100 text-purple-800" },
+          soup: { label: "국", cls: "bg-sky-100 text-sky-800" }
+        };
+
+        const cardsHtml = visibleItems.map((entry) => {
+          const { menu, isHealthSafe, missingCategories, matchedIngredients } = entry;
+          const dish = dishBadgeMap[menu.dishType] || { label: "메뉴", cls: "bg-slate-100 text-slate-700" };
+          const matchedNames = new Set(matchedIngredients.map((i) => i.name));
+
+          const ingChips = (menu.ingredients || []).slice(0, 6).map((ing) => {
+            const isMatched = matchedNames.has(ing.name);
+            const isSeasoning = ing.group === "양념";
+            if (isMatched) {
+              return `<span class="text-[11px] font-bold px-2 py-0.5 rounded-md ${isSeasoning ? "bg-amber-100 text-amber-900 border border-amber-300" : "bg-green-100 text-green-900 border border-green-300"
+                }">${escapeHtml(ing.name)}${isSeasoning ? "(양념)" : ""}</span>`;
+            }
+            return `<span class="text-[11px] px-1.5 py-0.5 rounded-md bg-slate-100 text-slate-600">${escapeHtml(ing.name)}</span>`;
+          }).join("");
+
+          const extraIng = Math.max(0, (menu.ingredients || []).length - 6);
+          const warnBadge = hasHealthFilter && !isHealthSafe
+            ? `<span class="text-[11px] font-bold px-1.5 py-0.5 rounded bg-red-50 text-red-700 border border-red-200">주의: ${escapeHtml(missingCategories.join("·"))} 제외</span>`
+            : "";
+
+          const actionBtnHtml = pullTarget
+            ? `<button type="button" onclick="App.applyPullMenuToSlot('${menu.id}')" class="shrink-0 px-3 py-1.5 rounded-lg bg-green-600 hover:bg-green-700 text-white text-xs font-bold transition shadow-sm">이 칸에 담기</button>`
+            : `<button type="button" onclick="App.togglePushPanel('${menu.id}')" class="shrink-0 px-2.5 py-1.5 rounded-lg border text-xs font-bold transition ${this.state.searchPushMenuId === menu.id
+              ? "border-slate-800 bg-slate-800 text-white"
+              : "border-green-600 bg-green-50 hover:bg-green-100 text-green-800"
+            }">+ 식단에 담기</button>`;
+
+          // Push 담기 인라인 패널
+          let pushPanelHtml = "";
+          if (!pullTarget && this.state.searchPushMenuId === menu.id) {
+            const draft = this.state.searchPushDraft;
+            const mealNames = activePlan.mealMode === 2 ? ["점심", "저녁"] : ["아침", "점심", "저녁"];
+
+            pushPanelHtml = `
+              <div class="mt-2.5 pt-2.5 border-t border-slate-200 bg-slate-50 -mx-3.5 -mb-3.5 px-3.5 py-2.5 rounded-b-xl flex flex-wrap items-center gap-2">
+                <select onchange="App.updatePushDraft('dayIndex', this.value)" class="text-xs px-2 py-1.5 rounded-lg border border-slate-300 bg-white font-semibold text-slate-800">
+                  ${DAYS.map((d, idx) => `<option value="${idx}" ${idx === draft.dayIndex ? "selected" : ""}>${d}요일</option>`).join("")}
+                </select>
+                <select onchange="App.updatePushDraft('mealIndex', this.value)" class="text-xs px-2 py-1.5 rounded-lg border border-slate-300 bg-white font-semibold text-slate-800">
+                  ${mealNames.map((mn, idx) => `<option value="${idx}" ${idx === draft.mealIndex ? "selected" : ""}>${mn}</option>`).join("")}
+                </select>
+                <span class="text-[11px] text-slate-500">→ ${DISH_TYPE_LABELS[menu.dishType]}</span>
+                <button type="button" onclick="App.confirmPushMenu('${menu.id}')" class="ml-auto px-3 py-1.5 rounded-lg bg-green-600 hover:bg-green-700 text-white text-xs font-bold transition">담기 확정</button>
+              </div>
+            `;
+          }
+
+          return `
+            <div class="p-3.5 rounded-xl border transition ${hasHealthFilter && !isHealthSafe
+              ? "bg-red-50/25 border-red-200"
+              : "bg-white border-slate-200 hover:border-green-400"
+            }">
+              <div class="flex items-start justify-between gap-2">
+                <div class="min-w-0 flex-1 space-y-1">
+                  <div class="flex flex-wrap items-center gap-1.5">
+                    <span class="text-[11px] font-bold px-1.5 py-0.5 rounded ${dish.cls}">${dish.label}</span>
+                    <button type="button" onclick="App.openRecipeModal('${menu.id}')" class="text-sm font-bold text-slate-900 hover:text-green-700 hover:underline text-left">${escapeHtml(menu.name)}</button>
+                    ${warnBadge}
+                  </div>
+                  <div class="text-[11px] text-slate-500">${menu.nutrients.calories}kcal · 탄 ${menu.nutrients.carbs}g · 단 ${menu.nutrients.protein}g · 지 ${menu.nutrients.fat}g · Na ${menu.nutrients.sodium}mg</div>
+                </div>
+                ${actionBtnHtml}
+              </div>
+              <div class="flex flex-wrap items-center gap-1 mt-2">
+                ${ingChips}
+                ${extraIng > 0 ? `<span class="text-[11px] text-slate-400">+${extraIng}종</span>` : ""}
+              </div>
+              ${pushPanelHtml}
+            </div>
+          `;
+        }).join("");
+
+        const loadMoreHtml = remainingCount > 0
+          ? `<div class="pt-2"><button type="button" onclick="App.loadMoreSearchResults()" class="touch-btn w-full py-2.5 rounded-xl border border-slate-300 bg-slate-50 hover:bg-slate-100 text-slate-800 text-xs font-bold transition">검색 결과 더보기 (남은 ${remainingCount}건 중 최대 30건 추가)</button></div>`
+          : "";
+
+        body.innerHTML = cardsHtml + loadMoreHtml;
+      },
+
+      // =======================================================================
+      // 4.7 메뉴 상세 모달 & 라이트박스
+      // =======================================================================
       openRecipeModal(menuId) {
         const menu = MenuService.getMenuById(menuId);
         if (!menu) return;
@@ -1103,14 +2297,49 @@
         const modal = document.getElementById("recipe-modal");
         modal.classList.remove("hidden");
         modal.classList.add("flex");
-        document.body.classList.add("modal-open");
+        this.updateBodyModalLock();
       },
 
       closeRecipeModal() {
         const modal = document.getElementById("recipe-modal");
         modal.classList.add("hidden");
         modal.classList.remove("flex");
-        document.body.classList.remove("modal-open");
+        this.updateBodyModalLock();
+      },
+
+      openImageLightbox(menuId, stepIdx = null) {
+        const menu = MenuService.getMenuById(menuId);
+        if (!menu) return;
+        let imgUrl = "";
+        let captionText = menu.name;
+
+        if (stepIdx === null || stepIdx === undefined) {
+          imgUrl = menu.imageUrl || "";
+        } else {
+          const step = (menu.steps || [])[stepIdx];
+          if (step && typeof step === "object" && step.imageUrl) imgUrl = step.imageUrl;
+          else if (Array.isArray(menu.stepImages) && menu.stepImages[stepIdx]) imgUrl = menu.stepImages[stepIdx];
+          captionText = `${menu.name} · ${stepIdx + 1}단계`;
+        }
+        if (!imgUrl) return;
+
+        const lightbox = document.getElementById("image-lightbox");
+        const imgEl = document.getElementById("lightbox-img");
+        imgEl.src = imgUrl;
+        imgEl.alt = captionText;
+        document.getElementById("lightbox-caption").textContent = captionText;
+
+        lightbox.classList.remove("hidden");
+        lightbox.classList.add("flex");
+        this.updateBodyModalLock();
+      },
+
+      closeImageLightbox() {
+        const lightbox = document.getElementById("image-lightbox");
+        lightbox.classList.add("hidden");
+        lightbox.classList.remove("flex");
+        document.getElementById("lightbox-img").src = "";
+        this.updateBodyModalLock();
       },
 
       setRecipeServings(n) {
@@ -1121,98 +2350,175 @@
       renderRecipeModal() {
         const menu = MenuService.getMenuById(this.state.activeRecipeMenuId);
         if (!menu) return;
+        const plan = this.getActivePlan();
         const servings = this.state.recipeServings;
         const n = menu.nutrients;
 
         const headerEl = document.getElementById("recipe-modal-header-content");
-        const catTags = menu.categories.map((c) => {
-          const isSelected = this.state.selectedCategories.includes(c);
-          return `<span class="text-xs px-2 py-0.5 rounded-full font-semibold border ${
-            isSelected ? "bg-green-600 text-white border-green-600" : "bg-white text-slate-600 border-slate-200"
-          }">${c}</span>`;
+        const catTags = (menu.categories || []).map((c) => {
+          const isSelected = plan.selectedCategories.includes(c);
+          return `<span class="text-xs px-2 py-0.5 rounded-full font-semibold border ${isSelected ? "bg-green-600 text-white border-green-600" : "bg-white text-slate-600 border-slate-200"
+            }">${c}</span>`;
         }).join("");
 
+        const dishBadgeMap = { main: "bg-green-100 text-green-800", side: "bg-purple-100 text-purple-800", soup: "bg-sky-100 text-sky-800" };
+        const dishPlaceholderMap = { main: "bg-green-50 text-green-600 border-green-200", side: "bg-purple-50 text-purple-600 border-purple-200", soup: "bg-sky-50 text-sky-600 border-sky-200" };
+        const badgeClass = dishBadgeMap[menu.dishType] || "bg-green-100 text-green-800";
+        const placeholderClass = dishPlaceholderMap[menu.dishType] || "bg-slate-100 text-slate-400 border-slate-200";
+
+        const thumbHtml = menu.imageUrl
+          ? `
+            <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-xl overflow-hidden border border-slate-200 bg-white shrink-0 shadow-sm">
+              <button type="button" onclick="App.openImageLightbox('${menu.id}')"
+                class="w-full h-full relative group cursor-zoom-in block focus:outline-none focus:ring-2 focus:ring-green-500"
+                title="클릭하여 이미지 크게 보기">
+                <img src="${escapeHtml(menu.imageUrl)}" alt="${escapeHtml(menu.name)}"
+                  class="w-full h-full object-cover transition-transform duration-200 group-hover:scale-105"
+                  onerror="this.parentElement.classList.add('hidden'); this.parentElement.nextElementSibling.classList.remove('hidden'); this.parentElement.nextElementSibling.classList.add('flex');" />
+                <span class="absolute inset-0 bg-slate-900/0 group-hover:bg-slate-900/25 transition flex items-center justify-center">
+                  <svg class="w-5 h-5 text-white opacity-0 group-hover:opacity-100 transition drop-shadow" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M11 19a8 8 0 100-16 8 8 0 000 16zm0-11v6m-3-3h6"/>
+                  </svg>
+                </span>
+              </button>
+              <div class="hidden w-full h-full ${placeholderClass} flex-col items-center justify-center select-none">
+                <svg class="w-6 h-6 opacity-75" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+                <span class="text-[10px] font-semibold mt-0.5">사진 없음</span>
+              </div>
+            </div>
+          `
+          : `
+            <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-xl border ${placeholderClass} flex flex-col items-center justify-center shrink-0 select-none">
+              <svg class="w-6 h-6 opacity-75" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+              <span class="text-[10px] font-semibold mt-0.5">사진 없음</span>
+            </div>
+          `;
+
         headerEl.innerHTML = `
-          <div class="flex flex-wrap items-center gap-2">
-            <span class="text-xs font-bold px-2 py-0.5 rounded-md bg-green-100 text-green-800">${DISH_TYPE_LABELS[menu.dishType]}</span>
-            <h2 id="recipe-modal-title" class="text-lg font-bold text-slate-900">${escapeHtml(menu.name)}</h2>
+          <div class="flex items-start gap-3.5">
+            ${thumbHtml}
+            <div class="min-w-0 flex-1 space-y-1.5">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="text-xs font-bold px-2 py-0.5 rounded-md ${badgeClass}">${DISH_TYPE_LABELS[menu.dishType]}</span>
+                <h2 id="recipe-modal-title" class="text-lg font-bold text-slate-900 leading-snug">${escapeHtml(menu.name)}</h2>
+              </div>
+              <div class="flex flex-wrap items-center gap-3 text-xs text-slate-600">
+                <span>조리시간 <strong>${menu.cookingTimeMin}분</strong></span>
+                <span>난이도 <strong>${menu.difficulty}</strong></span>
+                <span>1인분 기준 <strong>${menu.servingSizeGram}g</strong></span>
+              </div>
+              <div class="flex flex-wrap gap-1.5 pt-0.5">${catTags}</div>
+            </div>
           </div>
-          <div class="flex flex-wrap items-center gap-3 text-xs text-slate-600">
-            <span>조리시간 <strong>${menu.cookingTimeMin}분</strong></span>
-            <span>난이도 <strong>${menu.difficulty}</strong></span>
-            <span>1인분 기준 <strong>${menu.servingSizeGram}g</strong></span>
-          </div>
-          <div class="flex flex-wrap gap-1.5 pt-1">${catTags}</div>
         `;
 
-        const cKcal = n.carbs * 4;
-        const pKcal = n.protein * 4;
-        const fKcal = n.fat * 9;
+        const cKcal = n.carbs * 4, pKcal = n.protein * 4, fKcal = n.fat * 9;
         const sumKcal = cKcal + pKcal + fKcal || 1;
         const cPct = Math.round((cKcal / sumKcal) * 100);
         const pPct = Math.round((pKcal / sumKcal) * 100);
         const fPct = Math.max(0, 100 - cPct - pPct);
 
-        const targetCats = this.state.selectedCategories.length > 0 ? this.state.selectedCategories : ALL_CATEGORIES;
+        const targetCats = plan.selectedCategories.length > 0 ? plan.selectedCategories : ALL_CATEGORIES;
+        const indicatorGridClassMap = {
+          2: "grid-cols-2",
+          3: "grid-cols-3",
+          4: "grid-cols-2 sm:grid-cols-4",
+          5: "grid-cols-3 sm:grid-cols-5",
+          6: "grid-cols-3 sm:grid-cols-6"
+        };
+        const isSingleIndicator = targetCats.length === 1;
+        const indicatorContainerClass = isSingleIndicator
+          ? "flex justify-center pt-0.5"
+          : `grid ${indicatorGridClassMap[targetCats.length] || "grid-cols-3 sm:grid-cols-6"} gap-1.5 pt-0.5`;
+        const indicatorCardSizeClass = isSingleIndicator
+          ? "min-w-[140px] max-w-[240px] px-3 py-2"
+          : "min-w-[84px] px-1.5 py-2";
         const indicatorCards = targetCats.map((cat) => {
           if (cat === "유아식") {
-            const allergenText = menu.allergens.length > 0 ? menu.allergens.join(", ") : "주요 알레르기 없음";
+            const allergens = menu.allergens || [];
+            const fullTxt = allergens.length > 0 ? allergens.join(", ") : "주요 알레르기 없음";
+            const displayTxt = allergens.length > 0 ? allergens.join(", ") : "주요 없음";
             return `
-              <div class="p-2.5 rounded-xl bg-amber-50 border border-amber-200">
-                <div class="text-[11px] font-bold text-amber-800">유아식 · 알레르기</div>
-                <div class="text-xs font-semibold text-slate-900 mt-0.5">${escapeHtml(allergenText)}</div>
+              <div class="flex flex-col items-center text-center ${indicatorCardSizeClass} rounded-xl bg-amber-50 border border-amber-200" title="유아식 · 알레르기: ${escapeHtml(fullTxt)}">
+                <div class="text-[11px] font-bold text-amber-800 leading-tight">유아식</div>
+                <div class="text-[10px] text-amber-700/80 leading-tight mt-0.5">알레르기</div>
+                <div class="w-full mt-1.5 pt-1.5 border-t border-amber-200/70 flex-1 flex flex-col items-center justify-center">
+                  <div class="text-[11px] font-semibold text-slate-900 leading-tight break-keep">${escapeHtml(displayTxt)}</div>
+                </div>
               </div>
             `;
           }
           if (cat === "저염식") {
             const pct = Math.round((n.sodium / 2000) * 100);
             return `
-              <div class="p-2.5 rounded-xl bg-sky-50 border border-sky-200">
-                <div class="text-[11px] font-bold text-sky-800">저염식 · 나트륨</div>
-                <div class="text-xs font-semibold text-slate-900 mt-0.5">${n.sodium}mg (1일 기준 ${pct}%)</div>
+              <div class="flex flex-col items-center text-center ${indicatorCardSizeClass} rounded-xl bg-sky-50 border border-sky-200" title="저염식 · 나트륨: ${n.sodium}mg (1일 기준 ${pct}%)">
+                <div class="text-[11px] font-bold text-sky-800 leading-tight">저염식</div>
+                <div class="text-[10px] text-sky-700/80 leading-tight mt-0.5">나트륨</div>
+                <div class="w-full mt-1.5 pt-1.5 border-t border-sky-200/70 flex-1 flex flex-col items-center justify-center gap-0.5">
+                  <div class="text-xs font-bold text-slate-900 leading-tight">${n.sodium}mg</div>
+                  <div class="text-[10px] font-medium text-slate-600 leading-tight">1일 ${pct}%</div>
+                </div>
               </div>
             `;
           }
           if (cat === "고혈압") {
-            const dashMinerals = ["칼륨", "칼슘", "마그네슘"].filter((m) => (n.minerals || []).includes(m));
+            const dash = ["칼륨", "칼슘", "마그네슘"].filter((m) => (n.minerals || []).includes(m));
+            const dashTxt = dash.length ? dash.join(" · ") : "기본 함유";
             return `
-              <div class="p-2.5 rounded-xl bg-emerald-50 border border-emerald-200">
-                <div class="text-[11px] font-bold text-emerald-800">고혈압 · DASH 무기질</div>
-                <div class="text-xs font-semibold text-slate-900 mt-0.5">Na ${n.sodium}mg · ${dashMinerals.length ? dashMinerals.join("/") : "기본 함유"}</div>
+              <div class="flex flex-col items-center text-center ${indicatorCardSizeClass} rounded-xl bg-emerald-50 border border-emerald-200" title="고혈압 · DASH 무기질: Na ${n.sodium}mg · ${dash.length ? dash.join("/") : "기본 함유"}">
+                <div class="text-[11px] font-bold text-emerald-800 leading-tight">고혈압</div>
+                <div class="text-[10px] text-emerald-700/80 leading-tight mt-0.5">DASH 무기질</div>
+                <div class="w-full mt-1.5 pt-1.5 border-t border-emerald-200/70 flex-1 flex flex-col items-center justify-center gap-0.5">
+                  <div class="text-[11px] font-bold text-slate-900 leading-tight">Na ${n.sodium}mg</div>
+                  <div class="text-[10px] font-medium text-slate-600 leading-tight break-keep">${dashTxt}</div>
+                </div>
               </div>
             `;
           }
           if (cat === "고지혈증") {
             return `
-              <div class="p-2.5 rounded-xl bg-teal-50 border border-teal-200">
-                <div class="text-[11px] font-bold text-teal-800">고지혈증 · 지방 구성</div>
-                <div class="text-xs font-semibold text-slate-900 mt-0.5">포화지방 ${n.saturatedFat}g / 총지방 ${n.fat}g</div>
+              <div class="flex flex-col items-center text-center ${indicatorCardSizeClass} rounded-xl bg-teal-50 border border-teal-200" title="고지혈증 · 지방 구성: 포화지방 ${n.saturatedFat}g / 총지방 ${n.fat}g">
+                <div class="text-[11px] font-bold text-teal-800 leading-tight">고지혈증</div>
+                <div class="text-[10px] text-teal-700/80 leading-tight mt-0.5">지방 구성</div>
+                <div class="w-full mt-1.5 pt-1.5 border-t border-teal-200/70 flex-1 flex flex-col items-center justify-center gap-0.5">
+                  <div class="text-[11px] font-bold text-slate-900 leading-tight">포화 ${n.saturatedFat}g</div>
+                  <div class="text-[10px] font-medium text-slate-600 leading-tight">총지방 ${n.fat}g</div>
+                </div>
               </div>
             `;
           }
           if (cat === "당뇨") {
             return `
-              <div class="p-2.5 rounded-xl bg-indigo-50 border border-indigo-200">
-                <div class="text-[11px] font-bold text-indigo-800">당뇨 · 혈당 지표</div>
-                <div class="text-xs font-semibold text-slate-900 mt-0.5">당류 ${n.sugar}g · 탄수화물 ${n.carbs}g · GI ${n.giLevel}</div>
+              <div class="flex flex-col items-center text-center ${indicatorCardSizeClass} rounded-xl bg-indigo-50 border border-indigo-200" title="당뇨 · 혈당 지표: 당류 ${n.sugar}g · 탄수화물 ${n.carbs}g · GI ${n.giLevel}">
+                <div class="text-[11px] font-bold text-indigo-800 leading-tight">당뇨</div>
+                <div class="text-[10px] text-indigo-700/80 leading-tight mt-0.5">혈당 지표</div>
+                <div class="w-full mt-1.5 pt-1.5 border-t border-indigo-200/70 flex-1 flex flex-col items-center justify-center gap-0.5">
+                  <div class="text-[11px] font-bold text-slate-900 leading-tight">GI ${n.giLevel}</div>
+                  <div class="text-[10px] font-medium text-slate-600 leading-tight flex flex-wrap items-center justify-center gap-x-1">
+                    <span class="whitespace-nowrap">당 ${n.sugar}g</span>
+                    <span class="whitespace-nowrap">탄 ${n.carbs}g</span>
+                  </div>
+                </div>
               </div>
             `;
           }
           if (cat === "통풍") {
-            const isCaution = n.purineLevel !== "낮음";
+            const warn = n.purineLevel !== "낮음";
             return `
-              <div class="p-2.5 rounded-xl ${isCaution ? "bg-red-50 border-red-200" : "bg-purple-50 border-purple-200"} border">
-                <div class="text-[11px] font-bold ${isCaution ? "text-red-700" : "text-purple-800"}">통풍 · 퓨린 등급</div>
-                <div class="text-xs font-semibold text-slate-900 mt-0.5">퓨린 ${n.purineLevel}</div>
+              <div class="flex flex-col items-center text-center ${indicatorCardSizeClass} rounded-xl ${warn ? "bg-red-50 border-red-200" : "bg-purple-50 border-purple-200"} border" title="통풍 · 퓨린 등급: 퓨린 ${n.purineLevel}">
+                <div class="text-[11px] font-bold ${warn ? "text-red-700" : "text-purple-800"} leading-tight">통풍</div>
+                <div class="text-[10px] ${warn ? "text-red-600/80" : "text-purple-700/80"} leading-tight mt-0.5">퓨린 등급</div>
+                <div class="w-full mt-1.5 pt-1.5 border-t ${warn ? "border-red-200/70" : "border-purple-200/70"} flex-1 flex flex-col items-center justify-center">
+                  <div class="text-xs font-bold ${warn ? "text-red-700" : "text-slate-900"} leading-tight">퓨린 ${n.purineLevel}</div>
+                </div>
               </div>
             `;
           }
           return "";
         }).join("");
 
-        const mainIngs = menu.ingredients.filter((i) => i.group !== "양념");
-        const seasonIngs = menu.ingredients.filter((i) => i.group === "양념");
-
+        const mainIngs = (menu.ingredients || []).filter((i) => i.group !== "양념");
+        const seasonIngs = (menu.ingredients || []).filter((i) => i.group === "양념");
         const renderIngList = (list) => list.map((i) => `
           <li class="flex items-center justify-between py-1.5 border-b border-slate-100 last:border-b-0 text-sm">
             <span class="text-slate-700">${escapeHtml(i.name)}</span>
@@ -1220,31 +2526,15 @@
           </li>
         `).join("");
 
-        const bodyEl = document.getElementById("recipe-modal-body");
-        bodyEl.innerHTML = `
-          <section class="space-y-3">
+        document.getElementById("recipe-modal-body").innerHTML = `
+          <section class="space-y-2.5">
             <h3 class="text-sm font-bold text-slate-900">1인분 영양정보</h3>
-            <div class="grid grid-cols-5 gap-2 text-center">
-              <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200">
-                <div class="text-[11px] text-slate-500">열량</div>
-                <div class="text-sm font-bold text-slate-900 mt-0.5">${n.calories}<span class="text-[11px] font-normal">kcal</span></div>
-              </div>
-              <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200">
-                <div class="text-[11px] text-slate-500">탄수화물</div>
-                <div class="text-sm font-bold text-slate-900 mt-0.5">${n.carbs}g</div>
-              </div>
-              <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200">
-                <div class="text-[11px] text-slate-500">단백질</div>
-                <div class="text-sm font-bold text-slate-900 mt-0.5">${n.protein}g</div>
-              </div>
-              <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200">
-                <div class="text-[11px] text-slate-500">지방</div>
-                <div class="text-sm font-bold text-slate-900 mt-0.5">${n.fat}g</div>
-              </div>
-              <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200">
-                <div class="text-[11px] text-slate-500">나트륨</div>
-                <div class="text-sm font-bold text-slate-900 mt-0.5">${n.sodium}mg</div>
-              </div>
+            <div class="grid grid-cols-5 gap-1.5 sm:gap-2 text-center">
+              <div class="px-1.5 py-2 sm:p-2 rounded-xl bg-slate-50 border border-slate-200"><div class="text-[11px] text-slate-500">열량</div><div class="text-sm font-bold text-slate-900 mt-0.5">${n.calories}<span class="text-[11px] font-normal">kcal</span></div></div>
+              <div class="px-1.5 py-2 sm:p-2 rounded-xl bg-slate-50 border border-slate-200"><div class="text-[11px] text-slate-500">탄수화물</div><div class="text-sm font-bold text-slate-900 mt-0.5">${n.carbs}g</div></div>
+              <div class="px-1.5 py-2 sm:p-2 rounded-xl bg-slate-50 border border-slate-200"><div class="text-[11px] text-slate-500">단백질</div><div class="text-sm font-bold text-slate-900 mt-0.5">${n.protein}g</div></div>
+              <div class="px-1.5 py-2 sm:p-2 rounded-xl bg-slate-50 border border-slate-200"><div class="text-[11px] text-slate-500">지방</div><div class="text-sm font-bold text-slate-900 mt-0.5">${n.fat}g</div></div>
+              <div class="px-1.5 py-2 sm:p-2 rounded-xl bg-slate-50 border border-slate-200"><div class="text-[11px] text-slate-500">나트륨</div><div class="text-sm font-bold text-slate-900 mt-0.5">${n.sodium}mg</div></div>
             </div>
 
             <div class="space-y-1.5">
@@ -1268,46 +2558,44 @@
               ${(n.minerals || []).map((m) => `<span class="text-xs px-2 py-0.5 rounded-md bg-slate-100 text-slate-700 border border-slate-200">${escapeHtml(m)}</span>`).join("")}
             </div>
 
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1">
-              ${indicatorCards}
-            </div>
+            <div class="${indicatorContainerClass}">${indicatorCards}</div>
           </section>
 
           <section class="space-y-4 pt-3 border-t border-slate-200">
             <div class="flex items-center justify-between gap-2">
               <h3 class="text-sm font-bold text-slate-900">재료 계량</h3>
               <div class="inline-flex rounded-lg border border-slate-200 p-0.5 bg-slate-50">
-                ${[1, 2, 3, 4].map((cnt) => `
-                  <button type="button" onclick="App.setRecipeServings(${cnt})"
-                    class="px-3 py-1 text-xs font-bold rounded-md transition ${
-                      servings === cnt ? "bg-green-600 text-white" : "text-slate-600 hover:text-slate-900"
-                    }">
-                    ${cnt}인분
-                  </button>
-                `).join("")}
+                ${[1, 2, 3, 4].map((cnt) => `<button type="button" onclick="App.setRecipeServings(${cnt})" class="px-3 py-1 text-xs font-bold rounded-md transition ${servings === cnt ? "bg-green-600 text-white" : "text-slate-600 hover:text-slate-900"}">${cnt}인분</button>`).join("")}
               </div>
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
-                <div class="text-xs font-bold text-slate-500 mb-2">주재료</div>
-                <ul>${renderIngList(mainIngs)}</ul>
-              </div>
-              <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
-                <div class="text-xs font-bold text-slate-500 mb-2">양념</div>
-                <ul>${seasonIngs.length ? renderIngList(seasonIngs) : '<li class="text-xs text-slate-400">별도 양념 없음</li>'}</ul>
-              </div>
+              <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200"><div class="text-xs font-bold text-slate-500 mb-2">주재료</div><ul>${renderIngList(mainIngs)}</ul></div>
+              <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200"><div class="text-xs font-bold text-slate-500 mb-2">양념</div><ul>${seasonIngs.length ? renderIngList(seasonIngs) : '<li class="text-xs text-slate-400">별도 양념 없음</li>'}</ul></div>
             </div>
 
             <div class="space-y-2">
               <h3 class="text-sm font-bold text-slate-900">조리 순서</h3>
               <ol class="space-y-2">
-                ${menu.steps.map((step, idx) => `
-                  <li class="flex items-start gap-2.5 text-sm text-slate-700 leading-relaxed">
-                    <span class="shrink-0 w-6 h-6 rounded-full bg-green-600 text-white text-xs font-bold inline-flex items-center justify-center mt-0.5">${idx + 1}</span>
-                    <span>${escapeHtml(step)}</span>
-                  </li>
-                `).join("")}
+                ${(menu.steps || []).map((step, idx) => {
+          const stepText = typeof step === "string" ? step : (step.text || "");
+          const stepImg = typeof step === "object" && step.imageUrl ? step.imageUrl : (Array.isArray(menu.stepImages) ? menu.stepImages[idx] : "");
+          const stepThumbHtml = stepImg
+            ? `<button type="button" onclick="App.openImageLightbox('${menu.id}', ${idx})" class="w-28 h-20 sm:w-24 sm:h-16 rounded-lg overflow-hidden border border-slate-200 bg-white shrink-0 relative group cursor-zoom-in block focus:outline-none focus:ring-2 focus:ring-green-500" title="${idx + 1}단계 과정 이미지 크게 보기">
+                         <img src="${escapeHtml(stepImg)}" alt="${escapeHtml(menu.name)} ${idx + 1}단계" loading="lazy" class="w-full h-full object-cover transition-transform duration-200 group-hover:scale-105" onerror="this.parentElement.remove();" />
+                         <span class="absolute inset-0 bg-slate-900/0 group-hover:bg-slate-900/25 transition flex items-center justify-center"><svg class="w-4 h-4 text-white opacity-0 group-hover:opacity-100 transition drop-shadow" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M11 19a8 8 0 100-16 8 8 0 000 16zm0-11v6m-3-3h6"/></svg></span>
+                       </button>`
+            : "";
+          return `
+                    <li class="flex items-start gap-2.5 text-sm text-slate-700 leading-relaxed ${stepImg ? "p-2.5 rounded-xl bg-slate-50/70 border border-slate-100" : ""}">
+                      <span class="shrink-0 w-6 h-6 rounded-full bg-green-600 text-white text-xs font-bold inline-flex items-center justify-center mt-0.5">${idx + 1}</span>
+                      <div class="flex-1 min-w-0 flex flex-col sm:flex-row sm:items-start justify-between gap-2.5">
+                        <span class="flex-1">${escapeHtml(stepText)}</span>
+                        ${stepThumbHtml}
+                      </div>
+                    </li>
+                  `;
+        }).join("")}
               </ol>
             </div>
 
@@ -1319,108 +2607,164 @@
         `;
       },
 
-      // =========================================================================
-      // 6. 주간 장보기 리스트 모달
-      // =========================================================================
+      // =======================================================================
+      // 4.8 주간 장보기 리스트 모달 (인분 · 요일 범위 선택)
+      // =======================================================================
       openShoppingModal() {
+        this.syncShoppingConfigs();
         this.renderShoppingModal();
         const modal = document.getElementById("shopping-modal");
         modal.classList.remove("hidden");
         modal.classList.add("flex");
-        document.body.classList.add("modal-open");
+        this.updateBodyModalLock();
       },
 
       closeShoppingModal() {
         const modal = document.getElementById("shopping-modal");
         modal.classList.add("hidden");
         modal.classList.remove("flex");
-        document.body.classList.remove("modal-open");
+        this.updateBodyModalLock();
       },
 
-      setShoppingServings(n) {
-        this.state.shoppingServings = n;
+      setShoppingPlanServings(planId, servings) {
+        const cfg = this.state.shopping.selectedPlanConfigs[planId];
+        if (!cfg) return;
+        cfg.servings = Number(servings);
+        this.saveToStorage();
+        this.renderShoppingModal();
+      },
+
+      toggleShoppingPlanDay(planId, dayIdx) {
+        const cfg = this.state.shopping.selectedPlanConfigs[planId];
+        if (!cfg) return;
+        const set = new Set(cfg.days || [0, 1, 2, 3, 4, 5, 6]);
+        if (set.has(dayIdx)) set.delete(dayIdx);
+        else set.add(dayIdx);
+        cfg.days = Array.from(set).sort((a, b) => a - b);
+        this.saveToStorage();
+        this.renderShoppingModal();
+      },
+
+      setShoppingPlanDaysPreset(planId, preset) {
+        const cfg = this.state.shopping.selectedPlanConfigs[planId];
+        if (!cfg) return;
+        if (preset === "all") cfg.days = [0, 1, 2, 3, 4, 5, 6];
+        else if (preset === "weekday") cfg.days = [0, 1, 2, 3, 4];
+        else if (preset === "weekend") cfg.days = [5, 6];
+        this.saveToStorage();
         this.renderShoppingModal();
       },
 
       toggleShoppingItem(key) {
-        if (this.state.checkedItems.has(key)) {
-          this.state.checkedItems.delete(key);
-        } else {
-          this.state.checkedItems.add(key);
-        }
+        const set = new Set(this.state.shopping.checkedIngredientKeys);
+        if (set.has(key)) set.delete(key);
+        else set.add(key);
+        this.state.shopping.checkedIngredientKeys = Array.from(set);
+        this.saveToStorage();
         this.renderShoppingModal();
       },
 
       selectAllCheckedItems() {
-        const grouped = MenuService.aggregateIngredients(this.state.plan);
-        let addedCount = 0;
-        grouped.forEach((group) => {
-          group.items.forEach((item) => {
-            if (!this.state.checkedItems.has(item.key)) {
-              this.state.checkedItems.add(item.key);
-              addedCount++;
-            }
-          });
-        });
-        if (addedCount === 0) return;
+        const { grouped } = MenuService.aggregateMultiPlanIngredients(this.state.plans, this.state.shopping.selectedPlanConfigs);
+        const set = new Set(this.state.shopping.checkedIngredientKeys);
+        let visibleCount = 0;
+        grouped.forEach((g) => g.items.forEach((item) => {
+          set.add(item.key);
+          visibleCount++;
+        }));
+        this.state.shopping.checkedIngredientKeys = Array.from(set);
+        this.saveToStorage();
         this.renderShoppingModal();
-        this.showToast(`전체 재료 ${this.state.checkedItems.size}종이 모두 선택되었습니다.`);
+        this.showToast(`합산된 전체 재료 ${visibleCount}종이 선택되었습니다.`);
       },
 
       clearCheckedItems() {
-        if (this.state.checkedItems.size === 0) return;
-        this.state.checkedItems.clear();
+        const { grouped } = MenuService.aggregateMultiPlanIngredients(this.state.plans, this.state.shopping.selectedPlanConfigs);
+        const visibleKeys = new Set();
+        grouped.forEach((g) => g.items.forEach((item) => visibleKeys.add(item.key)));
+        this.state.shopping.checkedIngredientKeys = this.state.shopping.checkedIngredientKeys.filter((k) => !visibleKeys.has(k));
+        this.saveToStorage();
         this.renderShoppingModal();
         this.showToast("체크된 재료가 모두 해제되었습니다.");
       },
 
       renderShoppingModal() {
-        const grouped = MenuService.aggregateIngredients(this.state.plan);
-        const servings = this.state.shoppingServings;
-        const totalCount = grouped.reduce((acc, g) => acc + g.items.length, 0);
+        const plan = this.getActivePlan();
+        const configs = this.state.shopping.selectedPlanConfigs;
+        const cfg = configs[plan.id] || { checked: true, servings: 2, days: [0, 1, 2, 3, 4, 5, 6] };
+        const { grouped, activeSummaries } = MenuService.aggregateMultiPlanIngredients(this.state.plans, configs);
+        const checkedSet = new Set(this.state.shopping.checkedIngredientKeys);
 
-        const checkedItemsList = [];
+        const totalCount = grouped.reduce((acc, g) => acc + g.items.length, 0);
+        const visibleCheckedItems = [];
         grouped.forEach((group) => {
           group.items.forEach((item) => {
-            if (this.state.checkedItems.has(item.key)) {
-              checkedItemsList.push({ ...item, category: group.category });
+            if (checkedSet.has(item.key)) {
+              visibleCheckedItems.push({ ...item, category: group.category });
             }
           });
         });
 
-        const checkedCount = checkedItemsList.length;
-        const condText = this.state.selectedCategories.length > 0
-          ? this.state.selectedCategories.join(" · ")
-          : "일반 5대 영양소 균형식";
+        const catLabel = plan.selectedCategories.length > 0 ? plan.selectedCategories.join("·") : "일반 균형식";
+        const dayRangeLabel = formatDayRange(cfg.days);
 
+        // 1) 상단 헤더 부제목
         document.getElementById("shopping-modal-subtitle").textContent =
-          `${condText} / 7일(${this.state.mealMode}끼) 합산 총 ${totalCount}종 · 선택 ${checkedCount}종`;
+          (cfg.days || []).length > 0
+            ? `${catLabel} · ${plan.mealMode}끼 · ${cfg.servings}인분 (${dayRangeLabel}) · 총 ${totalCount}종`
+            : "장보기에 포함할 요일을 아래에서 1개 이상 선택해 주세요.";
 
-        document.getElementById("shopping-servings-group").innerHTML = [1, 2, 3, 4].map((cnt) => `
-          <button type="button" onclick="App.setShoppingServings(${cnt})"
-            class="px-3 py-1.5 text-xs font-bold rounded-md transition ${
-              servings === cnt ? "bg-green-600 text-white" : "text-slate-600 hover:text-slate-900"
-            }">
-            ${cnt}인분
-          </button>
-        `).join("");
+        // 2) 인분 · 요일 범위 선택 패널
+        const plansPanel = document.getElementById("shopping-plans-panel");
+        plansPanel.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="text-xs font-bold text-slate-700">인분 · 요일 범위 설정</span>
+            <div class="flex items-center gap-1.5">
+              <select onchange="App.setShoppingPlanServings('${plan.id}', this.value)"
+                aria-label="인분 수"
+                class="text-xs font-bold px-2 py-1 rounded-lg border border-slate-300 bg-white text-slate-800">
+                ${[1, 2, 3, 4].map((n) => `<option value="${n}" ${cfg.servings === n ? "selected" : ""}>${n}인분</option>`).join("")}
+              </select>
+              <button type="button" onclick="App.setShoppingPlanDaysPreset('${plan.id}', 'all')" class="px-2 py-1 rounded-lg bg-white border border-slate-200 hover:bg-slate-100 text-[11px] font-semibold text-slate-700">전체</button>
+              <button type="button" onclick="App.setShoppingPlanDaysPreset('${plan.id}', 'weekday')" class="px-2 py-1 rounded-lg bg-white border border-slate-200 hover:bg-slate-100 text-[11px] font-semibold text-slate-700">평일</button>
+              <button type="button" onclick="App.setShoppingPlanDaysPreset('${plan.id}', 'weekend')" class="px-2 py-1 rounded-lg bg-white border border-slate-200 hover:bg-slate-100 text-[11px] font-semibold text-slate-700">주말</button>
+            </div>
+          </div>
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-1">
+              ${DAYS.map((d, idx) => {
+          const on = (cfg.days || []).includes(idx);
+          return `<button type="button" onclick="App.toggleShoppingPlanDay('${plan.id}', ${idx})"
+                    class="w-7 h-7 rounded-lg text-xs font-bold border transition ${on ? "bg-green-600 text-white border-green-600" : "bg-white text-slate-500 border-slate-300 hover:bg-slate-100"
+            }">${d}</button>`;
+        }).join("")}
+            </div>
+            <span class="text-[11px] font-semibold text-slate-500">${dayRangeLabel}</span>
+          </div>
+        `;
+
+        // 3) 일괄 선택/해제 버튼 상태
+        document.getElementById("shopping-total-badge").textContent = `합산 재료 ${totalCount}종 (선택 ${visibleCheckedItems.length}종)`;
 
         const selectAllBtn = document.getElementById("btn-select-all-checked");
-        const isAllSelected = totalCount === 0 || checkedCount === totalCount;
+        const isAllSelected = totalCount === 0 || visibleCheckedItems.length === totalCount;
         selectAllBtn.disabled = isAllSelected;
         selectAllBtn.className = isAllSelected
           ? "px-3 py-1.5 text-xs font-semibold rounded-lg border border-slate-200 bg-slate-50 text-slate-400 cursor-not-allowed"
           : "px-3 py-1.5 text-xs font-semibold rounded-lg border border-green-600 bg-green-50 hover:bg-green-100 text-green-700 transition";
 
         const clearBtn = document.getElementById("btn-clear-checked");
-        clearBtn.disabled = checkedCount === 0;
-        clearBtn.className = checkedCount === 0
+        clearBtn.disabled = visibleCheckedItems.length === 0;
+        clearBtn.className = visibleCheckedItems.length === 0
           ? "px-3 py-1.5 text-xs font-semibold rounded-lg border border-slate-200 bg-slate-50 text-slate-400 cursor-not-allowed"
           : "px-3 py-1.5 text-xs font-semibold rounded-lg border border-slate-300 bg-white hover:bg-slate-100 text-slate-700 transition";
 
+        // 4) 재료 리스트 본문
         const body = document.getElementById("shopping-modal-body");
-        if (totalCount === 0) {
-          body.innerHTML = `<div class="text-center py-10 text-slate-500 text-sm">현재 편성된 메뉴가 없어 장보기 품목이 비어 있습니다.</div>`;
+        if (activeSummaries.length === 0 || (cfg.days || []).length === 0) {
+          body.innerHTML = `<div class="text-center py-10 text-slate-500 text-sm">상단에서 장보기에 포함할 요일을 1개 이상 선택해 주세요.</div>`;
+        } else if (totalCount === 0) {
+          body.innerHTML = `<div class="text-center py-10 text-slate-500 text-sm">선택한 요일에 배정된 메뉴가 없습니다.</div>`;
         } else {
           body.innerHTML = grouped.map((group) => `
             <div class="space-y-2">
@@ -1430,39 +2774,36 @@
               </h3>
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
                 ${group.items.map((item) => {
-                  const checked = this.state.checkedItems.has(item.key);
-                  const safeKey = item.key.replace(/'/g, "\\'");
-                  return `
-                    <label class="touch-btn flex items-center justify-between gap-2 px-3 py-2 rounded-xl border cursor-pointer transition ${
-                      checked ? "bg-green-50/80 border-green-500 shadow-2xs" : "bg-white border-slate-200 hover:border-green-400"
-                    }">
+            const checked = checkedSet.has(item.key);
+            const safeKey = item.key.replace(/'/g, "\\'");
+            return `
+                    <label class="touch-btn flex items-center justify-between gap-2 px-3 py-2 rounded-xl border cursor-pointer transition ${checked ? "bg-green-50/80 border-green-500 shadow-sm" : "bg-white border-slate-200 hover:border-green-400"
+              }">
                       <span class="flex items-center gap-2.5 min-w-0">
                         <input type="checkbox" ${checked ? "checked" : ""} onchange="App.toggleShoppingItem('${safeKey}')"
                           class="w-4 h-4 rounded border-slate-300 text-green-600 focus:ring-green-500 shrink-0" />
                         <span class="text-sm font-medium truncate ${checked ? "font-bold text-green-950" : "text-slate-800"}">${escapeHtml(item.name)}</span>
                       </span>
-                      <span class="text-sm font-bold shrink-0 text-green-700">
-                        ${formatNumber(item.amount * servings)}${escapeHtml(item.unit)}
-                      </span>
+                      <span class="text-sm font-bold shrink-0 text-green-700">${formatNumber(item.amount)}${escapeHtml(item.unit)}</span>
                     </label>
                   `;
-                }).join("")}
+          }).join("")}
               </div>
             </div>
           `).join("");
         }
 
-        document.getElementById("checked-summary-title").textContent = `체크한 재료 (${checkedCount}종)`;
+        // 5) 하단 고정 푸터 미리보기
+        document.getElementById("checked-summary-title").textContent = `체크한 재료 (${visibleCheckedItems.length}종)`;
         const previewEl = document.getElementById("checked-items-preview");
-
-        if (checkedCount === 0) {
+        if (visibleCheckedItems.length === 0) {
           previewEl.innerHTML = `<span class="text-xs text-slate-400">위 목록에서 필요한 재료를 체크하면 이곳에 모아집니다.</span>`;
         } else {
-          previewEl.innerHTML = checkedItemsList.map((item) => {
+          previewEl.innerHTML = visibleCheckedItems.map((item) => {
             const safeKey = item.key.replace(/'/g, "\\'");
             return `
               <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-green-50 border border-green-200 text-xs font-semibold text-green-900">
-                <span>${escapeHtml(item.name)} <strong class="text-green-700">${formatNumber(item.amount * servings)}${escapeHtml(item.unit)}</strong></span>
+                <span>${escapeHtml(item.name)} <strong class="text-green-700">${formatNumber(item.amount)}${escapeHtml(item.unit)}</strong></span>
                 <button type="button" onclick="App.toggleShoppingItem('${safeKey}')" class="text-green-600 hover:text-red-600 ml-0.5 font-bold leading-none" aria-label="${escapeHtml(item.name)} 체크 해제">×</button>
               </span>
             `;
@@ -1471,17 +2812,14 @@
       },
 
       buildCheckedShoppingText() {
-        const grouped = MenuService.aggregateIngredients(this.state.plan);
-        const servings = this.state.shoppingServings;
-        const condText = this.state.selectedCategories.length > 0
-          ? this.state.selectedCategories.join(" · ")
-          : "일반 5대 영양소 균형식";
+        const { grouped, activeSummaries } = MenuService.aggregateMultiPlanIngredients(this.state.plans, this.state.shopping.selectedPlanConfigs);
+        const checkedSet = new Set(this.state.shopping.checkedIngredientKeys);
 
         const filteredGroups = [];
         let itemCount = 0;
 
         grouped.forEach((group) => {
-          const items = group.items.filter((item) => this.state.checkedItems.has(item.key));
+          const items = group.items.filter((item) => checkedSet.has(item.key));
           if (items.length > 0) {
             filteredGroups.push({ category: group.category, items });
             itemCount += items.length;
@@ -1490,24 +2828,22 @@
 
         if (itemCount === 0) return null;
 
-        const lines = [
-          "[맞춤 주간 장보기 리스트]",
-          `조건: ${condText} / ${servings}인분 기준 (체크 ${itemCount}종)`,
-          ""
-        ];
+        const lines = ["[맞춤 주간 장보기 리스트]"];
+        activeSummaries.forEach((s) => {
+          const catStr = s.categories.length > 0 ? s.categories.join("·") : "일반 균형식";
+          lines.push(`기준: ${catStr} / ${s.servings}인분 / ${s.dayRangeText}`);
+        });
+        lines.push(`선택 품목: 총 ${itemCount}종`, "");
 
         filteredGroups.forEach((group) => {
           lines.push(`■ ${group.category}`);
           group.items.forEach((item) => {
-            lines.push(`- ${item.name} ${formatNumber(item.amount * servings)}${item.unit}`);
+            lines.push(`- ${item.name} ${formatNumber(item.amount)}${item.unit}`);
           });
           lines.push("");
         });
 
-        return {
-          text: lines.join("\n").trim(),
-          count: itemCount
-        };
+        return { text: lines.join("\n").trim(), count: itemCount };
       },
 
       async copyCheckedShoppingText() {
@@ -1528,4 +2864,5 @@
     window.addEventListener("DOMContentLoaded", () => App.init());
   </script>
 </body>
+
 </html>

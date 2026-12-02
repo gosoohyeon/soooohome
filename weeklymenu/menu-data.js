@@ -5,6 +5,7 @@ window.MENU_DATA = [
     "id": "menu_0001",
     "name": "새우 두부 계란찜",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00028_1.png",
     "categories": [
       "저염식",
       "고혈압"
@@ -117,6 +118,7 @@ window.MENU_DATA = [
     "id": "menu_0002",
     "name": "부추 콩가루 찜",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00029_1.png",
     "categories": [
       "저염식",
       "고혈압",
@@ -223,6 +225,7 @@ window.MENU_DATA = [
     "id": "menu_0003",
     "name": "방울토마토 소박이",
     "dishType": "side",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00031_1.png",
     "categories": [],
     "allergens": [
       "토마토"
@@ -331,6 +334,7 @@ window.MENU_DATA = [
     "id": "menu_0004",
     "name": "사과 새우 북엇국",
     "dishType": "soup",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00033_1.png",
     "categories": [
       "유아식",
       "저염식",
@@ -423,6 +427,7 @@ window.MENU_DATA = [
     "id": "menu_0005",
     "name": "저염 된장으로 맛을 낸 황태해장국",
     "dishType": "soup",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00036_1.png",
     "categories": [
       "저염식",
       "고혈압",
@@ -522,6 +527,7 @@ window.MENU_DATA = [
     "id": "menu_0006",
     "name": "된장국",
     "dishType": "soup",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00037_1.png",
     "categories": [
       "저염식",
       "고혈압",
@@ -624,6 +630,7 @@ window.MENU_DATA = [
     "id": "menu_0007",
     "name": "표고버섯 청경채국",
     "dishType": "soup",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00038_1.png",
     "categories": [
       "당뇨"
     ],
@@ -729,6 +736,7 @@ window.MENU_DATA = [
     "id": "menu_0008",
     "name": "스트로베리 샐러드",
     "dishType": "side",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00087_1.png",
     "categories": [
       "저염식",
       "고혈압",
@@ -829,6 +837,7 @@ window.MENU_DATA = [
     "id": "menu_0009",
     "name": "닭가슴살 브로콜리 만두",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00114_1.png",
     "categories": [
       "저염식",
       "고혈압",
@@ -938,6 +947,7 @@ window.MENU_DATA = [
     "id": "menu_0010",
     "name": "된장 두부찌개",
     "dishType": "soup",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00137_1.png",
     "categories": [
       "고지혈증",
       "당뇨"
@@ -1046,6 +1056,7 @@ window.MENU_DATA = [
     "id": "menu_0011",
     "name": "부대된장찌개",
     "dishType": "soup",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00138_1.png",
     "categories": [
       "통풍"
     ],
@@ -1194,6 +1205,7 @@ window.MENU_DATA = [
     "id": "menu_0012",
     "name": "양배추감자전",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00181_1.png",
     "categories": [
       "저염식",
       "고혈압"
@@ -1327,6 +1339,7 @@ window.MENU_DATA = [
     "id": "menu_0013",
     "name": "돌나물 샐러드",
     "dishType": "side",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00074_1.png",
     "categories": [
       "저염식",
       "고혈압",
@@ -1422,6 +1435,7 @@ window.MENU_DATA = [
     "id": "menu_0014",
     "name": "석류 보쌈김치",
     "dishType": "side",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00159_1.png",
     "categories": [
       "고지혈증",
       "당뇨"
@@ -1526,6 +1540,7 @@ window.MENU_DATA = [
     "id": "menu_0015",
     "name": "유자 대구조림",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00161_1.png",
     "categories": [
       "저염식",
       "고혈압",
@@ -1647,6 +1662,7 @@ window.MENU_DATA = [
     "id": "menu_0016",
     "name": "파프리카 물김치",
     "dishType": "side",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00162_1.png",
     "categories": [
       "고지혈증",
       "통풍"
@@ -1762,6 +1778,7 @@ window.MENU_DATA = [
     "id": "menu_0017",
     "name": "고추장 라따뚜이",
     "dishType": "side",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00193_1.png",
     "categories": [
       "저염식",
       "고혈압",
@@ -1882,6 +1899,7 @@ window.MENU_DATA = [
     "id": "menu_0018",
     "name": "민들레 샐러드",
     "dishType": "side",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00201_1.png",
     "categories": [],
     "allergens": [
       "대두"
@@ -1970,6 +1988,7 @@ window.MENU_DATA = [
     "id": "menu_0019",
     "name": "초계탕과 사색곤약",
     "dishType": "side",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00638_1.png",
     "categories": [
       "저염식",
       "고혈압",
@@ -2127,6 +2146,7 @@ window.MENU_DATA = [
     "id": "menu_0020",
     "name": "호박잎 삼계탕",
     "dishType": "soup",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00639_1.png",
     "categories": [
       "유아식",
       "저염식",
@@ -2229,6 +2249,7 @@ window.MENU_DATA = [
     "id": "menu_0021",
     "name": "황태미역 곤약스프",
     "dishType": "soup",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00640_1.png",
     "categories": [
       "고지혈증",
       "당뇨"
@@ -2346,6 +2367,7 @@ window.MENU_DATA = [
     "id": "menu_0022",
     "name": "훈제오리가슴살 샐러드",
     "dishType": "side",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00641_1.png",
     "categories": [
       "저염식",
       "당뇨"
@@ -2431,6 +2453,7 @@ window.MENU_DATA = [
     "id": "menu_0023",
     "name": "훈제오리가슴살크러스트",
     "dishType": "side",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00642_1.png",
     "categories": [
       "저염식",
       "고혈압",
@@ -2539,6 +2562,7 @@ window.MENU_DATA = [
     "id": "menu_0024",
     "name": "닭고기김치찌개",
     "dishType": "soup",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00271_1.png",
     "categories": [
       "고지혈증",
       "당뇨"
@@ -2714,6 +2738,7 @@ window.MENU_DATA = [
     "id": "menu_0025",
     "name": "완자김치찌개",
     "dishType": "soup",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00272_1.png",
     "categories": [
       "고지혈증",
       "당뇨"
@@ -2826,6 +2851,7 @@ window.MENU_DATA = [
     "id": "menu_0026",
     "name": "백김치콩비지찌개",
     "dishType": "soup",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00273_1.png",
     "categories": [
       "당뇨"
     ],
@@ -2911,6 +2937,7 @@ window.MENU_DATA = [
     "id": "menu_0027",
     "name": "오징어김치찌개",
     "dishType": "soup",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00274_1.png",
     "categories": [
       "고지혈증"
     ],
@@ -3056,6 +3083,7 @@ window.MENU_DATA = [
     "id": "menu_0028",
     "name": "해물김치찌개",
     "dishType": "soup",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20230313/20230313110520_1678673120064.jpg",
     "categories": [
       "고지혈증",
       "당뇨"
@@ -3194,6 +3222,7 @@ window.MENU_DATA = [
     "id": "menu_0029",
     "name": "맑은부대찌개",
     "dishType": "soup",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00276_1.png",
     "categories": [
       "유아식",
       "저염식",
@@ -3378,6 +3407,7 @@ window.MENU_DATA = [
     "id": "menu_0030",
     "name": "나가사키부대찌개",
     "dishType": "soup",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00277_1.png",
     "categories": [
       "고지혈증"
     ],
@@ -3597,6 +3627,7 @@ window.MENU_DATA = [
     "id": "menu_0031",
     "name": "삼계부대찌개",
     "dishType": "soup",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00278_1.png",
     "categories": [
       "고지혈증"
     ],
@@ -3795,6 +3826,7 @@ window.MENU_DATA = [
     "id": "menu_0032",
     "name": "쑥갓부대찌개",
     "dishType": "soup",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20230308/20230308012559_1678249559785.jpg",
     "categories": [
       "고지혈증"
     ],
@@ -3933,6 +3965,7 @@ window.MENU_DATA = [
     "id": "menu_0033",
     "name": "들깨순두부찌개",
     "dishType": "soup",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00280_1.png",
     "categories": [
       "유아식",
       "저염식",
@@ -4075,6 +4108,7 @@ window.MENU_DATA = [
     "id": "menu_0034",
     "name": "백태순두부찌개",
     "dishType": "soup",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00281_1.png",
     "categories": [
       "저염식",
       "고지혈증",
@@ -4230,6 +4264,7 @@ window.MENU_DATA = [
     "id": "menu_0035",
     "name": "버섯순두부찌개",
     "dishType": "soup",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20230308/20230308053620_1678264580849.jpg",
     "categories": [
       "저염식",
       "고혈압"
@@ -4397,6 +4432,7 @@ window.MENU_DATA = [
     "id": "menu_0036",
     "name": "토란순두부찌개",
     "dishType": "soup",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00283_1.png",
     "categories": [
       "저염식",
       "고혈압",
@@ -4496,6 +4532,7 @@ window.MENU_DATA = [
     "id": "menu_0037",
     "name": "오징어구이",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00387_1.png",
     "categories": [
       "저염식"
     ],
@@ -4639,6 +4676,7 @@ window.MENU_DATA = [
     "id": "menu_0038",
     "name": "웰빙스테이크",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00389_1.png",
     "categories": [
       "유아식",
       "저염식",
@@ -4766,6 +4804,7 @@ window.MENU_DATA = [
     "id": "menu_0039",
     "name": "오징어콩순대",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00390_1.png",
     "categories": [
       "저염식",
       "고혈압",
@@ -4919,6 +4958,7 @@ window.MENU_DATA = [
     "id": "menu_0040",
     "name": "토마토소고기장조림",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00391_1.png",
     "categories": [],
     "allergens": [
       "난류",
@@ -5032,6 +5072,7 @@ window.MENU_DATA = [
     "id": "menu_0041",
     "name": "토마토소고기찜",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00392_1.png",
     "categories": [
       "저염식",
       "고혈압",
@@ -5155,6 +5196,7 @@ window.MENU_DATA = [
     "id": "menu_0042",
     "name": "맛간장삼치구이",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00393_1.png",
     "categories": [
       "저염식",
       "당뇨"
@@ -5257,6 +5299,7 @@ window.MENU_DATA = [
     "id": "menu_0043",
     "name": "삼겹살꼬치구이",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00394_1.png",
     "categories": [
       "저염식"
     ],
@@ -5385,6 +5428,7 @@ window.MENU_DATA = [
     "id": "menu_0044",
     "name": "새우아욱죽",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00395_1.png",
     "categories": [
       "저염식",
       "고혈압",
@@ -5468,6 +5512,7 @@ window.MENU_DATA = [
     "id": "menu_0045",
     "name": "까르보나라뇨끼",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00396_1.png",
     "categories": [
       "통풍"
     ],
@@ -5603,6 +5648,7 @@ window.MENU_DATA = [
     "id": "menu_0046",
     "name": "고추김치",
     "dishType": "side",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20230306/20230306052044_1678090844312.jpg",
     "categories": [
       "당뇨"
     ],
@@ -5708,6 +5754,7 @@ window.MENU_DATA = [
     "id": "menu_0047",
     "name": "누룽닭",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00500_1.png",
     "categories": [
       "저염식"
     ],
@@ -5898,6 +5945,7 @@ window.MENU_DATA = [
     "id": "menu_0048",
     "name": "광어스테이크",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00501_1.png",
     "categories": [
       "유아식",
       "저염식",
@@ -6025,6 +6073,7 @@ window.MENU_DATA = [
     "id": "menu_0049",
     "name": "코코넛밀크카레",
     "dishType": "side",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00503_1.png",
     "categories": [
       "저염식",
       "고혈압"
@@ -6151,6 +6200,7 @@ window.MENU_DATA = [
     "id": "menu_0050",
     "name": "소고기리조또롤",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00504_1.png",
     "categories": [
       "저염식",
       "고혈압",
@@ -6289,6 +6339,7 @@ window.MENU_DATA = [
     "id": "menu_0051",
     "name": "둥지튀김",
     "dishType": "side",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00505_1.png",
     "categories": [
       "저염식"
     ],
@@ -6454,6 +6505,7 @@ window.MENU_DATA = [
     "id": "menu_0052",
     "name": "새우와스테이크",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00506_1.png",
     "categories": [
       "저염식",
       "고혈압"
@@ -6627,6 +6679,7 @@ window.MENU_DATA = [
     "id": "menu_0053",
     "name": "함초삼겹",
     "dishType": "side",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00507_1.png",
     "categories": [
       "유아식",
       "저염식"
@@ -6766,6 +6819,7 @@ window.MENU_DATA = [
     "id": "menu_0054",
     "name": "햄버거스테이크",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00508_1.png",
     "categories": [
       "유아식"
     ],
@@ -6909,6 +6963,7 @@ window.MENU_DATA = [
     "id": "menu_0055",
     "name": "유자삼치구이",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00509_1.png",
     "categories": [
       "유아식",
       "저염식",
@@ -7003,6 +7058,7 @@ window.MENU_DATA = [
     "id": "menu_0056",
     "name": "닭고기또띠아",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00511_1.png",
     "categories": [],
     "allergens": [
       "우유",
@@ -7138,6 +7194,7 @@ window.MENU_DATA = [
     "id": "menu_0057",
     "name": "닭고기스테이크",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00512_1.png",
     "categories": [
       "유아식",
       "저염식",
@@ -7266,6 +7323,7 @@ window.MENU_DATA = [
     "id": "menu_0058",
     "name": "오징어순대",
     "dishType": "side",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00513_1.png",
     "categories": [
       "저염식",
       "고혈압",
@@ -7405,6 +7463,7 @@ window.MENU_DATA = [
     "id": "menu_0059",
     "name": "야채찜을 곁들인 광어스테이크",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00664_1.png",
     "categories": [
       "저염식",
       "고혈압",
@@ -7528,6 +7587,7 @@ window.MENU_DATA = [
     "id": "menu_0060",
     "name": "연근부각",
     "dishType": "side",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00665_1.png",
     "categories": [
       "저염식",
       "당뇨",
@@ -7607,6 +7667,7 @@ window.MENU_DATA = [
     "id": "menu_0061",
     "name": "오이냉국을 곁들인 오색쌈밥",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00666_1.png",
     "categories": [
       "저염식",
       "고혈압",
@@ -7768,6 +7829,7 @@ window.MENU_DATA = [
     "id": "menu_0062",
     "name": "카레탄두리치킨과 닭가슴살냉채",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00667_1.png",
     "categories": [
       "저염식",
       "당뇨"
@@ -7890,6 +7952,7 @@ window.MENU_DATA = [
     "id": "menu_0063",
     "name": "콜라비오미자 물김치",
     "dishType": "side",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00669_1.png",
     "categories": [
       "유아식",
       "고지혈증",
@@ -8005,6 +8068,7 @@ window.MENU_DATA = [
     "id": "menu_0064",
     "name": "표고버섯 감자찜",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00671_1.png",
     "categories": [
       "저염식",
       "고혈압",
@@ -8099,6 +8163,7 @@ window.MENU_DATA = [
     "id": "menu_0065",
     "name": "해물애호박 전병말이",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00672_1.png",
     "categories": [
       "저염식",
       "고혈압"
@@ -8229,6 +8294,7 @@ window.MENU_DATA = [
     "id": "menu_0066",
     "name": "찬밥이용닭죽",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20141118/20141118102057_1416273657171.jpg",
     "categories": [
       "유아식",
       "저염식",
@@ -8346,6 +8412,7 @@ window.MENU_DATA = [
     "id": "menu_0067",
     "name": "감자느타리버섯국",
     "dishType": "soup",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20141118/20141118102104_1416273664244.jpg",
     "categories": [
       "저염식",
       "고혈압",
@@ -8464,6 +8531,7 @@ window.MENU_DATA = [
     "id": "menu_0068",
     "name": "민어매운탕",
     "dishType": "soup",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20141118/20141118102107_1416273667490.jpg",
     "categories": [
       "저염식",
       "고혈압",
@@ -8665,6 +8733,7 @@ window.MENU_DATA = [
     "id": "menu_0069",
     "name": "아몬드치킨볼",
     "dishType": "side",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00297_1.png",
     "categories": [
       "유아식",
       "저염식"
@@ -8811,6 +8880,7 @@ window.MENU_DATA = [
     "id": "menu_0070",
     "name": "양배추롤",
     "dishType": "side",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00298_1.png",
     "categories": [
       "유아식",
       "저염식",
@@ -8930,6 +9000,7 @@ window.MENU_DATA = [
     "id": "menu_0071",
     "name": "생선베이컨말이",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00299_1.png",
     "categories": [
       "유아식",
       "당뇨",
@@ -9035,6 +9106,7 @@ window.MENU_DATA = [
     "id": "menu_0072",
     "name": "콩고기샐러드",
     "dishType": "side",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00300_1.png",
     "categories": [
       "저염식",
       "고혈압"
@@ -9193,6 +9265,7 @@ window.MENU_DATA = [
     "id": "menu_0073",
     "name": "퀴노아닭가슴살샐러드",
     "dishType": "side",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00301_1.png",
     "categories": [
       "유아식"
     ],
@@ -9343,6 +9416,7 @@ window.MENU_DATA = [
     "id": "menu_0074",
     "name": "라면월남쌈튀김",
     "dishType": "side",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00308_1.png",
     "categories": [],
     "allergens": [
       "난류",
@@ -9507,6 +9581,7 @@ window.MENU_DATA = [
     "id": "menu_0075",
     "name": "유자샐러드라면",
     "dishType": "side",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00310_1.png",
     "categories": [
       "유아식",
       "고지혈증",
@@ -9613,6 +9688,7 @@ window.MENU_DATA = [
     "id": "menu_0076",
     "name": "주꾸미머리순대",
     "dishType": "side",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00414_1.png",
     "categories": [
       "저염식",
       "고혈압",
@@ -9745,6 +9821,7 @@ window.MENU_DATA = [
     "id": "menu_0077",
     "name": "매실동치미",
     "dishType": "side",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00415_1.png",
     "categories": [
       "저염식",
       "고혈압",
@@ -9852,6 +9929,7 @@ window.MENU_DATA = [
     "id": "menu_0078",
     "name": "조기까스",
     "dishType": "side",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00416_1.png",
     "categories": [
       "저염식",
       "고혈압",
@@ -9990,6 +10068,7 @@ window.MENU_DATA = [
     "id": "menu_0079",
     "name": "돼지머리수육맑은전골",
     "dishType": "soup",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00417_1.png",
     "categories": [
       "저염식"
     ],
@@ -10119,6 +10198,7 @@ window.MENU_DATA = [
     "id": "menu_0080",
     "name": "파인애플볶음밥",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00418_1.png",
     "categories": [
       "저염식",
       "고혈압"
@@ -10263,6 +10343,7 @@ window.MENU_DATA = [
     "id": "menu_0081",
     "name": "연근초무침",
     "dishType": "side",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00419_1.png",
     "categories": [
       "유아식",
       "저염식",
@@ -10372,6 +10453,7 @@ window.MENU_DATA = [
     "id": "menu_0082",
     "name": "코다리맑은찜",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00420_1.png",
     "categories": [
       "저염식",
       "고혈압",
@@ -10523,6 +10605,7 @@ window.MENU_DATA = [
     "id": "menu_0083",
     "name": "뿌리채소두부선",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00421_1.png",
     "categories": [
       "저염식",
       "고혈압",
@@ -10705,6 +10788,7 @@ window.MENU_DATA = [
     "id": "menu_0084",
     "name": "사과장아찌",
     "dishType": "side",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00422_1.png",
     "categories": [],
     "allergens": [
       "대두"
@@ -10817,6 +10901,7 @@ window.MENU_DATA = [
     "id": "menu_0085",
     "name": "해물들깨탕",
     "dishType": "soup",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00423_1.png",
     "categories": [
       "저염식",
       "고혈압",
@@ -10949,6 +11034,7 @@ window.MENU_DATA = [
     "id": "menu_0086",
     "name": "참외깍두기",
     "dishType": "side",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00424_1.png",
     "categories": [
       "당뇨"
     ],
@@ -11069,6 +11155,7 @@ window.MENU_DATA = [
     "id": "menu_0087",
     "name": "새콤한연어샐러드",
     "dishType": "side",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00425_1.png",
     "categories": [
       "유아식",
       "저염식",
@@ -11180,6 +11267,7 @@ window.MENU_DATA = [
     "id": "menu_0088",
     "name": "논우렁순무섞박지",
     "dishType": "side",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00426_1.png",
     "categories": [
       "저염식",
       "당뇨"
@@ -11307,6 +11395,7 @@ window.MENU_DATA = [
     "id": "menu_0089",
     "name": "코다리맑은탕",
     "dishType": "soup",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00427_1.png",
     "categories": [
       "저염식",
       "고혈압"
@@ -11428,6 +11517,7 @@ window.MENU_DATA = [
     "id": "menu_0090",
     "name": "세가지샐러드",
     "dishType": "side",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00530_1.png",
     "categories": [
       "저염식",
       "고혈압"
@@ -11591,6 +11681,7 @@ window.MENU_DATA = [
     "id": "menu_0091",
     "name": "애호박들깨볶음",
     "dishType": "side",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00531_1.png",
     "categories": [
       "저염식",
       "고혈압",
@@ -11699,6 +11790,7 @@ window.MENU_DATA = [
     "id": "menu_0092",
     "name": "고구마바나나샐러드",
     "dishType": "side",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00532_1.png",
     "categories": [
       "유아식",
       "저염식",
@@ -11789,6 +11881,7 @@ window.MENU_DATA = [
     "id": "menu_0093",
     "name": "누룽지새우튀김",
     "dishType": "side",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00533_1.png",
     "categories": [
       "저염식"
     ],
@@ -11911,6 +12004,7 @@ window.MENU_DATA = [
     "id": "menu_0094",
     "name": "백김치주꾸미샐러드",
     "dishType": "side",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00534_1.png",
     "categories": [],
     "allergens": [
       "대두"
@@ -12044,6 +12138,7 @@ window.MENU_DATA = [
     "id": "menu_0095",
     "name": "닭고기월남쌈",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00535_1.png",
     "categories": [
       "저염식",
       "고혈압"
@@ -12201,6 +12296,7 @@ window.MENU_DATA = [
     "id": "menu_0096",
     "name": "단호박소고기롤",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00537_1.png",
     "categories": [
       "유아식",
       "저염식",
@@ -12391,6 +12487,7 @@ window.MENU_DATA = [
     "id": "menu_0097",
     "name": "생선카레튀김",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00538_1.png",
     "categories": [
       "저염식",
       "통풍"
@@ -12542,6 +12639,7 @@ window.MENU_DATA = [
     "id": "menu_0098",
     "name": "삼겹가지볶음",
     "dishType": "side",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00539_1.png",
     "categories": [
       "저염식"
     ],
@@ -12720,6 +12818,7 @@ window.MENU_DATA = [
     "id": "menu_0099",
     "name": "주꾸미샐러드",
     "dishType": "side",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00540_1.png",
     "categories": [
       "저염식",
       "고혈압",
@@ -12864,6 +12963,7 @@ window.MENU_DATA = [
     "id": "menu_0100",
     "name": "닭가슴살현미스테이크",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00541_1.png",
     "categories": [
       "저염식",
       "당뇨"
@@ -12973,6 +13073,7 @@ window.MENU_DATA = [
     "id": "menu_0101",
     "name": "삼겹선",
     "dishType": "side",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00542_1.png",
     "categories": [
       "저염식"
     ],
@@ -13157,6 +13258,7 @@ window.MENU_DATA = [
     "id": "menu_0102",
     "name": "미니버섯탕수",
     "dishType": "side",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00543_1.png",
     "categories": [
       "저염식"
     ],
@@ -13301,6 +13403,7 @@ window.MENU_DATA = [
     "id": "menu_0103",
     "name": "연어오븐구이",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00571_1.png",
     "categories": [
       "유아식",
       "저염식",
@@ -13441,6 +13544,7 @@ window.MENU_DATA = [
     "id": "menu_0104",
     "name": "옥음밥",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00572_1.png",
     "categories": [
       "유아식",
       "저염식",
@@ -13563,6 +13667,7 @@ window.MENU_DATA = [
     "id": "menu_0105",
     "name": "와사비 연어초밥",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00573_1.png",
     "categories": [
       "저염식",
       "고혈압",
@@ -13676,6 +13781,7 @@ window.MENU_DATA = [
     "id": "menu_0106",
     "name": "음메꼬꼬돌돌",
     "dishType": "side",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00575_1.png",
     "categories": [
       "저염식",
       "고혈압"
@@ -13807,6 +13913,7 @@ window.MENU_DATA = [
     "id": "menu_0107",
     "name": "전복리조또",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00576_1.png",
     "categories": [
       "유아식",
       "저염식",
@@ -13923,6 +14030,7 @@ window.MENU_DATA = [
     "id": "menu_0108",
     "name": "참깨흑임 자연두부샐러드",
     "dishType": "side",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00577_1.png",
     "categories": [
       "유아식",
       "저염식",
@@ -14042,6 +14150,7 @@ window.MENU_DATA = [
     "id": "menu_0109",
     "name": "초계탕",
     "dishType": "soup",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00578_1.png",
     "categories": [
       "저염식",
       "고혈압",
@@ -14164,6 +14273,7 @@ window.MENU_DATA = [
     "id": "menu_0110",
     "name": "콩나물부추볶음",
     "dishType": "side",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00579_1.png",
     "categories": [
       "유아식",
       "저염식",
@@ -14268,6 +14378,7 @@ window.MENU_DATA = [
     "id": "menu_0111",
     "name": "파프리카더덕소고기깻잎롤",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00581_1.png",
     "categories": [
       "유아식",
       "저염식",
@@ -14404,6 +14515,7 @@ window.MENU_DATA = [
     "id": "menu_0112",
     "name": "해물아란치니",
     "dishType": "side",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00582_1.png",
     "categories": [
       "저염식",
       "고혈압"
@@ -14536,6 +14648,7 @@ window.MENU_DATA = [
     "id": "menu_0113",
     "name": "호박잎삼계",
     "dishType": "side",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00583_1.png",
     "categories": [
       "유아식",
       "저염식",
@@ -14631,6 +14744,7 @@ window.MENU_DATA = [
     "id": "menu_0114",
     "name": "노른자크림 육회샐러드",
     "dishType": "side",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00584_1.png",
     "categories": [
       "유아식"
     ],
@@ -14754,6 +14868,7 @@ window.MENU_DATA = [
     "id": "menu_0115",
     "name": "대하마늘볶음밥",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20230309/20230309012700_1678336020850.jpg",
     "categories": [
       "유아식",
       "저염식",
@@ -14892,6 +15007,7 @@ window.MENU_DATA = [
     "id": "menu_0116",
     "name": "두부 카프리제",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00587_1.png",
     "categories": [
       "유아식",
       "저염식",
@@ -15034,6 +15150,7 @@ window.MENU_DATA = [
     "id": "menu_0117",
     "name": "미역볶음밥",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00217_1.png",
     "categories": [
       "저염식",
       "고혈압",
@@ -15138,6 +15255,7 @@ window.MENU_DATA = [
     "id": "menu_0118",
     "name": "청국장볶음밥",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00218_1.png",
     "categories": [
       "유아식",
       "저염식",
@@ -15314,6 +15432,7 @@ window.MENU_DATA = [
     "id": "menu_0119",
     "name": "해물볶음밥",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00219_1.png",
     "categories": [
       "고지혈증",
       "당뇨"
@@ -15432,6 +15551,7 @@ window.MENU_DATA = [
     "id": "menu_0120",
     "name": "토마토카레 채소볶음밥",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00220_1.png",
     "categories": [
       "저염식",
       "고혈압",
@@ -15564,6 +15684,7 @@ window.MENU_DATA = [
     "id": "menu_0121",
     "name": "구운주먹밥",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00221_1.png",
     "categories": [
       "유아식",
       "저염식",
@@ -15666,6 +15787,7 @@ window.MENU_DATA = [
     "id": "menu_0122",
     "name": "깐풍주먹밥",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00222_1.png",
     "categories": [
       "유아식",
       "저염식",
@@ -15806,6 +15928,7 @@ window.MENU_DATA = [
     "id": "menu_0123",
     "name": "닭봉주먹밥",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00223_1.png",
     "categories": [],
     "allergens": [
       "우유",
@@ -15969,6 +16092,7 @@ window.MENU_DATA = [
     "id": "menu_0124",
     "name": "봄주먹밥",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00224_1.png",
     "categories": [
       "저염식",
       "고혈압",
@@ -16172,6 +16296,7 @@ window.MENU_DATA = [
     "id": "menu_0125",
     "name": "깻잎장아찌롤",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00225_1.png",
     "categories": [],
     "allergens": [
       "난류"
@@ -16304,6 +16429,7 @@ window.MENU_DATA = [
     "id": "menu_0126",
     "name": "참치비빔밥롤",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00226_1.png",
     "categories": [
       "유아식",
       "저염식",
@@ -16470,6 +16596,7 @@ window.MENU_DATA = [
     "id": "menu_0127",
     "name": "새싹참치김밥",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00227_1.png",
     "categories": [
       "유아식",
       "저염식",
@@ -16579,6 +16706,7 @@ window.MENU_DATA = [
     "id": "menu_0128",
     "name": "연어주먹밥튀김",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00228_1.png",
     "categories": [
       "저염식"
     ],
@@ -16750,6 +16878,7 @@ window.MENU_DATA = [
     "id": "menu_0129",
     "name": "오징어불고기김밥",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00229_1.png",
     "categories": [
       "저염식",
       "고혈압",
@@ -16885,6 +17014,7 @@ window.MENU_DATA = [
     "id": "menu_0130",
     "name": "닭가슴살청포묵비빔밥",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00230_1.png",
     "categories": [
       "유아식",
       "저염식",
@@ -17027,6 +17157,7 @@ window.MENU_DATA = [
     "id": "menu_0131",
     "name": "족발수육",
     "dishType": "side",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00325_1.png",
     "categories": [
       "통풍"
     ],
@@ -17116,6 +17247,7 @@ window.MENU_DATA = [
     "id": "menu_0132",
     "name": "돼지수육맑은전골",
     "dishType": "soup",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00328_1.png",
     "categories": [
       "저염식",
       "고혈압",
@@ -17289,6 +17421,7 @@ window.MENU_DATA = [
     "id": "menu_0133",
     "name": "채소비빔밥",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00329_1.png",
     "categories": [
       "저염식",
       "고혈압"
@@ -17465,6 +17598,7 @@ window.MENU_DATA = [
     "id": "menu_0134",
     "name": "해초갈비찜",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00331_1.png",
     "categories": [
       "저염식"
     ],
@@ -17632,6 +17766,7 @@ window.MENU_DATA = [
     "id": "menu_0135",
     "name": "버섯곤드레밥",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00332_1.png",
     "categories": [
       "저염식",
       "고혈압",
@@ -17764,6 +17899,7 @@ window.MENU_DATA = [
     "id": "menu_0136",
     "name": "바다향이 풍부한 전복죽",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00333_1.png",
     "categories": [
       "저염식",
       "고혈압",
@@ -17866,6 +18002,7 @@ window.MENU_DATA = [
     "id": "menu_0137",
     "name": "주꾸미연포탕",
     "dishType": "soup",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00334_1.png",
     "categories": [
       "저염식",
       "고혈압",
@@ -17987,6 +18124,7 @@ window.MENU_DATA = [
     "id": "menu_0138",
     "name": "함초소고기말이",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00335_1.png",
     "categories": [
       "저염식",
       "고혈압",
@@ -18117,6 +18255,7 @@ window.MENU_DATA = [
     "id": "menu_0139",
     "name": "묵계밥",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00336_1.png",
     "categories": [
       "저염식",
       "고혈압"
@@ -18254,6 +18393,7 @@ window.MENU_DATA = [
     "id": "menu_0140",
     "name": "근채류주먹밥",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00337_1.png",
     "categories": [
       "유아식",
       "저염식",
@@ -18390,6 +18530,7 @@ window.MENU_DATA = [
     "id": "menu_0141",
     "name": "단호박약식",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00338_1.png",
     "categories": [
       "유아식",
       "저염식",
@@ -18491,6 +18632,7 @@ window.MENU_DATA = [
     "id": "menu_0142",
     "name": "달콤스테이크",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00339_1.png",
     "categories": [
       "저염식",
       "고혈압",
@@ -18624,6 +18766,7 @@ window.MENU_DATA = [
     "id": "menu_0143",
     "name": "황태탕수육",
     "dishType": "side",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00442_1.png",
     "categories": [
       "저염식"
     ],
@@ -18782,6 +18925,7 @@ window.MENU_DATA = [
     "id": "menu_0144",
     "name": "밥핫도그",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00443_1.png",
     "categories": [
       "통풍"
     ],
@@ -18906,6 +19050,7 @@ window.MENU_DATA = [
     "id": "menu_0145",
     "name": "스테이크카나페",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00444_1.png",
     "categories": [
       "유아식",
       "저염식",
@@ -19044,6 +19189,7 @@ window.MENU_DATA = [
     "id": "menu_0146",
     "name": "꽃밥",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00445_1.png",
     "categories": [
       "저염식",
       "고혈압"
@@ -19229,6 +19375,7 @@ window.MENU_DATA = [
     "id": "menu_0147",
     "name": "버섯만두찜",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00446_1.png",
     "categories": [
       "저염식",
       "고혈압"
@@ -19400,6 +19547,7 @@ window.MENU_DATA = [
     "id": "menu_0148",
     "name": "홍합죽",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00448_1.png",
     "categories": [
       "유아식",
       "저염식",
@@ -19512,6 +19660,7 @@ window.MENU_DATA = [
     "id": "menu_0149",
     "name": "샐러드돈가스",
     "dishType": "side",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00449_1.png",
     "categories": [
       "저염식",
       "통풍"
@@ -19673,6 +19822,7 @@ window.MENU_DATA = [
     "id": "menu_0150",
     "name": "닭날개튀김",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00451_1.png",
     "categories": [
       "저염식",
       "당뇨",
@@ -19806,6 +19956,7 @@ window.MENU_DATA = [
     "id": "menu_0151",
     "name": "해산물리조또",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00452_1.png",
     "categories": [],
     "allergens": [
       "우유",
@@ -19966,6 +20117,7 @@ window.MENU_DATA = [
     "id": "menu_0152",
     "name": "계만두",
     "dishType": "side",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00245_1.png",
     "categories": [
       "저염식",
       "고혈압",
@@ -20142,6 +20294,7 @@ window.MENU_DATA = [
     "id": "menu_0153",
     "name": "삼계선",
     "dishType": "side",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00246_1.png",
     "categories": [
       "저염식",
       "고혈압",
@@ -20246,6 +20399,7 @@ window.MENU_DATA = [
     "id": "menu_0154",
     "name": "쇠고기표고찜",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00247_1.png",
     "categories": [
       "유아식",
       "저염식",
@@ -20405,6 +20559,7 @@ window.MENU_DATA = [
     "id": "menu_0155",
     "name": "해산물두부샌드",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00249_1.png",
     "categories": [
       "유아식",
       "저염식",
@@ -20517,6 +20672,7 @@ window.MENU_DATA = [
     "id": "menu_0156",
     "name": "단호박제육볶음",
     "dishType": "side",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00250_1.png",
     "categories": [
       "저염식",
       "고혈압",
@@ -20654,6 +20810,7 @@ window.MENU_DATA = [
     "id": "menu_0157",
     "name": "버섯콩불고기",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00251_1.png",
     "categories": [
       "저염식",
       "고혈압"
@@ -20847,6 +21004,7 @@ window.MENU_DATA = [
     "id": "menu_0158",
     "name": "토마토오리볶음",
     "dishType": "side",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20230313/20230313111036_1678673436808.jpg",
     "categories": [
       "저염식",
       "고혈압"
@@ -21020,6 +21178,7 @@ window.MENU_DATA = [
     "id": "menu_0159",
     "name": "토마토두루치기",
     "dishType": "side",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00254_1.png",
     "categories": [
       "저염식",
       "고혈압"
@@ -21193,6 +21352,7 @@ window.MENU_DATA = [
     "id": "menu_0160",
     "name": "검은콩피시볼조림",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00255_1.png",
     "categories": [
       "저염식",
       "고혈압"
@@ -21331,6 +21491,7 @@ window.MENU_DATA = [
     "id": "menu_0161",
     "name": "대하조림",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00256_1.png",
     "categories": [
       "저염식",
       "고혈압",
@@ -21453,6 +21614,7 @@ window.MENU_DATA = [
     "id": "menu_0162",
     "name": "묵은지가지말이",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00257_1.png",
     "categories": [],
     "allergens": [
       "돼지고기"
@@ -21628,6 +21790,7 @@ window.MENU_DATA = [
     "id": "menu_0163",
     "name": "함초타락죽",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00355_1.png",
     "categories": [
       "유아식",
       "통풍"
@@ -21714,6 +21877,7 @@ window.MENU_DATA = [
     "id": "menu_0164",
     "name": "황태두부무국",
     "dishType": "soup",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00356_1.png",
     "categories": [
       "저염식",
       "고혈압",
@@ -21831,6 +21995,7 @@ window.MENU_DATA = [
     "id": "menu_0165",
     "name": "삼합잡채",
     "dishType": "side",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00357_1.png",
     "categories": [
       "저염식",
       "고혈압",
@@ -21975,6 +22140,7 @@ window.MENU_DATA = [
     "id": "menu_0166",
     "name": "고등어카레탕수",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00358_1.png",
     "categories": [
       "유아식",
       "저염식",
@@ -22101,6 +22267,7 @@ window.MENU_DATA = [
     "id": "menu_0167",
     "name": "비트양파김치",
     "dishType": "side",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00360_1.png",
     "categories": [
       "고지혈증",
       "당뇨",
@@ -22207,6 +22374,7 @@ window.MENU_DATA = [
     "id": "menu_0168",
     "name": "관자브로콜리스프",
     "dishType": "soup",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00361_1.png",
     "categories": [
       "저염식",
       "고혈압",
@@ -22334,6 +22502,7 @@ window.MENU_DATA = [
     "id": "menu_0169",
     "name": "곤약잡채",
     "dishType": "side",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20230308/20230308032238_1678256558341.jpg",
     "categories": [
       "저염식",
       "고혈압"
@@ -22507,6 +22676,7 @@ window.MENU_DATA = [
     "id": "menu_0170",
     "name": "미역 닭가슴살전",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00363_1.png",
     "categories": [
       "저염식",
       "고혈압",
@@ -22641,6 +22811,7 @@ window.MENU_DATA = [
     "id": "menu_0171",
     "name": "두가지묵샐러드",
     "dishType": "side",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00364_1.png",
     "categories": [
       "저염식",
       "고혈압",
@@ -22755,6 +22926,7 @@ window.MENU_DATA = [
     "id": "menu_0172",
     "name": "장어찜",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00366_1.png",
     "categories": [
       "저염식",
       "고혈압",
@@ -22878,6 +23050,7 @@ window.MENU_DATA = [
     "id": "menu_0173",
     "name": "두부까나페",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00367_1.png",
     "categories": [
       "당뇨"
     ],
@@ -23016,6 +23189,7 @@ window.MENU_DATA = [
     "id": "menu_0174",
     "name": "두부청국장죽",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00368_1.png",
     "categories": [
       "저염식",
       "고혈압"
@@ -23162,6 +23336,7 @@ window.MENU_DATA = [
     "id": "menu_0175",
     "name": "망고샐러드",
     "dishType": "side",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00369_1.png",
     "categories": [
       "저염식",
       "고혈압",
@@ -23312,6 +23487,7 @@ window.MENU_DATA = [
     "id": "menu_0176",
     "name": "샌드스테이크",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00471_1.png",
     "categories": [
       "당뇨"
     ],
@@ -23468,6 +23644,7 @@ window.MENU_DATA = [
     "id": "menu_0177",
     "name": "맥적구이",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00472_1.png",
     "categories": [
       "저염식"
     ],
@@ -23653,6 +23830,7 @@ window.MENU_DATA = [
     "id": "menu_0178",
     "name": "채소어묵",
     "dishType": "side",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00473_1.png",
     "categories": [
       "통풍"
     ],
@@ -23780,6 +23958,7 @@ window.MENU_DATA = [
     "id": "menu_0179",
     "name": "주꾸미보리죽",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00474_1.png",
     "categories": [
       "유아식"
     ],
@@ -23901,6 +24080,7 @@ window.MENU_DATA = [
     "id": "menu_0180",
     "name": "오렌지삼겹찜",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00475_1.png",
     "categories": [
       "저염식"
     ],
@@ -24035,6 +24215,7 @@ window.MENU_DATA = [
     "id": "menu_0181",
     "name": "소고기볼게살타르",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00476_1.png",
     "categories": [
       "유아식",
       "저염식",
@@ -24203,6 +24384,7 @@ window.MENU_DATA = [
     "id": "menu_0182",
     "name": "삼색딤섬",
     "dishType": "side",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00478_1.png",
     "categories": [
       "저염식",
       "고혈압",
@@ -24365,6 +24547,7 @@ window.MENU_DATA = [
     "id": "menu_0183",
     "name": "밥크로켓",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00479_1.png",
     "categories": [
       "저염식",
       "통풍"
@@ -24508,6 +24691,7 @@ window.MENU_DATA = [
     "id": "menu_0184",
     "name": "가지토마토구이",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00480_1.png",
     "categories": [
       "유아식",
       "당뇨",
@@ -24617,6 +24801,7 @@ window.MENU_DATA = [
     "id": "menu_0185",
     "name": "함박스테이크",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20230309/20230309102247_1678324967634.jpg",
     "categories": [
       "저염식",
       "고혈압"
@@ -24806,6 +24991,7 @@ window.MENU_DATA = [
     "id": "menu_0186",
     "name": "과일겉절이",
     "dishType": "side",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00483_1.png",
     "categories": [
       "저염식",
       "고혈압"
@@ -24942,6 +25128,7 @@ window.MENU_DATA = [
     "id": "menu_0187",
     "name": "버섯탕수",
     "dishType": "side",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00484_1.png",
     "categories": [
       "저염식"
     ],
@@ -25100,6 +25287,7 @@ window.MENU_DATA = [
     "id": "menu_0188",
     "name": "아보카도 연어샐러드",
     "dishType": "side",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00604_1.png",
     "categories": [
       "유아식",
       "저염식",
@@ -25194,6 +25382,7 @@ window.MENU_DATA = [
     "id": "menu_0189",
     "name": "오렌지마리네이드 돼지고기",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00605_1.png",
     "categories": [
       "저염식",
       "고혈압"
@@ -25341,6 +25530,7 @@ window.MENU_DATA = [
     "id": "menu_0190",
     "name": "인삼갈비탕",
     "dishType": "soup",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00606_1.png",
     "categories": [
       "유아식",
       "저염식"
@@ -25465,6 +25655,7 @@ window.MENU_DATA = [
     "id": "menu_0191",
     "name": "카레닭 룰라이드",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00608_1.png",
     "categories": [],
     "allergens": [
       "우유",
@@ -25585,6 +25776,7 @@ window.MENU_DATA = [
     "id": "menu_0192",
     "name": "토마토주스를곁들인컵토마토",
     "dishType": "side",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00611_1.png",
     "categories": [
       "유아식",
       "저염식",
@@ -25674,6 +25866,7 @@ window.MENU_DATA = [
     "id": "menu_0193",
     "name": "해산물 훈제연어롤",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00612_1.png",
     "categories": [
       "저염식"
     ],
@@ -25811,6 +26004,7 @@ window.MENU_DATA = [
     "id": "menu_0194",
     "name": "겨자아욱쌈밥",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00615_1.png",
     "categories": [
       "저염식",
       "고혈압",
@@ -25929,6 +26123,7 @@ window.MENU_DATA = [
     "id": "menu_0195",
     "name": "다마고도후",
     "dishType": "side",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00616_1.png",
     "categories": [
       "저염식",
       "고혈압",
@@ -26027,6 +26222,7 @@ window.MENU_DATA = [
     "id": "menu_0196",
     "name": "단호박생채",
     "dishType": "side",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00617_1.png",
     "categories": [
       "고지혈증"
     ],
@@ -26139,6 +26335,7 @@ window.MENU_DATA = [
     "id": "menu_0197",
     "name": "닭가슴살 스테이크",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00618_1.png",
     "categories": [
       "당뇨"
     ],
@@ -26247,6 +26444,7 @@ window.MENU_DATA = [
     "id": "menu_0198",
     "name": "마늘드레싱을 곁들인 키위샐러드",
     "dishType": "side",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00077_1.png",
     "categories": [
       "저염식",
       "고혈압"
@@ -26359,6 +26557,7 @@ window.MENU_DATA = [
     "id": "menu_0199",
     "name": "깻잎향을 입힌 관자 샐러드",
     "dishType": "side",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00078_1.png",
     "categories": [
       "유아식",
       "저염식",
@@ -26460,6 +26659,7 @@ window.MENU_DATA = [
     "id": "menu_0200",
     "name": "건강그린 샐러드와 고소한 두유드레싱",
     "dishType": "side",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00082_1.png",
     "categories": [
       "저염식",
       "고혈압"
@@ -26579,6 +26779,7 @@ window.MENU_DATA = [
     "id": "menu_0201",
     "name": "케일 오미자 샐러드",
     "dishType": "side",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00085_1.png",
     "categories": [
       "저염식",
       "고혈압",
@@ -26679,6 +26880,7 @@ window.MENU_DATA = [
     "id": "menu_0202",
     "name": "꼬막 달래 된장 무침",
     "dishType": "side",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00163_1.png",
     "categories": [
       "저염식",
       "고혈압",
@@ -26792,6 +26994,7 @@ window.MENU_DATA = [
     "id": "menu_0203",
     "name": "베이컨 가지 말이",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00165_1.png",
     "categories": [
       "통풍"
     ],
@@ -26932,6 +27135,7 @@ window.MENU_DATA = [
     "id": "menu_0204",
     "name": "두부곤약조림",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00258_1.png",
     "categories": [
       "유아식",
       "저염식",
@@ -27056,6 +27260,7 @@ window.MENU_DATA = [
     "id": "menu_0205",
     "name": "아귀나가사키조림",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00259_1.png",
     "categories": [
       "저염식",
       "고혈압",
@@ -27243,6 +27448,7 @@ window.MENU_DATA = [
     "id": "menu_0206",
     "name": "카레가자미조림",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00260_1.png",
     "categories": [
       "저염식",
       "통풍"
@@ -27413,6 +27619,7 @@ window.MENU_DATA = [
     "id": "menu_0207",
     "name": "토마토콩조림",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00262_1.png",
     "categories": [
       "유아식",
       "저염식",
@@ -27502,6 +27709,7 @@ window.MENU_DATA = [
     "id": "menu_0208",
     "name": "관자해장국",
     "dishType": "soup",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00263_1.png",
     "categories": [
       "저염식",
       "고혈압",
@@ -27657,6 +27865,7 @@ window.MENU_DATA = [
     "id": "menu_0209",
     "name": "견과류들깨해장탕",
     "dishType": "soup",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00264_1.png",
     "categories": [
       "유아식",
       "저염식",
@@ -27776,6 +27985,7 @@ window.MENU_DATA = [
     "id": "menu_0210",
     "name": "뿌리채소들깨수제비",
     "dishType": "soup",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00265_1.png",
     "categories": [],
     "allergens": [
       "대두"
@@ -27889,6 +28099,7 @@ window.MENU_DATA = [
     "id": "menu_0211",
     "name": "대구지리탕",
     "dishType": "soup",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00266_1.png",
     "categories": [
       "저염식",
       "고혈압",
@@ -28028,6 +28239,7 @@ window.MENU_DATA = [
     "id": "menu_0212",
     "name": "양지해장국",
     "dishType": "soup",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00267_1.png",
     "categories": [
       "저염식",
       "고혈압",
@@ -28140,6 +28352,7 @@ window.MENU_DATA = [
     "id": "menu_0213",
     "name": "토마토돼지고기해장국",
     "dishType": "soup",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00268_1.png",
     "categories": [
       "저염식",
       "고혈압",
@@ -28279,6 +28492,7 @@ window.MENU_DATA = [
     "id": "menu_0214",
     "name": "효종갱",
     "dishType": "soup",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00269_1.png",
     "categories": [
       "유아식",
       "저염식",
@@ -28389,6 +28603,7 @@ window.MENU_DATA = [
     "id": "menu_0215",
     "name": "해물토마토김치찌개",
     "dishType": "soup",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00270_1.png",
     "categories": [
       "고지혈증"
     ],
@@ -28563,6 +28778,7 @@ window.MENU_DATA = [
     "id": "menu_0216",
     "name": "백일송이버섯 볶음",
     "dishType": "side",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00019_1.png",
     "categories": [
       "저염식",
       "고혈압",
@@ -28639,6 +28855,7 @@ window.MENU_DATA = [
     "id": "menu_0217",
     "name": "유자향의 곤약 냉채",
     "dishType": "side",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00096_1.png",
     "categories": [
       "저염식",
       "고혈압",
@@ -28743,6 +28960,7 @@ window.MENU_DATA = [
     "id": "menu_0218",
     "name": "새우단배추된장국",
     "dishType": "soup",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00284_1.png",
     "categories": [
       "고지혈증",
       "당뇨"
@@ -28883,6 +29101,7 @@ window.MENU_DATA = [
     "id": "menu_0219",
     "name": "검은콩보리된장찌개",
     "dishType": "soup",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00285_1.png",
     "categories": [
       "저염식",
       "고혈압",
@@ -29024,6 +29243,7 @@ window.MENU_DATA = [
     "id": "menu_0220",
     "name": "단호박배추된장국",
     "dishType": "soup",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20230306/20230306050324_1678089804218.jpg",
     "categories": [
       "저염식",
       "고혈압",
@@ -29126,6 +29346,7 @@ window.MENU_DATA = [
     "id": "menu_0221",
     "name": "된장냉국",
     "dishType": "soup",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00287_1.png",
     "categories": [
       "저염식",
       "고혈압",
@@ -29282,6 +29503,7 @@ window.MENU_DATA = [
     "id": "menu_0222",
     "name": "들깨된장육개장",
     "dishType": "soup",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00288_1.png",
     "categories": [
       "저염식",
       "고혈압",
@@ -29443,6 +29665,7 @@ window.MENU_DATA = [
     "id": "menu_0223",
     "name": "삼색묵냉국",
     "dishType": "soup",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00289_1.png",
     "categories": [
       "고지혈증",
       "당뇨"
@@ -29684,6 +29907,7 @@ window.MENU_DATA = [
     "id": "menu_0224",
     "name": "샤브된장국",
     "dishType": "soup",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00290_1.png",
     "categories": [
       "저염식",
       "고혈압",
@@ -29805,6 +30029,7 @@ window.MENU_DATA = [
     "id": "menu_0225",
     "name": "완자된장국",
     "dishType": "soup",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00291_1.png",
     "categories": [
       "유아식",
       "저염식",
@@ -29969,6 +30194,7 @@ window.MENU_DATA = [
     "id": "menu_0226",
     "name": "산나물된장찌개",
     "dishType": "soup",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00292_1.png",
     "categories": [
       "저염식",
       "고혈압",
@@ -30136,6 +30362,7 @@ window.MENU_DATA = [
     "id": "menu_0227",
     "name": "토마토요구르트된장국",
     "dishType": "soup",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00293_1.png",
     "categories": [
       "저염식",
       "고지혈증",
@@ -30295,6 +30522,7 @@ window.MENU_DATA = [
     "id": "menu_0228",
     "name": "굴림만두된장국",
     "dishType": "soup",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00294_1.png",
     "categories": [
       "유아식",
       "저염식",
@@ -30488,6 +30716,7 @@ window.MENU_DATA = [
     "id": "menu_0229",
     "name": "해물순두부된장찌개",
     "dishType": "soup",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00295_1.png",
     "categories": [
       "고지혈증",
       "당뇨"
@@ -30592,6 +30821,7 @@ window.MENU_DATA = [
     "id": "menu_0230",
     "name": "곤약함박스테이크",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00296_1.png",
     "categories": [
       "저염식",
       "고혈압"
@@ -30819,6 +31049,7 @@ window.MENU_DATA = [
     "id": "menu_0231",
     "name": "청국장 두부 검은깨 냉스프",
     "dishType": "soup",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00039_1.png",
     "categories": [
       "당뇨",
       "통풍"
@@ -30906,6 +31137,7 @@ window.MENU_DATA = [
     "id": "menu_0232",
     "name": "호박 고구마 스프",
     "dishType": "soup",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00040_1.png",
     "categories": [
       "저염식",
       "고혈압",
@@ -30991,6 +31223,7 @@ window.MENU_DATA = [
     "id": "menu_0233",
     "name": "시금치 리조또",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00121_1.png",
     "categories": [
       "저염식",
       "고혈압",
@@ -31088,6 +31321,7 @@ window.MENU_DATA = [
     "id": "menu_0234",
     "name": "북어비빔밥",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00124_1.png",
     "categories": [
       "저염식",
       "고혈압",
@@ -31209,6 +31443,7 @@ window.MENU_DATA = [
     "id": "menu_0235",
     "name": "무 현미밥",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00125_1.png",
     "categories": [
       "저염식",
       "고혈압"
@@ -31316,6 +31551,7 @@ window.MENU_DATA = [
     "id": "menu_0236",
     "name": "컵밥",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00127_1.png",
     "categories": [
       "당뇨",
       "통풍"
@@ -31433,6 +31669,7 @@ window.MENU_DATA = [
     "id": "menu_0237",
     "name": "두릅 샐러드",
     "dishType": "side",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00210_1.png",
     "categories": [],
     "allergens": [
       "우유"
@@ -31541,6 +31778,7 @@ window.MENU_DATA = [
     "id": "menu_0238",
     "name": "가지볶음밥",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00215_1.png",
     "categories": [
       "저염식",
       "고혈압",
@@ -31667,6 +31905,7 @@ window.MENU_DATA = [
     "id": "menu_0239",
     "name": "닭고기볶음밥",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00216_1.png",
     "categories": [
       "저염식",
       "고혈압",
@@ -31769,6 +32008,7 @@ window.MENU_DATA = [
     "id": "menu_0240",
     "name": "토마토샐러드라면",
     "dishType": "side",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00312_1.png",
     "categories": [
       "유아식"
     ],
@@ -31907,6 +32147,7 @@ window.MENU_DATA = [
     "id": "menu_0241",
     "name": "김말이두부스테이크",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00314_1.png",
     "categories": [
       "저염식",
       "고혈압"
@@ -32098,6 +32339,7 @@ window.MENU_DATA = [
     "id": "menu_0242",
     "name": "연어롤샐러드",
     "dishType": "side",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00315_1.png",
     "categories": [
       "저염식",
       "고혈압",
@@ -32226,6 +32468,7 @@ window.MENU_DATA = [
     "id": "menu_0243",
     "name": "비타민이유식",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00316_1.png",
     "categories": [
       "유아식",
       "저염식",
@@ -32308,6 +32551,7 @@ window.MENU_DATA = [
     "id": "menu_0244",
     "name": "한입꼬치구이",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00317_1.png",
     "categories": [
       "저염식",
       "고혈압"
@@ -32456,6 +32700,7 @@ window.MENU_DATA = [
     "id": "menu_0245",
     "name": "닭가슴살리조또",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00319_1.png",
     "categories": [
       "저염식",
       "고혈압"
@@ -32600,6 +32845,7 @@ window.MENU_DATA = [
     "id": "menu_0246",
     "name": "계란숙샐러드",
     "dishType": "side",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00321_1.png",
     "categories": [
       "저염식",
       "고혈압",
@@ -32757,6 +33003,7 @@ window.MENU_DATA = [
     "id": "menu_0247",
     "name": "한식풍닭가슴살스테이크",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00322_1.png",
     "categories": [
       "저염식",
       "고혈압",
@@ -32909,6 +33156,7 @@ window.MENU_DATA = [
     "id": "menu_0248",
     "name": "강황고구마밥",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00323_1.png",
     "categories": [
       "저염식",
       "고혈압"
@@ -33016,6 +33264,7 @@ window.MENU_DATA = [
     "id": "menu_0249",
     "name": "된장시금치옹심이",
     "dishType": "soup",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00324_1.png",
     "categories": [
       "고지혈증"
     ],
@@ -33142,6 +33391,7 @@ window.MENU_DATA = [
     "id": "menu_0250",
     "name": "매생이순두부탕",
     "dishType": "soup",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00140_1.png",
     "categories": [
       "저염식",
       "고혈압",
@@ -33238,6 +33488,7 @@ window.MENU_DATA = [
     "id": "menu_0251",
     "name": "겨자 오이고추소박이",
     "dishType": "side",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00144_1.png",
     "categories": [
       "저염식",
       "고혈압",
@@ -33335,6 +33586,7 @@ window.MENU_DATA = [
     "id": "menu_0252",
     "name": "실치오이 초절임",
     "dishType": "side",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00145_1.png",
     "categories": [
       "저염식",
       "고혈압",
@@ -33405,6 +33657,7 @@ window.MENU_DATA = [
     "id": "menu_0253",
     "name": "비트무절임",
     "dishType": "side",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00146_1.png",
     "categories": [
       "저염식",
       "고혈압",
@@ -33487,6 +33740,7 @@ window.MENU_DATA = [
     "id": "menu_0254",
     "name": "감귤 김치",
     "dishType": "side",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00150_1.png",
     "categories": [
       "고지혈증",
       "당뇨",
@@ -33583,6 +33837,7 @@ window.MENU_DATA = [
     "id": "menu_0255",
     "name": "두부달걀덮밥",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00231_1.png",
     "categories": [
       "저염식",
       "고혈압"
@@ -33736,6 +33991,7 @@ window.MENU_DATA = [
     "id": "menu_0256",
     "name": "봄나물밥",
     "dishType": "side",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20230306/20230306041844_1678087124564.jpg",
     "categories": [
       "저염식",
       "고혈압",
@@ -33840,6 +34096,7 @@ window.MENU_DATA = [
     "id": "menu_0257",
     "name": "가지연어구이",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00233_1.png",
     "categories": [
       "유아식",
       "저염식",
@@ -33943,6 +34200,7 @@ window.MENU_DATA = [
     "id": "menu_0258",
     "name": "갈릭칩동태구이",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00234_1.png",
     "categories": [
       "저염식",
       "고혈압",
@@ -34011,6 +34269,7 @@ window.MENU_DATA = [
     "id": "menu_0259",
     "name": "고구마두부스테이크",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00235_1.png",
     "categories": [
       "유아식",
       "저염식",
@@ -34143,6 +34402,7 @@ window.MENU_DATA = [
     "id": "menu_0260",
     "name": "닭가슴살카나페",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00236_1.png",
     "categories": [
       "유아식",
       "고지혈증"
@@ -34245,6 +34505,7 @@ window.MENU_DATA = [
     "id": "menu_0261",
     "name": "삼색꼬치구이",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00237_1.png",
     "categories": [
       "유아식",
       "저염식",
@@ -34349,6 +34610,7 @@ window.MENU_DATA = [
     "id": "menu_0262",
     "name": "꽁치채소말이",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00238_1.png",
     "categories": [
       "유아식",
       "저염식",
@@ -34477,6 +34739,7 @@ window.MENU_DATA = [
     "id": "menu_0263",
     "name": "간장아귀찜",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00240_1.png",
     "categories": [
       "저염식",
       "고혈압"
@@ -34629,6 +34892,7 @@ window.MENU_DATA = [
     "id": "menu_0264",
     "name": "견과류통삼겹살찜",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00241_1.png",
     "categories": [],
     "allergens": [
       "땅콩",
@@ -34815,6 +35079,7 @@ window.MENU_DATA = [
     "id": "menu_0265",
     "name": "닭가슴살말이",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00242_1.png",
     "categories": [
       "저염식",
       "고혈압"
@@ -34972,6 +35237,7 @@ window.MENU_DATA = [
     "id": "menu_0266",
     "name": "두부말이찜",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00243_1.png",
     "categories": [
       "유아식",
       "저염식",
@@ -35111,6 +35377,7 @@ window.MENU_DATA = [
     "id": "menu_0267",
     "name": "미나리명태찜",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00244_1.png",
     "categories": [
       "유아식",
       "저염식",
@@ -35205,6 +35472,7 @@ window.MENU_DATA = [
     "id": "menu_0268",
     "name": "불고기덮밥",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00340_1.png",
     "categories": [
       "저염식",
       "고혈압"
@@ -35361,6 +35629,7 @@ window.MENU_DATA = [
     "id": "menu_0269",
     "name": "바비큐리조또",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00341_1.png",
     "categories": [
       "저염식",
       "고혈압"
@@ -35510,6 +35779,7 @@ window.MENU_DATA = [
     "id": "menu_0270",
     "name": "모듬해물찜",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00343_1.png",
     "categories": [],
     "allergens": [
       "대두",
@@ -35659,6 +35929,7 @@ window.MENU_DATA = [
     "id": "menu_0271",
     "name": "크렌베리귀리밥",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00344_1.png",
     "categories": [
       "유아식",
       "저염식",
@@ -35725,6 +35996,7 @@ window.MENU_DATA = [
     "id": "menu_0272",
     "name": "블루베리냉스프",
     "dishType": "soup",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00345_1.png",
     "categories": [
       "유아식",
       "저염식",
@@ -35845,6 +36117,7 @@ window.MENU_DATA = [
     "id": "menu_0273",
     "name": "토마토제철나물 샐러드",
     "dishType": "side",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00346_1.png",
     "categories": [
       "유아식",
       "저염식",
@@ -36005,6 +36278,7 @@ window.MENU_DATA = [
     "id": "menu_0274",
     "name": "브로콜리스프",
     "dishType": "soup",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00347_1.png",
     "categories": [
       "저염식",
       "고혈압"
@@ -36122,6 +36396,7 @@ window.MENU_DATA = [
     "id": "menu_0275",
     "name": "초계샐러드",
     "dishType": "side",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00348_1.png",
     "categories": [
       "저염식",
       "고혈압",
@@ -36265,6 +36540,7 @@ window.MENU_DATA = [
     "id": "menu_0276",
     "name": "토마토맑은장국",
     "dishType": "soup",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20230313/20230313031735_1678688255621.jpg",
     "categories": [
       "유아식",
       "저염식",
@@ -36361,6 +36637,7 @@ window.MENU_DATA = [
     "id": "menu_0277",
     "name": "매생이찰범벅",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00350_1.png",
     "categories": [
       "저염식",
       "고혈압",
@@ -36454,6 +36731,7 @@ window.MENU_DATA = [
     "id": "menu_0278",
     "name": "통삼겹맥적구이",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00351_1.png",
     "categories": [
       "저염식",
       "고혈압"
@@ -36611,6 +36889,7 @@ window.MENU_DATA = [
     "id": "menu_0279",
     "name": "닭가슴살샌드스테이크",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00352_1.png",
     "categories": [
       "저염식",
       "고혈압"
@@ -36780,6 +37059,7 @@ window.MENU_DATA = [
     "id": "menu_0280",
     "name": "치즈리조또",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00353_1.png",
     "categories": [
       "유아식",
       "통풍"
@@ -36874,6 +37154,7 @@ window.MENU_DATA = [
     "id": "menu_0281",
     "name": "가지말이샐러드",
     "dishType": "side",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00354_1.png",
     "categories": [
       "통풍"
     ],
@@ -37008,6 +37289,7 @@ window.MENU_DATA = [
     "id": "menu_0282",
     "name": "유자등갈비구이",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00485_1.png",
     "categories": [
       "저염식",
       "통풍"
@@ -37159,6 +37441,7 @@ window.MENU_DATA = [
     "id": "menu_0283",
     "name": "실곤약팟타야",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00486_1.png",
     "categories": [
       "저염식",
       "고혈압",
@@ -37269,6 +37552,7 @@ window.MENU_DATA = [
     "id": "menu_0284",
     "name": "닭고기라이스롤",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00487_1.png",
     "categories": [
       "저염식",
       "고혈압",
@@ -37423,6 +37707,7 @@ window.MENU_DATA = [
     "id": "menu_0285",
     "name": "닭강정",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00489_1.png",
     "categories": [
       "저염식"
     ],
@@ -37574,6 +37859,7 @@ window.MENU_DATA = [
     "id": "menu_0286",
     "name": "소고기꼬치구이",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00490_1.png",
     "categories": [
       "유아식"
     ],
@@ -37740,6 +38026,7 @@ window.MENU_DATA = [
     "id": "menu_0287",
     "name": "토마토덮밥",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00492_1.png",
     "categories": [
       "유아식",
       "저염식",
@@ -37865,6 +38152,7 @@ window.MENU_DATA = [
     "id": "menu_0288",
     "name": "백김치닭살샐러드",
     "dishType": "side",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00495_1.png",
     "categories": [
       "고지혈증"
     ],
@@ -38008,6 +38296,7 @@ window.MENU_DATA = [
     "id": "menu_0289",
     "name": "견과편수",
     "dishType": "side",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00497_1.png",
     "categories": [
       "유아식",
       "저염식",
@@ -38162,6 +38451,7 @@ window.MENU_DATA = [
     "id": "menu_0290",
     "name": "황태리조또",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00499_1.png",
     "categories": [
       "저염식",
       "고혈압",
@@ -38283,6 +38573,7 @@ window.MENU_DATA = [
     "id": "menu_0291",
     "name": "깻잎애호박찜",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00646_1.png",
     "categories": [
       "유아식",
       "저염식",
@@ -38378,6 +38669,7 @@ window.MENU_DATA = [
     "id": "menu_0292",
     "name": "단호박 된장매쉬와 해물굴림만두",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00648_1.png",
     "categories": [
       "저염식",
       "고혈압",
@@ -38491,6 +38783,7 @@ window.MENU_DATA = [
     "id": "menu_0293",
     "name": "닭순대",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00649_1.png",
     "categories": [
       "유아식",
       "저염식",
@@ -38609,6 +38902,7 @@ window.MENU_DATA = [
     "id": "menu_0294",
     "name": "도라지 유자청생채",
     "dishType": "side",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00650_1.png",
     "categories": [
       "저염식",
       "고혈압",
@@ -38711,6 +39005,7 @@ window.MENU_DATA = [
     "id": "menu_0295",
     "name": "돼지고기 숙주덮밥",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20230309/20230309031035_1678342235213.jpg",
     "categories": [
       "유아식",
       "저염식",
@@ -38859,6 +39154,7 @@ window.MENU_DATA = [
     "id": "menu_0296",
     "name": "두부스테이크",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00652_1.png",
     "categories": [
       "유아식",
       "저염식",
@@ -39002,6 +39298,7 @@ window.MENU_DATA = [
     "id": "menu_0297",
     "name": "들깨곤약수제비",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00653_1.png",
     "categories": [
       "유아식",
       "저염식",
@@ -39095,6 +39392,7 @@ window.MENU_DATA = [
     "id": "menu_0298",
     "name": "묵은지고등어와 새우말이꼬치",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00655_1.png",
     "categories": [
       "당뇨"
     ],
@@ -39247,6 +39545,7 @@ window.MENU_DATA = [
     "id": "menu_0299",
     "name": "버섯배추말이",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00656_1.png",
     "categories": [
       "저염식",
       "고혈압"
@@ -39364,6 +39663,7 @@ window.MENU_DATA = [
     "id": "menu_0300",
     "name": "봄날의 연못",
     "dishType": "side",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00657_1.png",
     "categories": [
       "저염식",
       "고혈압",
@@ -39473,6 +39773,7 @@ window.MENU_DATA = [
     "id": "menu_0301",
     "name": "산나물 유부초밥",
     "dishType": "side",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00658_1.png",
     "categories": [
       "유아식",
       "저염식",
@@ -39585,6 +39886,7 @@ window.MENU_DATA = [
     "id": "menu_0302",
     "name": "삼삼한 롤",
     "dishType": "side",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00659_1.png",
     "categories": [
       "유아식",
       "저염식",
@@ -39692,6 +39994,7 @@ window.MENU_DATA = [
     "id": "menu_0303",
     "name": "소금없는 초밥",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00662_1.png",
     "categories": [
       "저염식",
       "고혈압"
@@ -39837,6 +40140,7 @@ window.MENU_DATA = [
     "id": "menu_0304",
     "name": "더덕얼갈이겉절이",
     "dishType": "side",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20141118/20141118102056_1416273656078.jpg",
     "categories": [
       "당뇨"
     ],
@@ -39958,6 +40262,7 @@ window.MENU_DATA = [
     "id": "menu_0305",
     "name": "과일겨자채",
     "dishType": "side",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20141118/20141118102058_1416273658950.jpg",
     "categories": [
       "저염식",
       "고혈압",
@@ -40098,6 +40403,7 @@ window.MENU_DATA = [
     "id": "menu_0306",
     "name": "콜라비물김치",
     "dishType": "side",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20141118/20141118102100_1416273660762.jpg",
     "categories": [
       "고지혈증",
       "통풍"
@@ -40225,6 +40531,7 @@ window.MENU_DATA = [
     "id": "menu_0307",
     "name": "옥수수감자샐러드",
     "dishType": "side",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20141118/20141118102126_1416273686634.jpg",
     "categories": [
       "유아식",
       "저염식",
@@ -40330,6 +40637,7 @@ window.MENU_DATA = [
     "id": "menu_0308",
     "name": "홍합 쌀옹심이국",
     "dishType": "soup",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20141118/20141118101955_1416273595773.jpg",
     "categories": [
       "저염식",
       "고혈압"
@@ -40492,6 +40800,7 @@ window.MENU_DATA = [
     "id": "menu_0309",
     "name": "찬밥김치달걀찜",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20141118/20141118101957_1416273597162.jpg",
     "categories": [
       "고지혈증",
       "당뇨"
@@ -40593,6 +40902,7 @@ window.MENU_DATA = [
     "id": "menu_0310",
     "name": "물파래콩전",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20141118/20141118101959_1416273599145.jpg",
     "categories": [
       "저염식",
       "고혈압"
@@ -40702,6 +41012,7 @@ window.MENU_DATA = [
     "id": "menu_0311",
     "name": "토마토김치",
     "dishType": "side",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00401_1.png",
     "categories": [
       "당뇨"
     ],
@@ -40845,6 +41156,7 @@ window.MENU_DATA = [
     "id": "menu_0312",
     "name": "닭가슴살스튜",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00402_1.png",
     "categories": [
       "저염식",
       "고혈압",
@@ -40980,6 +41292,7 @@ window.MENU_DATA = [
     "id": "menu_0313",
     "name": "가지겉절이",
     "dishType": "side",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00403_1.png",
     "categories": [
       "저염식",
       "고혈압",
@@ -41116,6 +41429,7 @@ window.MENU_DATA = [
     "id": "menu_0314",
     "name": "저염 동치미",
     "dishType": "side",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00404_1.png",
     "categories": [
       "저염식",
       "고혈압",
@@ -41236,6 +41550,7 @@ window.MENU_DATA = [
     "id": "menu_0315",
     "name": "장어수육구이",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00405_1.png",
     "categories": [
       "저염식",
       "고혈압",
@@ -41330,6 +41645,7 @@ window.MENU_DATA = [
     "id": "menu_0316",
     "name": "울금해초밥",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00406_1.png",
     "categories": [
       "저염식",
       "고혈압",
@@ -41448,6 +41764,7 @@ window.MENU_DATA = [
     "id": "menu_0317",
     "name": "미역줄기두부무침",
     "dishType": "side",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00407_1.png",
     "categories": [
       "저염식",
       "고혈압",
@@ -41566,6 +41883,7 @@ window.MENU_DATA = [
     "id": "menu_0318",
     "name": "맑은육개장",
     "dishType": "soup",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00408_1.png",
     "categories": [
       "저염식",
       "고혈압",
@@ -41718,6 +42036,7 @@ window.MENU_DATA = [
     "id": "menu_0319",
     "name": "주꾸미보양샐러드",
     "dishType": "side",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00409_1.png",
     "categories": [
       "저염식",
       "고혈압",
@@ -41862,6 +42181,7 @@ window.MENU_DATA = [
     "id": "menu_0320",
     "name": "전복내장밥",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00410_1.png",
     "categories": [
       "저염식",
       "고혈압"
@@ -41990,6 +42310,7 @@ window.MENU_DATA = [
     "id": "menu_0321",
     "name": "카레감자전",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00411_1.png",
     "categories": [
       "저염식",
       "고혈압"
@@ -42097,6 +42418,7 @@ window.MENU_DATA = [
     "id": "menu_0322",
     "name": "두부채소샐러드",
     "dishType": "side",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00412_1.png",
     "categories": [
       "저염식",
       "고혈압",
@@ -42217,6 +42539,7 @@ window.MENU_DATA = [
     "id": "menu_0323",
     "name": "더덕비트물김치",
     "dishType": "side",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00413_1.png",
     "categories": [
       "고지혈증",
       "당뇨",
@@ -42324,6 +42647,7 @@ window.MENU_DATA = [
     "id": "menu_0324",
     "name": "연어허브스테이크",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00515_1.png",
     "categories": [
       "유아식",
       "저염식",
@@ -42469,6 +42793,7 @@ window.MENU_DATA = [
     "id": "menu_0325",
     "name": "버섯리조또",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00517_1.png",
     "categories": [
       "유아식",
       "저염식",
@@ -42607,6 +42932,7 @@ window.MENU_DATA = [
     "id": "menu_0326",
     "name": "삼색소고기만두",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00518_1.png",
     "categories": [
       "유아식",
       "저염식",
@@ -42809,6 +43135,7 @@ window.MENU_DATA = [
     "id": "menu_0327",
     "name": "콩가루비빔밥",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00519_1.png",
     "categories": [
       "저염식",
       "고지혈증"
@@ -42990,6 +43317,7 @@ window.MENU_DATA = [
     "id": "menu_0328",
     "name": "인삼닭살찜",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00520_1.png",
     "categories": [
       "유아식",
       "저염식",
@@ -43105,6 +43433,7 @@ window.MENU_DATA = [
     "id": "menu_0329",
     "name": "양배추버섯말이",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00521_1.png",
     "categories": [
       "저염식",
       "고혈압"
@@ -43265,6 +43594,7 @@ window.MENU_DATA = [
     "id": "menu_0330",
     "name": "배추만두탕",
     "dishType": "soup",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00523_1.png",
     "categories": [
       "유아식",
       "저염식",
@@ -43435,6 +43765,7 @@ window.MENU_DATA = [
     "id": "menu_0331",
     "name": "해산물누들볶음",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00524_1.png",
     "categories": [
       "저염식",
       "고혈압"
@@ -43573,6 +43904,7 @@ window.MENU_DATA = [
     "id": "menu_0332",
     "name": "허브닭스테이크",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00525_1.png",
     "categories": [
       "유아식",
       "저염식",
@@ -43719,6 +44051,7 @@ window.MENU_DATA = [
     "id": "menu_0333",
     "name": "새우완자찜",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00526_1.png",
     "categories": [
       "유아식",
       "저염식",
@@ -43845,6 +44178,7 @@ window.MENU_DATA = [
     "id": "menu_0334",
     "name": "두부된장무침",
     "dishType": "side",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00527_1.png",
     "categories": [
       "저염식",
       "당뇨",
@@ -43921,6 +44255,7 @@ window.MENU_DATA = [
     "id": "menu_0335",
     "name": "귀리죽",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00528_1.png",
     "categories": [
       "유아식",
       "저염식",
@@ -44024,6 +44359,7 @@ window.MENU_DATA = [
     "id": "menu_0336",
     "name": "탕평채",
     "dishType": "side",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00529_1.png",
     "categories": [
       "저염식"
     ],
@@ -44182,6 +44518,7 @@ window.MENU_DATA = [
     "id": "menu_0337",
     "name": "속채운대저토마토백김치",
     "dishType": "side",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00555_1.png",
     "categories": [
       "유아식",
       "고지혈증",
@@ -44283,6 +44620,7 @@ window.MENU_DATA = [
     "id": "menu_0338",
     "name": "룰룰랄라",
     "dishType": "side",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00559_1.png",
     "categories": [
       "유아식",
       "저염식",
@@ -44410,6 +44748,7 @@ window.MENU_DATA = [
     "id": "menu_0339",
     "name": "머스터드튤립치킨",
     "dishType": "side",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00561_1.png",
     "categories": [
       "저염식"
     ],
@@ -44532,6 +44871,7 @@ window.MENU_DATA = [
     "id": "menu_0340",
     "name": "머위향 통밀푸실리",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00562_1.png",
     "categories": [
       "저염식",
       "고혈압",
@@ -44634,6 +44974,7 @@ window.MENU_DATA = [
     "id": "menu_0341",
     "name": "미니함박스테이크",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00563_1.png",
     "categories": [
       "유아식",
       "저염식",
@@ -44788,6 +45129,7 @@ window.MENU_DATA = [
     "id": "menu_0342",
     "name": "바다완자탕",
     "dishType": "soup",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00564_1.png",
     "categories": [
       "저염식",
       "고혈압",
@@ -44909,6 +45251,7 @@ window.MENU_DATA = [
     "id": "menu_0343",
     "name": "봄옷을 입은 닭",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00565_1.png",
     "categories": [
       "저염식"
     ],
@@ -45046,6 +45389,7 @@ window.MENU_DATA = [
     "id": "menu_0344",
     "name": "삼계치킨",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00566_1.png",
     "categories": [
       "유아식",
       "저염식"
@@ -45190,6 +45534,7 @@ window.MENU_DATA = [
     "id": "menu_0345",
     "name": "삼계치킨롤",
     "dishType": "side",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00567_1.png",
     "categories": [
       "저염식"
     ],
@@ -45310,6 +45655,7 @@ window.MENU_DATA = [
     "id": "menu_0346",
     "name": "새우완자탕",
     "dishType": "soup",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00568_1.png",
     "categories": [
       "저염식",
       "고지혈증",
@@ -45413,6 +45759,7 @@ window.MENU_DATA = [
     "id": "menu_0347",
     "name": "아삭",
     "dishType": "side",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00569_1.png",
     "categories": [
       "고지혈증",
       "통풍"
@@ -45511,6 +45858,7 @@ window.MENU_DATA = [
     "id": "menu_0348",
     "name": "연어비트 절임샐러드",
     "dishType": "side",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00570_1.png",
     "categories": [
       "유아식",
       "저염식",
@@ -45624,6 +45972,7 @@ window.MENU_DATA = [
     "id": "menu_0349",
     "name": "가지나물냉국",
     "dishType": "soup",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20141118/20141118102108_1416273668286.jpg",
     "categories": [
       "저염식",
       "고혈압",
@@ -45739,6 +46088,7 @@ window.MENU_DATA = [
     "id": "menu_0350",
     "name": "수삼매운닭찜",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20141118/20141118102109_1416273669146.jpg",
     "categories": [],
     "allergens": [
       "대두",
@@ -45887,6 +46237,7 @@ window.MENU_DATA = [
     "id": "menu_0351",
     "name": "수박즙돼지목심구이",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20141118/20141118102122_1416273682794.jpg",
     "categories": [
       "저염식",
       "고혈압"
@@ -45989,6 +46340,7 @@ window.MENU_DATA = [
     "id": "menu_0352",
     "name": "별미병어조림",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20141118/20141118102131_1416273691739.jpg",
     "categories": [
       "당뇨",
       "통풍"
@@ -46151,6 +46503,7 @@ window.MENU_DATA = [
     "id": "menu_0353",
     "name": "비름나물겉절이",
     "dishType": "side",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20141118/20141118101935_1416273575289.jpg",
     "categories": [
       "당뇨"
     ],
@@ -46258,6 +46611,7 @@ window.MENU_DATA = [
     "id": "menu_0354",
     "name": "깻잎단호박튀김",
     "dishType": "side",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20141118/20141118101944_1416273584860.jpg",
     "categories": [
       "저염식",
       "통풍"
@@ -46351,6 +46705,7 @@ window.MENU_DATA = [
     "id": "menu_0355",
     "name": "냉머위들깨나물",
     "dishType": "side",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20141118/20141118101949_1416273589013.jpg",
     "categories": [
       "저염식",
       "고혈압",
@@ -46452,6 +46807,7 @@ window.MENU_DATA = [
     "id": "menu_0356",
     "name": "수박껍질풋고추볶음",
     "dishType": "side",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20141118/20141118102032_1416273632764.jpg",
     "categories": [
       "저염식",
       "고혈압",
@@ -46531,6 +46887,7 @@ window.MENU_DATA = [
     "id": "menu_0357",
     "name": "근대쌈밥과 멸치견과류쌈장",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20141118/20141118102115_1416273675090.jpg",
     "categories": [
       "저염식",
       "고혈압",
@@ -46706,6 +47063,7 @@ window.MENU_DATA = [
     "id": "menu_0358",
     "name": "장어조림",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00428_1.png",
     "categories": [],
     "allergens": [
       "대두"
@@ -46846,6 +47204,7 @@ window.MENU_DATA = [
     "id": "menu_0359",
     "name": "통삼겹스테이크",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00429_1.png",
     "categories": [
       "유아식",
       "저염식",
@@ -47034,6 +47393,7 @@ window.MENU_DATA = [
     "id": "menu_0360",
     "name": "저염된장 삼치구이",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20230306/20230306050812_1678090092306.jpg",
     "categories": [
       "저염식",
       "고혈압",
@@ -47143,6 +47503,7 @@ window.MENU_DATA = [
     "id": "menu_0361",
     "name": "미역전복죽",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00431_1.png",
     "categories": [
       "유아식",
       "저염식",
@@ -47239,6 +47600,7 @@ window.MENU_DATA = [
     "id": "menu_0362",
     "name": "불고기미니볼",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00432_1.png",
     "categories": [
       "저염식"
     ],
@@ -47405,6 +47767,7 @@ window.MENU_DATA = [
     "id": "menu_0363",
     "name": "치자연근물김치",
     "dishType": "side",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00433_1.png",
     "categories": [
       "고지혈증",
       "통풍"
@@ -47524,6 +47887,7 @@ window.MENU_DATA = [
     "id": "menu_0364",
     "name": "훈제연어롤",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00434_1.png",
     "categories": [],
     "allergens": [],
     "cookingTimeMin": 24,
@@ -47647,6 +48011,7 @@ window.MENU_DATA = [
     "id": "menu_0365",
     "name": "크림닭",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00435_1.png",
     "categories": [],
     "allergens": [
       "난류",
@@ -47812,6 +48177,7 @@ window.MENU_DATA = [
     "id": "menu_0366",
     "name": "등심채소롤",
     "dishType": "side",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00436_1.png",
     "categories": [
       "통풍"
     ],
@@ -47961,6 +48327,7 @@ window.MENU_DATA = [
     "id": "menu_0367",
     "name": "유부완자탕",
     "dishType": "soup",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00437_1.png",
     "categories": [
       "유아식",
       "저염식",
@@ -48102,6 +48469,7 @@ window.MENU_DATA = [
     "id": "menu_0368",
     "name": "미니밥버거",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00438_1.png",
     "categories": [
       "유아식"
     ],
@@ -48257,6 +48625,7 @@ window.MENU_DATA = [
     "id": "menu_0369",
     "name": "파프리카볶음밥",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00439_1.png",
     "categories": [
       "유아식"
     ],
@@ -48433,6 +48802,7 @@ window.MENU_DATA = [
     "id": "menu_0370",
     "name": "리코타치즈돈가스",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00440_1.png",
     "categories": [
       "통풍"
     ],
@@ -48600,6 +48970,7 @@ window.MENU_DATA = [
     "id": "menu_0371",
     "name": "삼겹살부추찜",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00544_1.png",
     "categories": [],
     "allergens": [
       "대두",
@@ -48762,6 +49133,7 @@ window.MENU_DATA = [
     "id": "menu_0372",
     "name": "전복죽",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00545_1.png",
     "categories": [
       "유아식",
       "저염식",
@@ -48866,6 +49238,7 @@ window.MENU_DATA = [
     "id": "menu_0373",
     "name": "오징어토마토초무침",
     "dishType": "side",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00546_1.png",
     "categories": [
       "저염식",
       "고혈압",
@@ -49018,6 +49391,7 @@ window.MENU_DATA = [
     "id": "menu_0374",
     "name": "소고기채소불고기",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20230308/20230308031815_1678256295249.jpg",
     "categories": [
       "저염식",
       "고혈압"
@@ -49171,6 +49545,7 @@ window.MENU_DATA = [
     "id": "menu_0375",
     "name": "과일갈비찜",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00551_1.png",
     "categories": [],
     "allergens": [
       "대두",
@@ -49354,6 +49729,7 @@ window.MENU_DATA = [
     "id": "menu_0376",
     "name": "골뱅이과일무침",
     "dishType": "side",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00553_1.png",
     "categories": [
       "저염식",
       "고혈압",
@@ -49561,6 +49937,7 @@ window.MENU_DATA = [
     "id": "menu_0377",
     "name": "망고자몽드레싱 해산물전체",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00592_1.png",
     "categories": [
       "유아식",
       "저염식",
@@ -49715,6 +50092,7 @@ window.MENU_DATA = [
     "id": "menu_0378",
     "name": "머쉬룸 닭스테이크",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00593_1.png",
     "categories": [
       "유아식",
       "저염식",
@@ -49855,6 +50233,7 @@ window.MENU_DATA = [
     "id": "menu_0379",
     "name": "방울토마토를 곁들인 너비아니구이와 쌈밥",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00596_1.png",
     "categories": [
       "유아식",
       "저염식",
@@ -50010,6 +50389,7 @@ window.MENU_DATA = [
     "id": "menu_0380",
     "name": "배추관자카나페",
     "dishType": "side",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00598_1.png",
     "categories": [
       "저염식",
       "고혈압",
@@ -50119,6 +50499,7 @@ window.MENU_DATA = [
     "id": "menu_0381",
     "name": "버섯과 두부 비프웰링턴",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00599_1.png",
     "categories": [
       "유아식",
       "저염식",
@@ -50270,6 +50651,7 @@ window.MENU_DATA = [
     "id": "menu_0382",
     "name": "관자버터구이",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00601_1.png",
     "categories": [
       "저염식",
       "고혈압",
@@ -50382,6 +50764,7 @@ window.MENU_DATA = [
     "id": "menu_0383",
     "name": "세 가지 미니 에피타이저",
     "dishType": "side",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00602_1.png",
     "categories": [
       "유아식",
       "저염식",
@@ -50485,6 +50868,7 @@ window.MENU_DATA = [
     "id": "menu_0384",
     "name": "미숫가루 부추전",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20141118/20141118102120_1416273680405.jpg",
     "categories": [
       "저염식",
       "고혈압",
@@ -50601,6 +50985,7 @@ window.MENU_DATA = [
     "id": "menu_0385",
     "name": "봄나물주먹밥",
     "dishType": "side",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20141118/20141118102124_1416273684105.jpg",
     "categories": [
       "유아식",
       "저염식",
@@ -50709,6 +51094,7 @@ window.MENU_DATA = [
     "id": "menu_0386",
     "name": "달래두부김치무침",
     "dishType": "side",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20141118/20141118102129_1416273689039.jpg",
     "categories": [
       "고지혈증",
       "통풍"
@@ -50832,6 +51218,7 @@ window.MENU_DATA = [
     "id": "menu_0387",
     "name": "쑥호두달걀말이",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20141118/20141118101930_1416273570778.jpg",
     "categories": [
       "유아식",
       "저염식",
@@ -50924,6 +51311,7 @@ window.MENU_DATA = [
     "id": "menu_0388",
     "name": "시래기리조또",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20141118/20141118101931_1416273571933.jpg",
     "categories": [
       "저염식",
       "고혈압",
@@ -51032,6 +51420,7 @@ window.MENU_DATA = [
     "id": "menu_0389",
     "name": "꽃게살국",
     "dishType": "soup",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20141118/20141118101934_1416273574399.jpg",
     "categories": [
       "저염식",
       "고지혈증",
@@ -51136,6 +51525,7 @@ window.MENU_DATA = [
     "id": "menu_0390",
     "name": "우엉들깨무침",
     "dishType": "side",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20230307/20230307044217_1678174937460.jpg",
     "categories": [
       "유아식",
       "저염식",
@@ -51231,6 +51621,7 @@ window.MENU_DATA = [
     "id": "menu_0391",
     "name": "새우두부만두",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20141118/20141118101937_1416273577460.jpg",
     "categories": [
       "저염식"
     ],
@@ -51362,6 +51753,7 @@ window.MENU_DATA = [
     "id": "menu_0392",
     "name": "마마무스프",
     "dishType": "soup",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00455_1.png",
     "categories": [
       "유아식",
       "저염식",
@@ -51482,6 +51874,7 @@ window.MENU_DATA = [
     "id": "menu_0393",
     "name": "단호박리조또",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00456_1.png",
     "categories": [
       "유아식",
       "저염식",
@@ -51619,6 +52012,7 @@ window.MENU_DATA = [
     "id": "menu_0394",
     "name": "소고기채소볶음",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00458_1.png",
     "categories": [
       "저염식",
       "고혈압"
@@ -51755,6 +52149,7 @@ window.MENU_DATA = [
     "id": "menu_0395",
     "name": "양송이크림볶음밥",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00459_1.png",
     "categories": [
       "유아식"
     ],
@@ -51882,6 +52277,7 @@ window.MENU_DATA = [
     "id": "menu_0396",
     "name": "단호박닭꼬치",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00461_1.png",
     "categories": [
       "저염식",
       "통풍"
@@ -52025,6 +52421,7 @@ window.MENU_DATA = [
     "id": "menu_0397",
     "name": "목살스테이크",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00464_1.png",
     "categories": [
       "저염식",
       "고혈압",
@@ -52176,6 +52573,7 @@ window.MENU_DATA = [
     "id": "menu_0398",
     "name": "치킨완자스프",
     "dishType": "soup",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00465_1.png",
     "categories": [
       "유아식",
       "저염식"
@@ -52328,6 +52726,7 @@ window.MENU_DATA = [
     "id": "menu_0399",
     "name": "돼지고기말이튀김",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00466_1.png",
     "categories": [],
     "allergens": [
       "난류",
@@ -52509,6 +52908,7 @@ window.MENU_DATA = [
     "id": "menu_0400",
     "name": "L..A갈비구이",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00468_1.png",
     "categories": [
       "저염식"
     ],
@@ -52652,6 +53052,7 @@ window.MENU_DATA = [
     "id": "menu_0401",
     "name": "동글동글도넛",
     "dishType": "side",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00619_1.png",
     "categories": [
       "유아식",
       "저염식",
@@ -52774,6 +53175,7 @@ window.MENU_DATA = [
     "id": "menu_0402",
     "name": "두릅부추 소고기말이",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00621_1.png",
     "categories": [
       "유아식",
       "저염식",
@@ -52877,6 +53279,7 @@ window.MENU_DATA = [
     "id": "menu_0403",
     "name": "두부 비빔호박쌈",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00622_1.png",
     "categories": [
       "저염식",
       "고혈압"
@@ -53014,6 +53417,7 @@ window.MENU_DATA = [
     "id": "menu_0404",
     "name": "라따뚜이",
     "dishType": "side",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00625_1.png",
     "categories": [
       "유아식",
       "저염식",
@@ -53110,6 +53514,7 @@ window.MENU_DATA = [
     "id": "menu_0405",
     "name": "라이스페이퍼 야채롤",
     "dishType": "side",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00626_1.png",
     "categories": [
       "유아식"
     ],
@@ -53219,6 +53624,7 @@ window.MENU_DATA = [
     "id": "menu_0406",
     "name": "브로컬리 단호박스프와 완두콩퓨레",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00627_1.png",
     "categories": [
       "유아식",
       "저염식",
@@ -53340,6 +53746,7 @@ window.MENU_DATA = [
     "id": "menu_0407",
     "name": "삼색샐러드와두부구이",
     "dishType": "side",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00628_1.png",
     "categories": [
       "저염식",
       "고혈압"
@@ -53471,6 +53878,7 @@ window.MENU_DATA = [
     "id": "menu_0408",
     "name": "새송이등갈비",
     "dishType": "side",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00629_1.png",
     "categories": [],
     "allergens": [
       "대두",
@@ -53577,6 +53985,7 @@ window.MENU_DATA = [
     "id": "menu_0409",
     "name": "소안심 야채 호박잎쌈",
     "dishType": "side",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00631_1.png",
     "categories": [
       "저염식",
       "고혈압",
@@ -53709,6 +54118,7 @@ window.MENU_DATA = [
     "id": "menu_0410",
     "name": "양배추 고기말이",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00632_1.png",
     "categories": [
       "유아식",
       "저염식",
@@ -53819,6 +54229,7 @@ window.MENU_DATA = [
     "id": "menu_0411",
     "name": "양배추 쌈말이",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00633_1.png",
     "categories": [
       "유아식",
       "저염식",
@@ -53945,6 +54356,7 @@ window.MENU_DATA = [
     "id": "menu_0412",
     "name": "연어샐러드",
     "dishType": "side",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00634_1.png",
     "categories": [
       "유아식",
       "저염식",
@@ -54031,6 +54443,7 @@ window.MENU_DATA = [
     "id": "menu_0413",
     "name": "오렌지 드레싱 타다키 부추샐러드",
     "dishType": "side",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00635_1.png",
     "categories": [
       "유아식",
       "저염식",
@@ -54141,6 +54554,7 @@ window.MENU_DATA = [
     "id": "menu_0414",
     "name": "마감자전",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20141118/20141118101939_1416273579568.jpg",
     "categories": [
       "유아식",
       "저염식",
@@ -54241,6 +54655,7 @@ window.MENU_DATA = [
     "id": "menu_0415",
     "name": "배추토란국",
     "dishType": "soup",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20141118/20141118101941_1416273581628.jpg",
     "categories": [
       "저염식",
       "고지혈증",
@@ -54344,6 +54759,7 @@ window.MENU_DATA = [
     "id": "menu_0416",
     "name": "갈치고추장구이",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20141118/20141118101943_1416273583596.jpg",
     "categories": [
       "저염식",
       "고혈압",
@@ -54467,6 +54883,7 @@ window.MENU_DATA = [
     "id": "menu_0417",
     "name": "고등어된장구이",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20141118/20141118101946_1416273586905.jpg",
     "categories": [
       "저염식",
       "당뇨"
@@ -54581,6 +54998,7 @@ window.MENU_DATA = [
     "id": "menu_0418",
     "name": "낙지브로콜리볶음",
     "dishType": "side",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20141118/20141118101951_1416273591573.jpg",
     "categories": [
       "저염식",
       "고지혈증"
@@ -54683,6 +55101,7 @@ window.MENU_DATA = [
     "id": "menu_0419",
     "name": "주꾸미돌나물무침",
     "dishType": "side",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20141118/20141118102010_1416273610854.jpg",
     "categories": [
       "저염식",
       "고혈압",
@@ -54813,6 +55232,7 @@ window.MENU_DATA = [
     "id": "menu_0420",
     "name": "건도토리묵버섯들깨국",
     "dishType": "soup",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20141118/20141118102044_1416273644261.jpg",
     "categories": [
       "저염식",
       "고혈압",
@@ -54936,6 +55356,7 @@ window.MENU_DATA = [
     "id": "menu_0421",
     "name": "무대하무침",
     "dishType": "side",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20141118/20141118102046_1416273646384.jpg",
     "categories": [
       "저염식",
       "고혈압"
@@ -55043,6 +55464,7 @@ window.MENU_DATA = [
     "id": "menu_0422",
     "name": "간편조기찜",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20141118/20141118102048_1416273648524.jpg",
     "categories": [
       "저염식",
       "고혈압",
@@ -55166,6 +55588,7 @@ window.MENU_DATA = [
     "id": "menu_0423",
     "name": "표고버섯쇠고기찜",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20141118/20141118102049_1416273649461.jpg",
     "categories": [
       "저염식",
       "고혈압"
@@ -55273,6 +55696,7 @@ window.MENU_DATA = [
     "id": "menu_0424",
     "name": "참나물돼지고기샐러드",
     "dishType": "side",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20141118/20141118102050_1416273650645.jpg",
     "categories": [
       "저염식",
       "고혈압"
@@ -55418,6 +55842,7 @@ window.MENU_DATA = [
     "id": "menu_0425",
     "name": "연근배추홍시샐러드",
     "dishType": "side",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20141118/20141118102052_1416273652549.jpg",
     "categories": [
       "유아식",
       "저염식",
@@ -55544,6 +55969,7 @@ window.MENU_DATA = [
     "id": "menu_0426",
     "name": "장어구이",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00371_1.png",
     "categories": [],
     "allergens": [
       "우유",
@@ -55663,6 +56089,7 @@ window.MENU_DATA = [
     "id": "menu_0427",
     "name": "안심스테이크",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00372_1.png",
     "categories": [
       "저염식",
       "고혈압",
@@ -55801,6 +56228,7 @@ window.MENU_DATA = [
     "id": "menu_0428",
     "name": "가지라따뚜이",
     "dishType": "side",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00374_1.png",
     "categories": [
       "유아식",
       "당뇨",
@@ -55904,6 +56332,7 @@ window.MENU_DATA = [
     "id": "menu_0429",
     "name": "쪽갈비구이",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00375_1.png",
     "categories": [
       "저염식",
       "통풍"
@@ -56048,6 +56477,7 @@ window.MENU_DATA = [
     "id": "menu_0430",
     "name": "베이컨밀푀유",
     "dishType": "soup",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00376_1.png",
     "categories": [],
     "allergens": [
       "대두",
@@ -56196,6 +56626,7 @@ window.MENU_DATA = [
     "id": "menu_0431",
     "name": "명란프리타타",
     "dishType": "side",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00378_1.png",
     "categories": [
       "당뇨",
       "통풍"
@@ -56296,6 +56727,7 @@ window.MENU_DATA = [
     "id": "menu_0432",
     "name": "양송이구이",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00379_1.png",
     "categories": [
       "저염식",
       "고혈압",
@@ -56419,6 +56851,7 @@ window.MENU_DATA = [
     "id": "menu_0433",
     "name": "함초김치",
     "dishType": "side",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00380_1.png",
     "categories": [
       "유아식"
     ],
@@ -56531,6 +56964,7 @@ window.MENU_DATA = [
     "id": "menu_0434",
     "name": "연어스테이크",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00381_1.png",
     "categories": [
       "저염식",
       "고혈압",
@@ -56679,6 +57113,7 @@ window.MENU_DATA = [
     "id": "menu_0435",
     "name": "웰빙꼬치",
     "dishType": "side",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00382_1.png",
     "categories": [
       "저염식",
       "고혈압"
@@ -56840,6 +57275,7 @@ window.MENU_DATA = [
     "id": "menu_0436",
     "name": "매운닭날개구이",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00383_1.png",
     "categories": [
       "저염식",
       "고혈압",
@@ -56972,6 +57408,7 @@ window.MENU_DATA = [
     "id": "menu_0437",
     "name": "웰빙카레죽",
     "dishType": "side",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_00384_1.png",
     "categories": [
       "저염식",
       "고혈압"
@@ -57089,6 +57526,7 @@ window.MENU_DATA = [
     "id": "menu_0438",
     "name": "닭가슴살 두부선",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20190408/20190408102918_1554686958253.jpg",
     "categories": [
       "유아식",
       "저염식",
@@ -57225,6 +57663,7 @@ window.MENU_DATA = [
     "id": "menu_0439",
     "name": "단호박 마전",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20190408/20190408103441_1554687281925.jpg",
     "categories": [
       "유아식",
       "저염식",
@@ -57314,6 +57753,7 @@ window.MENU_DATA = [
     "id": "menu_0440",
     "name": "완두콩과 당근을 넣은 감자요거트 샐러드",
     "dishType": "side",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20230313/20230313112706_1678674426016.jpg",
     "categories": [
       "유아식",
       "저염식",
@@ -57390,6 +57830,7 @@ window.MENU_DATA = [
     "id": "menu_0441",
     "name": "무오색쌈",
     "dishType": "side",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20200317/20200317113151_1584412311048.JPG",
     "categories": [
       "저염식",
       "고혈압"
@@ -57536,6 +57977,7 @@ window.MENU_DATA = [
     "id": "menu_0442",
     "name": "흑마늘견과류조림",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20200317/20200317113539_1584412539109.JPG",
     "categories": [
       "유아식",
       "저염식",
@@ -57660,6 +58102,7 @@ window.MENU_DATA = [
     "id": "menu_0443",
     "name": "브로콜리견과류복음",
     "dishType": "side",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20230306/20230306034935_1678085375122.jpg",
     "categories": [
       "유아식",
       "저염식",
@@ -57743,6 +58186,7 @@ window.MENU_DATA = [
     "id": "menu_0444",
     "name": "유린기",
     "dishType": "side",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20230309/20230309024750_1678340870112.jpg",
     "categories": [
       "저염식",
       "고혈압"
@@ -57906,6 +58350,7 @@ window.MENU_DATA = [
     "id": "menu_0445",
     "name": "미숫가루 스콘",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20210129/20210129045254_1611906774072.jpg",
     "categories": [
       "유아식",
       "저염식",
@@ -58020,6 +58465,7 @@ window.MENU_DATA = [
     "id": "menu_0446",
     "name": "연두부 토마토",
     "dishType": "main",
+    "imageUrl": "https://www.foodsafetykorea.go.kr/common/ecmFileView.do?ecm_file_no=1NeNsKgD-br",
     "categories": [
       "유아식",
       "당뇨"
@@ -58124,6 +58570,7 @@ window.MENU_DATA = [
     "id": "menu_0447",
     "name": "들깨삼겹살과 참외쌈장",
     "dishType": "side",
+    "imageUrl": "https://www.foodsafetykorea.go.kr/common/ecmFileView.do?ecm_file_no=1NxSkgr9WAU",
     "categories": [
       "당뇨"
     ],
@@ -58294,6 +58741,7 @@ window.MENU_DATA = [
     "id": "menu_0448",
     "name": "돼지고기 포두부 파스타",
     "dishType": "main",
+    "imageUrl": "https://www.foodsafetykorea.go.kr/common/ecmFileView.do?ecm_file_no=1NxSkgr9XDZ",
     "categories": [
       "저염식",
       "고혈압"
@@ -58436,6 +58884,7 @@ window.MENU_DATA = [
     "id": "menu_0449",
     "name": "단호박 양파잼 샌드위치",
     "dishType": "main",
+    "imageUrl": "https://www.foodsafetykorea.go.kr/common/ecmFileView.do?ecm_file_no=1NxSkgr9l7r",
     "categories": [],
     "allergens": [
       "난류",
@@ -58571,6 +59020,7 @@ window.MENU_DATA = [
     "id": "menu_0450",
     "name": "무말랭이김치",
     "dishType": "side",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20190408/20190408105720_1554688640643.jpg",
     "categories": [
       "유아식",
       "고지혈증",
@@ -58670,6 +59120,7 @@ window.MENU_DATA = [
     "id": "menu_0451",
     "name": "코울슬로샐러드",
     "dishType": "side",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20230308/20230308021004_1678252204020.jpg",
     "categories": [
       "유아식",
       "저염식",
@@ -58763,6 +59214,7 @@ window.MENU_DATA = [
     "id": "menu_0452",
     "name": "마들깨미역국",
     "dishType": "soup",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20200309/20200309011407_1583727247275.JPG",
     "categories": [
       "유아식",
       "저염식",
@@ -58857,6 +59309,7 @@ window.MENU_DATA = [
     "id": "menu_0453",
     "name": "바지락맑은국",
     "dishType": "soup",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20230307/20230307040527_1678172727724.jpg",
     "categories": [
       "저염식",
       "고혈압",
@@ -58968,6 +59421,7 @@ window.MENU_DATA = [
     "id": "menu_0454",
     "name": "통배추 겉절이",
     "dishType": "side",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20230313/20230313025536_1678686936046.jpg",
     "categories": [
       "고지혈증",
       "당뇨",
@@ -59082,6 +59536,7 @@ window.MENU_DATA = [
     "id": "menu_0455",
     "name": "포니언 스프",
     "dishType": "soup",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20230313/20230313030613_1678687573820.jpg",
     "categories": [
       "유아식",
       "저염식",
@@ -59184,6 +59639,7 @@ window.MENU_DATA = [
     "id": "menu_0456",
     "name": "가지 탕수육",
     "dishType": "main",
+    "imageUrl": "https://www.foodsafetykorea.go.kr/common/ecmFileView.do?ecm_file_no=1NeTnFJF8rr",
     "categories": [
       "저염식"
     ],
@@ -59316,6 +59772,7 @@ window.MENU_DATA = [
     "id": "menu_0457",
     "name": "새우채소 김치롤",
     "dishType": "side",
+    "imageUrl": "https://www.foodsafetykorea.go.kr/common/ecmFileView.do?ecm_file_no=1NxSkgr9ngD",
     "categories": [
       "고지혈증",
       "당뇨"
@@ -59426,6 +59883,7 @@ window.MENU_DATA = [
     "id": "menu_0458",
     "name": "두부샐러드 메밀김밥",
     "dishType": "side",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20231106/20231106040359_1699254239061.jpg",
     "categories": [
       "당뇨"
     ],
@@ -59589,6 +60047,7 @@ window.MENU_DATA = [
     "id": "menu_0459",
     "name": "참나물무말이 물김치",
     "dishType": "side",
+    "imageUrl": "https://www.foodsafetykorea.go.kr/common/ecmFileView.do?ecm_file_no=1NeTnFJF2AL",
     "categories": [
       "고지혈증",
       "통풍"
@@ -59700,6 +60159,7 @@ window.MENU_DATA = [
     "id": "menu_0460",
     "name": "소고기 무국",
     "dishType": "soup",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20190408/20190408110214_1554688934793.jpg",
     "categories": [
       "유아식",
       "저염식",
@@ -59797,6 +60257,7 @@ window.MENU_DATA = [
     "id": "menu_0461",
     "name": "매운락교무침",
     "dishType": "side",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20230309/20230309033115_1678343475589.jpg",
     "categories": [
       "저염식",
       "고혈압",
@@ -59889,6 +60350,7 @@ window.MENU_DATA = [
     "id": "menu_0462",
     "name": "꽃게바지락찌개",
     "dishType": "soup",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20200306/20200306053512_1583483712261.JPG",
     "categories": [
       "저염식",
       "고혈압",
@@ -60037,6 +60499,7 @@ window.MENU_DATA = [
     "id": "menu_0463",
     "name": "새뱅이찌개",
     "dishType": "soup",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20200309/20200309020649_1583730409257.JPG",
     "categories": [
       "저염식"
     ],
@@ -60186,6 +60649,7 @@ window.MENU_DATA = [
     "id": "menu_0464",
     "name": "황태미역국",
     "dishType": "soup",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20230308/20230308030355_1678255435805.jpg",
     "categories": [
       "유아식",
       "저염식",
@@ -60304,6 +60768,7 @@ window.MENU_DATA = [
     "id": "menu_0465",
     "name": "매실입은가지닭볶음탕",
     "dishType": "soup",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20200313/20200313011934_1584073174517.JPG",
     "categories": [
       "유아식",
       "저염식",
@@ -60428,6 +60893,7 @@ window.MENU_DATA = [
     "id": "menu_0466",
     "name": "콩가루 소보로",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20210204/20210204112904_1612405744087.jpg",
     "categories": [
       "유아식",
       "저염식",
@@ -60591,6 +61057,7 @@ window.MENU_DATA = [
     "id": "menu_0467",
     "name": "곤약 가스",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20210210/20210210113111_1612924271670.JPG",
     "categories": [
       "저염식",
       "고혈압"
@@ -60744,6 +61211,7 @@ window.MENU_DATA = [
     "id": "menu_0468",
     "name": "두부크림 관자뇨키",
     "dishType": "main",
+    "imageUrl": "https://www.foodsafetykorea.go.kr/common/ecmFileView.do?ecm_file_no=1NxSkgr9W2t",
     "categories": [
       "당뇨"
     ],
@@ -60877,6 +61345,7 @@ window.MENU_DATA = [
     "id": "menu_0469",
     "name": "토마토 해물누룽지탕",
     "dishType": "soup",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20231106/20231106033234_1699252354753.jpg",
     "categories": [
       "저염식",
       "당뇨"
@@ -61101,6 +61570,7 @@ window.MENU_DATA = [
     "id": "menu_0470",
     "name": "삼색 브레드 스틱",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20210205/20210205101413_1612487653268.jpg",
     "categories": [
       "유아식",
       "저염식",
@@ -61218,6 +61688,7 @@ window.MENU_DATA = [
     "id": "menu_0471",
     "name": "양배추말이 김치",
     "dishType": "main",
+    "imageUrl": "https://www.foodsafetykorea.go.kr/common/ecmFileView.do?ecm_file_no=1NeTnFJF69g",
     "categories": [
       "당뇨"
     ],
@@ -61320,6 +61791,7 @@ window.MENU_DATA = [
     "id": "menu_0472",
     "name": "단호박 양고기볶음",
     "dishType": "side",
+    "imageUrl": "https://www.foodsafetykorea.go.kr/common/ecmFileView.do?ecm_file_no=1NxSkgr9WG4",
     "categories": [
       "유아식",
       "저염식",
@@ -61441,6 +61913,7 @@ window.MENU_DATA = [
     "id": "menu_0473",
     "name": "채소 프리타타",
     "dishType": "side",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20231106/20231106034059_1699252859869.jpg",
     "categories": [
       "당뇨"
     ],
@@ -61608,6 +62081,7 @@ window.MENU_DATA = [
     "id": "menu_0474",
     "name": "과카몰리 갈치구이",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20241120/20241120011324_1732076004454.jpg",
     "categories": [
       "저염식",
       "고혈압",
@@ -61740,6 +62214,7 @@ window.MENU_DATA = [
     "id": "menu_0475",
     "name": "애호박전 멘보샤와 콩국뇨끼",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20260724/20260724053231_1784881951247.jpg",
     "categories": [
       "저염식"
     ],
@@ -61884,6 +62359,7 @@ window.MENU_DATA = [
     "id": "menu_0476",
     "name": "배추겉절이",
     "dishType": "side",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20241120/20241120014952_1732078192558.jpg",
     "categories": [
       "고지혈증"
     ],
@@ -62024,6 +62500,7 @@ window.MENU_DATA = [
     "id": "menu_0477",
     "name": "낙지묵은지콩나물국",
     "dishType": "soup",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20200306/20200306054659_1583484419895.JPG",
     "categories": [
       "당뇨"
     ],
@@ -62145,6 +62622,7 @@ window.MENU_DATA = [
     "id": "menu_0478",
     "name": "코코넛워터 토마토카레",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20210209/20210209105029_1612835429888.JPG",
     "categories": [
       "저염식"
     ],
@@ -62324,6 +62802,7 @@ window.MENU_DATA = [
     "id": "menu_0479",
     "name": "치즈 단호박",
     "dishType": "main",
+    "imageUrl": "https://www.foodsafetykorea.go.kr/common/ecmFileView.do?ecm_file_no=1NeTnFJF7xa",
     "categories": [],
     "allergens": [
       "난류",
@@ -62430,6 +62909,7 @@ window.MENU_DATA = [
     "id": "menu_0480",
     "name": "강황 투움바 파스타",
     "dishType": "main",
+    "imageUrl": "https://www.foodsafetykorea.go.kr/common/ecmFileView.do?ecm_file_no=1NxSkgr9WPR",
     "categories": [
       "저염식",
       "고혈압"
@@ -62617,6 +63097,7 @@ window.MENU_DATA = [
     "id": "menu_0481",
     "name": "깻잎 쌈두부 라자냐",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20231106/20231106034749_1699253269094.jpg",
     "categories": [],
     "allergens": [
       "우유",
@@ -62803,6 +63284,7 @@ window.MENU_DATA = [
     "id": "menu_0482",
     "name": "참깨가지말이밥",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20241120/20241120104733_1732067253834.jpg",
     "categories": [
       "저염식",
       "고혈압"
@@ -62952,6 +63434,7 @@ window.MENU_DATA = [
     "id": "menu_0483",
     "name": "쿠스쿠스 삼계롤",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20260724/20260724053648_1784882208728.jpg",
     "categories": [
       "저염식",
       "고혈압"
@@ -63109,6 +63592,7 @@ window.MENU_DATA = [
     "id": "menu_0484",
     "name": "떠먹는 송편",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20260724/20260724054441_1784882681563.jpg",
     "categories": [
       "통풍"
     ],
@@ -63302,6 +63786,7 @@ window.MENU_DATA = [
     "id": "menu_0485",
     "name": "고등어 묵말랭이 냉소바",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20260724/20260724054757_1784882877633.jpg",
     "categories": [
       "저염식",
       "고혈압",
@@ -63456,6 +63941,7 @@ window.MENU_DATA = [
     "id": "menu_0486",
     "name": "코다리 뿌리채소 들깨탕",
     "dishType": "soup",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20190408/20190408113146_1554690706494.jpg",
     "categories": [
       "저염식",
       "고혈압",
@@ -63635,6 +64121,7 @@ window.MENU_DATA = [
     "id": "menu_0487",
     "name": "찹쌀 흰살 생선찜",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20210209/20210209103649_1612834609280.JPG",
     "categories": [
       "고지혈증"
     ],
@@ -63777,6 +64264,7 @@ window.MENU_DATA = [
     "id": "menu_0488",
     "name": "깻잎퓌레를 곁들인 삼치새우",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20210209/20210209105425_1612835665704.JPG",
     "categories": [],
     "allergens": [
       "우유",
@@ -63953,6 +64441,7 @@ window.MENU_DATA = [
     "id": "menu_0489",
     "name": "참나물페스토 파스타",
     "dishType": "side",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20230309/20230309094419_1678322659413.jpg",
     "categories": [
       "유아식",
       "저염식",
@@ -64057,6 +64546,7 @@ window.MENU_DATA = [
     "id": "menu_0490",
     "name": "카레삼겹살 파니니",
     "dishType": "main",
+    "imageUrl": "https://www.foodsafetykorea.go.kr/common/ecmFileView.do?ecm_file_no=1NxK4VJetks",
     "categories": [],
     "allergens": [
       "우유",
@@ -64213,6 +64703,7 @@ window.MENU_DATA = [
     "id": "menu_0491",
     "name": "어린잎채소 건두부말이",
     "dishType": "main",
+    "imageUrl": "https://www.foodsafetykorea.go.kr/common/ecmFileView.do?ecm_file_no=1NxSkgr97vl",
     "categories": [
       "유아식",
       "당뇨"
@@ -64317,6 +64808,7 @@ window.MENU_DATA = [
     "id": "menu_0492",
     "name": "토마토를 곁들인 마늘밥",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20241120/20241120105542_1732067742168.jpg",
     "categories": [
       "저염식",
       "고혈압",
@@ -64420,6 +64912,7 @@ window.MENU_DATA = [
     "id": "menu_0493",
     "name": "낙전새 카레볶음밥",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20241120/20241120112432_1732069472105.jpg",
     "categories": [
       "저염식",
       "고혈압"
@@ -64572,6 +65065,7 @@ window.MENU_DATA = [
     "id": "menu_0494",
     "name": "토마토 채소 계란찜",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20190408/20190408113719_1554691039857.jpg",
     "categories": [
       "당뇨",
       "통풍"
@@ -64683,6 +65177,7 @@ window.MENU_DATA = [
     "id": "menu_0495",
     "name": "배 깍두기",
     "dishType": "side",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20190410/20190410011726_1554869846687.JPG",
     "categories": [
       "고지혈증",
       "당뇨",
@@ -64762,6 +65257,7 @@ window.MENU_DATA = [
     "id": "menu_0496",
     "name": "바지락가자미완탕국",
     "dishType": "soup",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20200309/20200309012530_1583727930595.JPG",
     "categories": [
       "저염식",
       "고혈압",
@@ -64903,6 +65399,7 @@ window.MENU_DATA = [
     "id": "menu_0497",
     "name": "저염보쌈김치",
     "dishType": "side",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20210125/20210125050102_1611561662314.JPG",
     "categories": [],
     "allergens": [
       "잣"
@@ -65079,6 +65576,7 @@ window.MENU_DATA = [
     "id": "menu_0498",
     "name": "새우게살 파프리카롤",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20210209/20210209104047_1612834847543.JPG",
     "categories": [],
     "allergens": [
       "우유",
@@ -65205,6 +65703,7 @@ window.MENU_DATA = [
     "id": "menu_0499",
     "name": "방아잎 닭고기말이",
     "dishType": "main",
+    "imageUrl": "https://www.foodsafetykorea.go.kr/common/ecmFileView.do?ecm_file_no=1NxSkgr9XnL",
     "categories": [
       "유아식",
       "당뇨"
@@ -65407,6 +65906,7 @@ window.MENU_DATA = [
     "id": "menu_0500",
     "name": "새우 카레 빠에야",
     "dishType": "main",
+    "imageUrl": "https://www.foodsafetykorea.go.kr/common/ecmFileView.do?ecm_file_no=1NxSkgr94dr",
     "categories": [
       "저염식",
       "고혈압",
@@ -65523,6 +66023,7 @@ window.MENU_DATA = [
     "id": "menu_0501",
     "name": "토마토 채소 가지롤",
     "dishType": "side",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20231106/20231106035914_1699253954596.jpg",
     "categories": [
       "저염식",
       "당뇨"
@@ -65684,6 +66185,7 @@ window.MENU_DATA = [
     "id": "menu_0502",
     "name": "곤드레야 순두부 아란치니",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20260724/20260724055532_1784883332221.jpg",
     "categories": [
       "저염식"
     ],
@@ -65874,6 +66376,7 @@ window.MENU_DATA = [
     "id": "menu_0503",
     "name": "토마토시금치 닭볶음탕",
     "dishType": "soup",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20241120/20241120010628_1732075588869.jpg",
     "categories": [
       "저염식",
       "고혈압"
@@ -66023,6 +66526,7 @@ window.MENU_DATA = [
     "id": "menu_0504",
     "name": "콜라비 깍두기",
     "dishType": "side",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20230307/20230307045008_1678175408478.jpg",
     "categories": [
       "고지혈증",
       "당뇨",
@@ -66137,6 +66641,7 @@ window.MENU_DATA = [
     "id": "menu_0505",
     "name": "비타 오이 물김치",
     "dishType": "side",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20190408/20190408013200_1554697920182.jpg",
     "categories": [
       "고지혈증",
       "통풍"
@@ -66249,6 +66754,7 @@ window.MENU_DATA = [
     "id": "menu_0506",
     "name": "감자미역국",
     "dishType": "soup",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20200309/20200309015125_1583729485801.JPG",
     "categories": [
       "유아식",
       "저염식",
@@ -66338,6 +66844,7 @@ window.MENU_DATA = [
     "id": "menu_0507",
     "name": "청경채 김치",
     "dishType": "side",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20230309/20230309030427_1678341867817.jpg",
     "categories": [],
     "allergens": [
       "대두"
@@ -66441,6 +66948,7 @@ window.MENU_DATA = [
     "id": "menu_0508",
     "name": "두부 새우볼",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20210209/20210209104642_1612835202027.JPG",
     "categories": [
       "유아식",
       "저염식",
@@ -66589,6 +67097,7 @@ window.MENU_DATA = [
     "id": "menu_0509",
     "name": "라이스페이퍼 수제소시지",
     "dishType": "side",
+    "imageUrl": "https://www.foodsafetykorea.go.kr/common/ecmFileView.do?ecm_file_no=1NxK4VJeu9w",
     "categories": [],
     "allergens": [
       "대두",
@@ -66722,6 +67231,7 @@ window.MENU_DATA = [
     "id": "menu_0510",
     "name": "치즈토마토 가지구이",
     "dishType": "main",
+    "imageUrl": "https://www.foodsafetykorea.go.kr/common/ecmFileView.do?ecm_file_no=1NxSkgr94Tu",
     "categories": [
       "유아식",
       "당뇨"
@@ -66846,6 +67356,7 @@ window.MENU_DATA = [
     "id": "menu_0511",
     "name": "묵은지 밀푀유나베",
     "dishType": "soup",
+    "imageUrl": "https://www.foodsafetykorea.go.kr/common/ecmFileView.do?ecm_file_no=1NxSkgr99XV",
     "categories": [
       "고지혈증",
       "당뇨"
@@ -66932,6 +67443,7 @@ window.MENU_DATA = [
     "id": "menu_0512",
     "name": "미옹 카레",
     "dishType": "side",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20231106/20231106041403_1699254843681.jpg",
     "categories": [
       "저염식"
     ],
@@ -67047,6 +67559,7 @@ window.MENU_DATA = [
     "id": "menu_0513",
     "name": "곤약 감자조림",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20190408/20190408011912_1554697152077.jpg",
     "categories": [
       "저염식",
       "고혈압"
@@ -67168,6 +67681,7 @@ window.MENU_DATA = [
     "id": "menu_0514",
     "name": "배추된장국",
     "dishType": "soup",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20200309/20200309022119_1583731279135.JPG",
     "categories": [
       "저염식",
       "고혈압",
@@ -67294,6 +67808,7 @@ window.MENU_DATA = [
     "id": "menu_0515",
     "name": "한우굴라쉬",
     "dishType": "soup",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20200309/20200309035156_1583736716948.JPG",
     "categories": [
       "저염식",
       "고혈압"
@@ -67446,6 +67961,7 @@ window.MENU_DATA = [
     "id": "menu_0516",
     "name": "요거트강화순무김치",
     "dishType": "side",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20210125/20210125050950_1611562190121.JPG",
     "categories": [
       "고지혈증",
       "당뇨",
@@ -67539,6 +68055,7 @@ window.MENU_DATA = [
     "id": "menu_0517",
     "name": "레몬등갈비구이",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20230308/20230308013059_1678249859614.jpg",
     "categories": [
       "유아식",
       "저염식"
@@ -67662,6 +68179,7 @@ window.MENU_DATA = [
     "id": "menu_0518",
     "name": "밀푀유 채소 웰링턴",
     "dishType": "side",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20231106/20231106041908_1699255148139.jpg",
     "categories": [
       "저염식",
       "당뇨"
@@ -67880,6 +68398,7 @@ window.MENU_DATA = [
     "id": "menu_0519",
     "name": "참나물 매콤함박스테이크",
     "dishType": "side",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20241120/20241120011110_1732075870605.jpg",
     "categories": [
       "저염식",
       "고혈압",
@@ -68028,6 +68547,7 @@ window.MENU_DATA = [
     "id": "menu_0520",
     "name": "오소부코",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20260724/20260724060808_1784884088474.jpg",
     "categories": [],
     "allergens": [
       "우유",
@@ -68183,6 +68703,7 @@ window.MENU_DATA = [
     "id": "menu_0521",
     "name": "과일 먹은 닭탕수",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20190408/20190408012617_1554697577300.jpg",
     "categories": [
       "저염식"
     ],
@@ -68304,6 +68825,7 @@ window.MENU_DATA = [
     "id": "menu_0522",
     "name": "콜리플라워미역국",
     "dishType": "soup",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20200309/20200309023204_1583731924770.JPG",
     "categories": [
       "유아식",
       "저염식",
@@ -68424,6 +68946,7 @@ window.MENU_DATA = [
     "id": "menu_0523",
     "name": "구기자모듬장조림",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20200313/20200313011156_1584072716907.JPG",
     "categories": [
       "유아식",
       "저염식",
@@ -68550,6 +69073,7 @@ window.MENU_DATA = [
     "id": "menu_0524",
     "name": "오미자저염나박김치",
     "dishType": "side",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20210125/20210125051842_1611562722923.JPG",
     "categories": [
       "고지혈증",
       "통풍"
@@ -68677,6 +69201,7 @@ window.MENU_DATA = [
     "id": "menu_0525",
     "name": "메밀면 샐러드",
     "dishType": "side",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20210210/20210210110739_1612922859738.JPG",
     "categories": [
       "유아식",
       "저염식",
@@ -68808,6 +69333,7 @@ window.MENU_DATA = [
     "id": "menu_0526",
     "name": "치즈 두부 튀김",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20210210/20210210111619_1612923379197.JPG",
     "categories": [
       "통풍"
     ],
@@ -68906,6 +69432,7 @@ window.MENU_DATA = [
     "id": "menu_0527",
     "name": "단호박 라타투이",
     "dishType": "side",
+    "imageUrl": "https://www.foodsafetykorea.go.kr/common/ecmFileView.do?ecm_file_no=1NxK4VJeug4",
     "categories": [
       "당뇨",
       "통풍"
@@ -69035,6 +69562,7 @@ window.MENU_DATA = [
     "id": "menu_0528",
     "name": "느타리버섯볶음",
     "dishType": "side",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20230306/20230306051530_1678090530556.jpg",
     "categories": [
       "저염식",
       "고혈압",
@@ -69136,6 +69664,7 @@ window.MENU_DATA = [
     "id": "menu_0529",
     "name": "닭고기 바비큐",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20141117/20141117053447_1416213287870.jpg",
     "categories": [
       "유아식",
       "저염식",
@@ -69244,6 +69773,7 @@ window.MENU_DATA = [
     "id": "menu_0530",
     "name": "닭고기 편육",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20141117/20141117053449_1416213289103.jpg",
     "categories": [
       "저염식",
       "고혈압"
@@ -69353,6 +69883,7 @@ window.MENU_DATA = [
     "id": "menu_0531",
     "name": "돼지고기 찹쌀부침",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20141117/20141117053450_1416213290025.jpg",
     "categories": [
       "저염식",
       "고혈압"
@@ -69481,6 +70012,7 @@ window.MENU_DATA = [
     "id": "menu_0532",
     "name": "등심 배구이",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20141117/20141117053450_1416213290929.jpg",
     "categories": [
       "유아식",
       "저염식",
@@ -69563,6 +70095,7 @@ window.MENU_DATA = [
     "id": "menu_0533",
     "name": "쇠고기 감자찜",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20141117/20141117053456_1416213296253.jpg",
     "categories": [
       "저염식",
       "고혈압"
@@ -69678,6 +70211,7 @@ window.MENU_DATA = [
     "id": "menu_0534",
     "name": "양송이버섯과 포도주스를 가미한 등심구이",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20141117/20141117053458_1416213298111.jpg",
     "categories": [
       "저염식",
       "고혈압"
@@ -69828,6 +70362,7 @@ window.MENU_DATA = [
     "id": "menu_0535",
     "name": "새우살토마토스튜",
     "dishType": "soup",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20200309/20200309025909_1583733549675.JPG",
     "categories": [
       "저염식",
       "고혈압",
@@ -69959,6 +70494,7 @@ window.MENU_DATA = [
     "id": "menu_0536",
     "name": "배물김치",
     "dishType": "side",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20210125/20210125052704_1611563224985.JPG",
     "categories": [
       "고지혈증",
       "통풍"
@@ -70057,6 +70593,7 @@ window.MENU_DATA = [
     "id": "menu_0537",
     "name": "성주참외동치미",
     "dishType": "side",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20210125/20210125054042_1611564042188.JPG",
     "categories": [
       "저염식",
       "고혈압",
@@ -70179,6 +70716,7 @@ window.MENU_DATA = [
     "id": "menu_0538",
     "name": "애호박 순대",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20210210/20210210111156_1612923116855.JPG",
     "categories": [
       "유아식",
       "저염식",
@@ -70322,6 +70860,7 @@ window.MENU_DATA = [
     "id": "menu_0539",
     "name": "버터치킨카레",
     "dishType": "side",
+    "imageUrl": "https://www.foodsafetykorea.go.kr/common/ecmFileView.do?ecm_file_no=1NxK4VJewMn",
     "categories": [
       "저염식",
       "당뇨"
@@ -70495,6 +71034,7 @@ window.MENU_DATA = [
     "id": "menu_0540",
     "name": "소고기찜과 검은콩수제비",
     "dishType": "main",
+    "imageUrl": "https://www.foodsafetykorea.go.kr/common/ecmFileView.do?ecm_file_no=1NxSkgr908A",
     "categories": [
       "저염식",
       "고혈압"
@@ -70729,6 +71269,7 @@ window.MENU_DATA = [
     "id": "menu_0541",
     "name": "소고기 김말이",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20241120/20241120012506_1732076706155.jpg",
     "categories": [
       "저염식"
     ],
@@ -70865,6 +71406,7 @@ window.MENU_DATA = [
     "id": "menu_0542",
     "name": "케이준 스타일 닭고기 요리",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20141117/20141117053459_1416213299404.jpg",
     "categories": [
       "저염식",
       "고혈압"
@@ -70916,6 +71458,7 @@ window.MENU_DATA = [
     "id": "menu_0543",
     "name": "헝가리안 폭찹",
     "dishType": "side",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20141117/20141117053501_1416213301131.jpg",
     "categories": [
       "유아식",
       "저염식",
@@ -70998,6 +71541,7 @@ window.MENU_DATA = [
     "id": "menu_0544",
     "name": "구운 닭고기 샐러드와 저나트륨 과일 드레싱",
     "dishType": "side",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20141117/20141117053502_1416213302505.jpg",
     "categories": [
       "유아식",
       "저염식",
@@ -71101,6 +71645,7 @@ window.MENU_DATA = [
     "id": "menu_0545",
     "name": "돼지고기 수육 부추부침",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20141117/20141117053504_1416213304243.jpg",
     "categories": [
       "저염식"
     ],
@@ -71196,6 +71741,7 @@ window.MENU_DATA = [
     "id": "menu_0546",
     "name": "쇠고기 채소볶음",
     "dishType": "side",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20141117/20141117053505_1416213305070.jpg",
     "categories": [
       "유아식",
       "저염식",
@@ -71259,6 +71805,7 @@ window.MENU_DATA = [
     "id": "menu_0547",
     "name": "해산물 샤브샤브",
     "dishType": "soup",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20141117/20141117053508_1416213308848.jpg",
     "categories": [
       "저염식",
       "고혈압",
@@ -71357,6 +71904,7 @@ window.MENU_DATA = [
     "id": "menu_0548",
     "name": "고등어구이",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20141117/20141117053510_1416213310332.jpg",
     "categories": [
       "유아식",
       "저염식",
@@ -71432,6 +71980,7 @@ window.MENU_DATA = [
     "id": "menu_0549",
     "name": "골뱅이무침",
     "dishType": "side",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20141117/20141117053511_1416213311553.jpg",
     "categories": [
       "저염식",
       "고혈압",
@@ -71555,6 +72104,7 @@ window.MENU_DATA = [
     "id": "menu_0550",
     "name": "굴 두부 국",
     "dishType": "soup",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20141117/20141117053512_1416213312256.jpg",
     "categories": [
       "고지혈증",
       "당뇨"
@@ -71674,6 +72224,7 @@ window.MENU_DATA = [
     "id": "menu_0551",
     "name": "과일퓨레수제함박스테이크",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20200313/20200313102744_1584062864847.JPG",
     "categories": [
       "저염식",
       "고혈압"
@@ -71871,6 +72422,7 @@ window.MENU_DATA = [
     "id": "menu_0552",
     "name": "달콤과일깍두기",
     "dishType": "side",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20210128/20210128052409_1611822249949.JPG",
     "categories": [
       "고지혈증",
       "당뇨"
@@ -71977,6 +72529,7 @@ window.MENU_DATA = [
     "id": "menu_0553",
     "name": "해조비빔국수",
     "dishType": "main",
+    "imageUrl": "https://www.foodsafetykorea.go.kr/common/ecmFileView.do?ecm_file_no=1NxK4VJe-pX",
     "categories": [
       "저염식",
       "고혈압"
@@ -72105,6 +72658,7 @@ window.MENU_DATA = [
     "id": "menu_0554",
     "name": "닭봉 로제스튜",
     "dishType": "main",
+    "imageUrl": "https://www.foodsafetykorea.go.kr/common/ecmFileView.do?ecm_file_no=1NxSkgr94I6",
     "categories": [
       "통풍"
     ],
@@ -72300,6 +72854,7 @@ window.MENU_DATA = [
     "id": "menu_0555",
     "name": "수제새우소시지",
     "dishType": "side",
+    "imageUrl": "https://www.foodsafetykorea.go.kr/common/ecmFileView.do?ecm_file_no=1NxSkgr97Zu",
     "categories": [
       "유아식"
     ],
@@ -72427,6 +72982,7 @@ window.MENU_DATA = [
     "id": "menu_0556",
     "name": "감태샐러드말이와 버섯말이깐풍",
     "dishType": "side",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20241120/20241120012717_1732076837241.jpg",
     "categories": [
       "저염식",
       "고혈압"
@@ -72618,6 +73174,7 @@ window.MENU_DATA = [
     "id": "menu_0557",
     "name": "금태찜",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20141117/20141117053513_1416213313394.jpg",
     "categories": [
       "저염식",
       "고혈압",
@@ -72694,6 +73251,7 @@ window.MENU_DATA = [
     "id": "menu_0558",
     "name": "김자반",
     "dishType": "side",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20141117/20141117053514_1416213314112.jpg",
     "categories": [],
     "allergens": [
       "대두"
@@ -72778,6 +73336,7 @@ window.MENU_DATA = [
     "id": "menu_0559",
     "name": "꽁치 양념구이",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20141117/20141117053514_1416213314814.jpg",
     "categories": [
       "저염식",
       "고혈압"
@@ -72895,6 +73454,7 @@ window.MENU_DATA = [
     "id": "menu_0560",
     "name": "꽃게강정",
     "dishType": "side",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20141117/20141117053515_1416213315658.jpg",
     "categories": [
       "저염식"
     ],
@@ -72969,6 +73529,7 @@ window.MENU_DATA = [
     "id": "menu_0561",
     "name": "낙지강회",
     "dishType": "side",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20141117/20141117053517_1416213317156.jpg",
     "categories": [
       "저염식",
       "고혈압",
@@ -73050,6 +73611,7 @@ window.MENU_DATA = [
     "id": "menu_0562",
     "name": "두부 해산물 꼬치구이",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20141117/20141117053519_1416213319253.jpg",
     "categories": [
       "유아식",
       "저염식",
@@ -73130,6 +73692,7 @@ window.MENU_DATA = [
     "id": "menu_0563",
     "name": "마 두부 오징어전",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20141117/20141117053520_1416213320408.jpg",
     "categories": [
       "저염식",
       "고혈압"
@@ -73205,6 +73768,7 @@ window.MENU_DATA = [
     "id": "menu_0564",
     "name": "멸치 찹쌀양념 튀김",
     "dishType": "side",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20141117/20141117053521_1416213321149.jpg",
     "categories": [
       "저염식"
     ],
@@ -73333,6 +73897,7 @@ window.MENU_DATA = [
     "id": "menu_0565",
     "name": "미역 물오징어 연두부 초회",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20141117/20141117053521_1416213321929.jpg",
     "categories": [
       "저염식",
       "고혈압"
@@ -73450,6 +74015,7 @@ window.MENU_DATA = [
     "id": "menu_0566",
     "name": "부추조개살 콩비지조림",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20141117/20141117053522_1416213322648.jpg",
     "categories": [
       "저염식",
       "고혈압"
@@ -73537,6 +74103,7 @@ window.MENU_DATA = [
     "id": "menu_0567",
     "name": "연어냉채",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20141117/20141117053524_1416213324459.jpg",
     "categories": [
       "저염식",
       "고혈압",
@@ -73630,6 +74197,7 @@ window.MENU_DATA = [
     "id": "menu_0568",
     "name": "오징어말이 케첩조림",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20141117/20141117053525_1416213325208.jpg",
     "categories": [
       "저염식",
       "고혈압",
@@ -73718,6 +74286,7 @@ window.MENU_DATA = [
     "id": "menu_0569",
     "name": "칠리새우",
     "dishType": "side",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20141117/20141117053527_1416213327815.jpg",
     "categories": [
       "저염식"
     ],
@@ -73813,6 +74382,7 @@ window.MENU_DATA = [
     "id": "menu_0570",
     "name": "단호박함박스테이크",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20200313/20200313103625_1584063385060.JPG",
     "categories": [
       "저염식",
       "고혈압"
@@ -73953,6 +74523,7 @@ window.MENU_DATA = [
     "id": "menu_0571",
     "name": "배깍두기",
     "dishType": "side",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20210128/20210128052841_1611822521455.JPG",
     "categories": [
       "고지혈증",
       "통풍"
@@ -74038,6 +74609,7 @@ window.MENU_DATA = [
     "id": "menu_0572",
     "name": "레몬연어 파피요트",
     "dishType": "main",
+    "imageUrl": "https://www.foodsafetykorea.go.kr/common/ecmFileView.do?ecm_file_no=1NxK4VJe-y6",
     "categories": [
       "유아식",
       "저염식",
@@ -74192,6 +74764,7 @@ window.MENU_DATA = [
     "id": "menu_0573",
     "name": "부추 배무침",
     "dishType": "side",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20241120/20241120014719_1732078039480.jpg",
     "categories": [
       "당뇨"
     ],
@@ -74305,6 +74878,7 @@ window.MENU_DATA = [
     "id": "menu_0574",
     "name": "아보카도 두부 샐러드",
     "dishType": "side",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20141117/20141117053530_1416213330214.jpg",
     "categories": [
       "저염식",
       "고혈압",
@@ -74389,6 +74963,7 @@ window.MENU_DATA = [
     "id": "menu_0575",
     "name": "감자를 곁들인 야채스튜",
     "dishType": "side",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20141117/20141117053542_1416213342038.jpg",
     "categories": [
       "저염식",
       "고혈압"
@@ -74542,6 +75117,7 @@ window.MENU_DATA = [
     "id": "menu_0576",
     "name": "김치 고구마밥",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20141117/20141117053546_1416213346049.jpg",
     "categories": [],
     "allergens": [
       "대두"
@@ -74632,6 +75208,7 @@ window.MENU_DATA = [
     "id": "menu_0577",
     "name": "돈불고기 파인애플볶음",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20190409/20190409033238_1554791558286.jpg",
     "categories": [
       "유아식",
       "저염식",
@@ -74756,6 +75333,7 @@ window.MENU_DATA = [
     "id": "menu_0578",
     "name": "비름나물 된장무침",
     "dishType": "side",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20230309/20230309032707_1678343227600.jpg",
     "categories": [
       "저염식",
       "고혈압",
@@ -74885,6 +75463,7 @@ window.MENU_DATA = [
     "id": "menu_0579",
     "name": "소고기 들깨 알토란탕",
     "dishType": "soup",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20190409/20190409052036_1554798036671.jpg",
     "categories": [
       "당뇨"
     ],
@@ -75015,6 +75594,7 @@ window.MENU_DATA = [
     "id": "menu_0580",
     "name": "과일삼겹살조림&파채무침",
     "dishType": "side",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20200313/20200313111944_1584065984268.JPG",
     "categories": [
       "저염식"
     ],
@@ -75163,6 +75743,7 @@ window.MENU_DATA = [
     "id": "menu_0581",
     "name": "곤약백김치말이",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20210128/20210128053430_1611822870472.JPG",
     "categories": [
       "고지혈증",
       "당뇨"
@@ -75249,6 +75830,7 @@ window.MENU_DATA = [
     "id": "menu_0582",
     "name": "꽈리고추 닭강정",
     "dishType": "main",
+    "imageUrl": "https://www.foodsafetykorea.go.kr/common/ecmFileView.do?ecm_file_no=1NxSkgr90G3",
     "categories": [],
     "allergens": [
       "난류",
@@ -75404,6 +75986,7 @@ window.MENU_DATA = [
     "id": "menu_0583",
     "name": "참치두부 주먹밥",
     "dishType": "main",
+    "imageUrl": "https://www.foodsafetykorea.go.kr/common/ecmFileView.do?ecm_file_no=1NxSkgr9Bb3",
     "categories": [
       "유아식",
       "저염식",
@@ -75508,6 +76091,7 @@ window.MENU_DATA = [
     "id": "menu_0584",
     "name": "열무톳김치",
     "dishType": "side",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20241120/20241120014853_1732078133291.jpg",
     "categories": [
       "당뇨"
     ],
@@ -75606,6 +76190,7 @@ window.MENU_DATA = [
     "id": "menu_0585",
     "name": "대구 크림스튜",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20141117/20141117053550_1416213350093.jpg",
     "categories": [
       "저염식",
       "고혈압",
@@ -75746,6 +76331,7 @@ window.MENU_DATA = [
     "id": "menu_0586",
     "name": "돼지고기 토마토 두부볶음",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20141117/20141117053552_1416213352435.jpg",
     "categories": [
       "유아식",
       "저염식",
@@ -75869,6 +76455,7 @@ window.MENU_DATA = [
     "id": "menu_0587",
     "name": "멜론스프",
     "dishType": "soup",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20141117/20141117053554_1416213354184.jpg",
     "categories": [
       "유아식",
       "저염식",
@@ -75944,6 +76531,7 @@ window.MENU_DATA = [
     "id": "menu_0588",
     "name": "밥스틱",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20141117/20141117053557_1416213357993.jpg",
     "categories": [
       "당뇨",
       "통풍"
@@ -76072,6 +76660,7 @@ window.MENU_DATA = [
     "id": "menu_0589",
     "name": "버섯 리조또",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20141117/20141117053339_1416213219624.jpg",
     "categories": [],
     "allergens": [
       "우유",
@@ -76192,6 +76781,7 @@ window.MENU_DATA = [
     "id": "menu_0590",
     "name": "버섯 참치 무른밥",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20141117/20141117053600_1416213360850.jpg",
     "categories": [
       "유아식",
       "저염식",
@@ -76300,6 +76890,7 @@ window.MENU_DATA = [
     "id": "menu_0591",
     "name": "송이 미역국",
     "dishType": "soup",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20141117/20141117053603_1416213363580.jpg",
     "categories": [
       "유아식",
       "저염식",
@@ -76397,6 +76988,7 @@ window.MENU_DATA = [
     "id": "menu_0592",
     "name": "시금치 배 미음",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20141117/20141117053604_1416213364610.jpg",
     "categories": [
       "유아식",
       "저염식",
@@ -76481,6 +77073,7 @@ window.MENU_DATA = [
     "id": "menu_0593",
     "name": "어린이 스시",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20141117/20141117053608_1416213368763.jpg",
     "categories": [
       "유아식"
     ],
@@ -76549,6 +77142,7 @@ window.MENU_DATA = [
     "id": "menu_0594",
     "name": "고구마 김치",
     "dishType": "side",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20190409/20190409040210_1554793330746.jpg",
     "categories": [
       "고지혈증",
       "통풍"
@@ -76646,6 +77240,7 @@ window.MENU_DATA = [
     "id": "menu_0595",
     "name": "단감피클",
     "dishType": "side",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20210128/20210128054120_1611823280251.JPG",
     "categories": [
       "유아식",
       "저염식",
@@ -76720,6 +77315,7 @@ window.MENU_DATA = [
     "id": "menu_0596",
     "name": "골뱅이무침과 삼겹살수육",
     "dishType": "side",
+    "imageUrl": "https://www.foodsafetykorea.go.kr/common/ecmFileView.do?ecm_file_no=1NxSkgr947W",
     "categories": [],
     "allergens": [
       "대두",
@@ -76838,6 +77434,7 @@ window.MENU_DATA = [
     "id": "menu_0597",
     "name": "완두콩 스프",
     "dishType": "soup",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20141117/20141117053611_1416213371666.jpg",
     "categories": [
       "당뇨"
     ],
@@ -76940,6 +77537,7 @@ window.MENU_DATA = [
     "id": "menu_0598",
     "name": "유부 만두찜",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20141117/20141117053613_1416213373259.jpg",
     "categories": [
       "유아식",
       "저염식",
@@ -77019,6 +77617,7 @@ window.MENU_DATA = [
     "id": "menu_0599",
     "name": "펜네 파스타 샐러드",
     "dishType": "side",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20141117/20141117053614_1416213374492.jpg",
     "categories": [
       "유아식",
       "통풍"
@@ -77095,6 +77694,7 @@ window.MENU_DATA = [
     "id": "menu_0600",
     "name": "해산물 옥수수 오븐구이",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20141117/20141117053615_1416213375835.jpg",
     "categories": [],
     "allergens": [
       "난류",
@@ -77255,6 +77855,7 @@ window.MENU_DATA = [
     "id": "menu_0601",
     "name": "향향 볶음밥",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20141117/20141117053616_1416213376974.jpg",
     "categories": [
       "유아식",
       "저염식",
@@ -77363,6 +77964,7 @@ window.MENU_DATA = [
     "id": "menu_0602",
     "name": "흑임자 두부국",
     "dishType": "soup",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20141117/20141117053618_1416213378582.jpg",
     "categories": [
       "유아식",
       "저염식",
@@ -77449,6 +78051,7 @@ window.MENU_DATA = [
     "id": "menu_0603",
     "name": "과일 요구르트 샐러드",
     "dishType": "side",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20141117/20141117053621_1416213381018.jpg",
     "categories": [
       "유아식",
       "저염식",
@@ -77545,6 +78148,7 @@ window.MENU_DATA = [
     "id": "menu_0604",
     "name": "단호박 스프",
     "dishType": "soup",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20141117/20141117053621_1416213381846.jpg",
     "categories": [
       "저염식",
       "고혈압"
@@ -77681,6 +78285,7 @@ window.MENU_DATA = [
     "id": "menu_0605",
     "name": "새우 완자탕",
     "dishType": "soup",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20141117/20141117053623_1416213383797.jpg",
     "categories": [
       "저염식",
       "고혈압"
@@ -77813,6 +78418,7 @@ window.MENU_DATA = [
     "id": "menu_0606",
     "name": "알파벳 스프",
     "dishType": "soup",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20141117/20141117053626_1416213386512.jpg",
     "categories": [
       "저염식",
       "고혈압",
@@ -77929,6 +78535,7 @@ window.MENU_DATA = [
     "id": "menu_0607",
     "name": "야채 과일 돌구이",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20141117/20141117053627_1416213387667.jpg",
     "categories": [
       "유아식",
       "저염식",
@@ -78001,6 +78608,7 @@ window.MENU_DATA = [
     "id": "menu_0608",
     "name": "야채볶음",
     "dishType": "side",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20141117/20141117053629_1416213389072.jpg",
     "categories": [
       "유아식",
       "저염식",
@@ -78115,6 +78723,7 @@ window.MENU_DATA = [
     "id": "menu_0609",
     "name": "영양 달걀찜",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20141117/20141117053631_1416213391320.jpg",
     "categories": [
       "유아식",
       "저염식",
@@ -78243,6 +78852,7 @@ window.MENU_DATA = [
     "id": "menu_0610",
     "name": "유부 달걀찜",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20141117/20141117053632_1416213392616.jpg",
     "categories": [
       "유아식",
       "저염식",
@@ -78339,6 +78949,7 @@ window.MENU_DATA = [
     "id": "menu_0611",
     "name": "찰 어묵찜",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20141117/20141117053634_1416213394771.jpg",
     "categories": [
       "저염식",
       "고혈압",
@@ -78442,6 +79053,7 @@ window.MENU_DATA = [
     "id": "menu_0612",
     "name": "유부 우엉 잡채",
     "dishType": "side",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20190409/20190409035031_1554792631708.jpg",
     "categories": [
       "유아식",
       "저염식",
@@ -78557,6 +79169,7 @@ window.MENU_DATA = [
     "id": "menu_0613",
     "name": "치즈두부샐러드",
     "dishType": "side",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20190409/20190409050415_1554797055547.jpg",
     "categories": [
       "유아식",
       "당뇨"
@@ -78668,6 +79281,7 @@ window.MENU_DATA = [
     "id": "menu_0614",
     "name": "된장숙성저수분수육",
     "dishType": "side",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20200313/20200313105128_1584064288662.JPG",
     "categories": [
       "저염식",
       "고혈압",
@@ -78772,6 +79386,7 @@ window.MENU_DATA = [
     "id": "menu_0615",
     "name": "스마일오이피클",
     "dishType": "side",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20210128/20210128054408_1611823448596.JPG",
     "categories": [
       "유아식",
       "저염식",
@@ -78880,6 +79495,7 @@ window.MENU_DATA = [
     "id": "menu_0616",
     "name": "참나물 소보로덮밥",
     "dishType": "side",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20210308/20210308053017_1615192217729.JPG",
     "categories": [
       "저염식"
     ],
@@ -79003,6 +79619,7 @@ window.MENU_DATA = [
     "id": "menu_0617",
     "name": "버섯초계탕",
     "dishType": "soup",
+    "imageUrl": "https://www.foodsafetykorea.go.kr/common/ecmFileView.do?ecm_file_no=1NxSkgr956L",
     "categories": [
       "유아식",
       "저염식",
@@ -79143,6 +79760,7 @@ window.MENU_DATA = [
     "id": "menu_0618",
     "name": "사과채소타코",
     "dishType": "main",
+    "imageUrl": "https://www.foodsafetykorea.go.kr/common/ecmFileView.do?ecm_file_no=1NxSkgr9agT",
     "categories": [],
     "allergens": [
       "우유",
@@ -79318,6 +79936,7 @@ window.MENU_DATA = [
     "id": "menu_0619",
     "name": "케첩 완자",
     "dishType": "side",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20141117/20141117053636_1416213396022.jpg",
     "categories": [
       "저염식",
       "당뇨"
@@ -79410,6 +80029,7 @@ window.MENU_DATA = [
     "id": "menu_0620",
     "name": "단호박 새우찜",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20141117/20141117053650_1416213410481.jpg",
     "categories": [
       "저염식",
       "고혈압",
@@ -79551,6 +80171,7 @@ window.MENU_DATA = [
     "id": "menu_0621",
     "name": "두부 샌드위치",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20141117/20141117053651_1416213411605.jpg",
     "categories": [
       "유아식",
       "저염식",
@@ -79664,6 +80285,7 @@ window.MENU_DATA = [
     "id": "menu_0622",
     "name": "라이스페이퍼 새우롤",
     "dishType": "side",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20141117/20141117053652_1416213412573.jpg",
     "categories": [
       "저염식",
       "고혈압"
@@ -79772,6 +80394,7 @@ window.MENU_DATA = [
     "id": "menu_0623",
     "name": "닭곰탕",
     "dishType": "soup",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20230306/20230306031734_1678083454830.jpg",
     "categories": [
       "저염식",
       "고혈압",
@@ -79909,6 +80532,7 @@ window.MENU_DATA = [
     "id": "menu_0624",
     "name": "오이파프리카새콤무침",
     "dishType": "side",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20210128/20210128054739_1611823659009.JPG",
     "categories": [
       "유아식",
       "저염식",
@@ -79981,6 +80605,7 @@ window.MENU_DATA = [
     "id": "menu_0625",
     "name": "양상추샐러드 & 과일드레싱",
     "dishType": "side",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20230309/20230309093642_1678322202615.jpg",
     "categories": [
       "유아식",
       "저염식",
@@ -80077,6 +80702,7 @@ window.MENU_DATA = [
     "id": "menu_0626",
     "name": "시금치들깨무침",
     "dishType": "side",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20210129/20210129102203_1611883323587.JPG",
     "categories": [
       "유아식",
       "저염식",
@@ -80176,6 +80802,7 @@ window.MENU_DATA = [
     "id": "menu_0627",
     "name": "채소롤초밥",
     "dishType": "main",
+    "imageUrl": "https://www.foodsafetykorea.go.kr/common/ecmFileView.do?ecm_file_no=1NxSkgr97ib",
     "categories": [
       "유아식",
       "저염식",
@@ -80276,6 +80903,7 @@ window.MENU_DATA = [
     "id": "menu_0628",
     "name": "배추 달걀볶음",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20141117/20141117053658_1416213418057.jpg",
     "categories": [
       "유아식",
       "저염식",
@@ -80403,6 +81031,7 @@ window.MENU_DATA = [
     "id": "menu_0629",
     "name": "사과와 양파를 곁들인 돼지등심 요리",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20141117/20141117053658_1416213418883.jpg",
     "categories": [
       "저염식",
       "고혈압",
@@ -80506,6 +81135,7 @@ window.MENU_DATA = [
     "id": "menu_0630",
     "name": "새우 속을 채운 리치와 감자튀김",
     "dishType": "side",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20141117/20141117053700_1416213420967.jpg",
     "categories": [
       "저염식"
     ],
@@ -80629,6 +81259,7 @@ window.MENU_DATA = [
     "id": "menu_0631",
     "name": "생선살 완자 찹쌀 찜",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20141117/20141117053702_1416213422390.jpg",
     "categories": [
       "유아식",
       "저염식",
@@ -80716,6 +81347,7 @@ window.MENU_DATA = [
     "id": "menu_0632",
     "name": "서양식 씨리얼(뮤즐리)",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20141117/20141117053704_1416213424592.jpg",
     "categories": [
       "유아식",
       "저염식",
@@ -80833,6 +81465,7 @@ window.MENU_DATA = [
     "id": "menu_0633",
     "name": "수퍼 브리또",
     "dishType": "side",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20141117/20141117053705_1416213425545.jpg",
     "categories": [
       "유아식"
     ],
@@ -80935,6 +81568,7 @@ window.MENU_DATA = [
     "id": "menu_0634",
     "name": "알록달록 시금치 당근 수제비",
     "dishType": "side",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20141117/20141117053708_1416213428059.jpg",
     "categories": [
       "저염식",
       "고혈압"
@@ -81061,6 +81695,7 @@ window.MENU_DATA = [
     "id": "menu_0635",
     "name": "인도식만두구이(사모사)",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20141117/20141117053710_1416213430154.jpg",
     "categories": [
       "유아식",
       "저염식",
@@ -81201,6 +81836,7 @@ window.MENU_DATA = [
     "id": "menu_0636",
     "name": "중국식 바비큐 폭립",
     "dishType": "side",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20141117/20141117053712_1416213432496.jpg",
     "categories": [
       "저염식"
     ],
@@ -81338,6 +81974,7 @@ window.MENU_DATA = [
     "id": "menu_0637",
     "name": "마늘칩 감자샐러드",
     "dishType": "side",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20190409/20190409050912_1554797352393.jpg",
     "categories": [
       "유아식",
       "저염식",
@@ -81439,6 +82076,7 @@ window.MENU_DATA = [
     "id": "menu_0638",
     "name": "시래기닭조림",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20230307/20230307043741_1678174661955.jpg",
     "categories": [
       "저염식",
       "고혈압"
@@ -81568,6 +82206,7 @@ window.MENU_DATA = [
     "id": "menu_0639",
     "name": "오징어튀김&딸기쨈",
     "dishType": "side",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20200313/20200313052539_1584087939722.JPG",
     "categories": [
       "저염식"
     ],
@@ -81656,6 +82295,7 @@ window.MENU_DATA = [
     "id": "menu_0640",
     "name": "감귤콩샐러드",
     "dishType": "side",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20210128/20210128055127_1611823887016.JPG",
     "categories": [
       "유아식",
       "저염식",
@@ -81759,6 +82399,7 @@ window.MENU_DATA = [
     "id": "menu_0641",
     "name": "바질향이 향긋한 고구마 찰 바케트",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20210129/20210129042553_1611905153777.jpg",
     "categories": [
       "유아식"
     ],
@@ -81933,6 +82574,7 @@ window.MENU_DATA = [
     "id": "menu_0642",
     "name": "두유 크림 현미리소토",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20210308/20210308054647_1615193207937.JPG",
     "categories": [],
     "allergens": [
       "난류",
@@ -82062,6 +82704,7 @@ window.MENU_DATA = [
     "id": "menu_0643",
     "name": "아보카도 수란샐러드",
     "dishType": "side",
+    "imageUrl": "https://www.foodsafetykorea.go.kr/common/ecmFileView.do?ecm_file_no=1NxSkgr9BNY",
     "categories": [
       "유아식",
       "저염식",
@@ -82207,6 +82850,7 @@ window.MENU_DATA = [
     "id": "menu_0644",
     "name": "참깨 오렌지 쇠고기",
     "dishType": "side",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20141117/20141117053713_1416213433793.jpg",
     "categories": [
       "유아식",
       "저염식",
@@ -82332,6 +82976,7 @@ window.MENU_DATA = [
     "id": "menu_0645",
     "name": "나스와 샐러드",
     "dishType": "side",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20141117/20141117053721_1416213441420.jpg",
     "categories": [
       "저염식",
       "고혈압"
@@ -82414,6 +83059,7 @@ window.MENU_DATA = [
     "id": "menu_0646",
     "name": "다시마전",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20141117/20141117053722_1416213442466.jpg",
     "categories": [
       "고지혈증"
     ],
@@ -82501,6 +83147,7 @@ window.MENU_DATA = [
     "id": "menu_0647",
     "name": "모듬옥수수",
     "dishType": "side",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20141117/20141117053723_1416213443714.jpg",
     "categories": [
       "유아식",
       "저염식",
@@ -82604,6 +83251,7 @@ window.MENU_DATA = [
     "id": "menu_0648",
     "name": "버섯 들깨탕",
     "dishType": "soup",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20141117/20141117053724_1416213444900.jpg",
     "categories": [
       "유아식",
       "저염식",
@@ -82719,6 +83367,7 @@ window.MENU_DATA = [
     "id": "menu_0649",
     "name": "산마드래싱과 실곤약 샐러드",
     "dishType": "side",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20141117/20141117053726_1416213446198.jpg",
     "categories": [
       "유아식",
       "저염식",
@@ -82811,6 +83460,7 @@ window.MENU_DATA = [
     "id": "menu_0650",
     "name": "산호두부",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20141117/20141117053727_1416213447278.jpg",
     "categories": [
       "유아식",
       "저염식",
@@ -82925,6 +83575,7 @@ window.MENU_DATA = [
     "id": "menu_0651",
     "name": "시금치 돼지고기 볶음",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20141117/20141117053729_1416213449527.jpg",
     "categories": [
       "유아식",
       "저염식",
@@ -83039,6 +83690,7 @@ window.MENU_DATA = [
     "id": "menu_0652",
     "name": "발사믹과 로즈마리로 향을 낸 오븐구이 야채",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20141117/20141117053730_1416213450573.jpg",
     "categories": [
       "저염식",
       "고혈압",
@@ -83145,6 +83797,7 @@ window.MENU_DATA = [
     "id": "menu_0653",
     "name": "종이에 싸서 구운 도미(파필로테)",
     "dishType": "side",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20141117/20141117053731_1416213451353.jpg",
     "categories": [
       "당뇨"
     ],
@@ -83231,6 +83884,7 @@ window.MENU_DATA = [
     "id": "menu_0654",
     "name": "무염 겉절이",
     "dishType": "side",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20190409/20190409042948_1554794988376.jpg",
     "categories": [
       "저염식",
       "고혈압",
@@ -83345,6 +83999,7 @@ window.MENU_DATA = [
     "id": "menu_0655",
     "name": "닭가슴살호두크로켓",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20200313/20200313023242_1584077562984.JPG",
     "categories": [
       "저염식"
     ],
@@ -83536,6 +84191,7 @@ window.MENU_DATA = [
     "id": "menu_0656",
     "name": "누룽지상추샐러드&유자드레싱",
     "dishType": "side",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20210128/20210128055721_1611824241634.JPG",
     "categories": [
       "저염식",
       "고혈압",
@@ -83642,6 +84298,7 @@ window.MENU_DATA = [
     "id": "menu_0657",
     "name": "닭가슴살 채소쌈",
     "dishType": "main",
+    "imageUrl": "https://www.foodsafetykorea.go.kr/common/ecmFileView.do?ecm_file_no=1NxSkgr98Wu",
     "categories": [
       "저염식",
       "고혈압",
@@ -83780,6 +84437,7 @@ window.MENU_DATA = [
     "id": "menu_0658",
     "name": "감자 주먹밥",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20141117/20141117053743_1416213463031.jpg",
     "categories": [
       "유아식",
       "저염식",
@@ -83852,6 +84510,7 @@ window.MENU_DATA = [
     "id": "menu_0659",
     "name": "고기완두조림",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20141117/20141117053744_1416213464068.jpg",
     "categories": [
       "유아식",
       "저염식",
@@ -83956,6 +84615,7 @@ window.MENU_DATA = [
     "id": "menu_0660",
     "name": "니고랭",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20141117/20141117053747_1416213467375.jpg",
     "categories": [
       "저염식",
       "고혈압"
@@ -84036,6 +84696,7 @@ window.MENU_DATA = [
     "id": "menu_0661",
     "name": "돼지갈비 볶음",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20141117/20141117053749_1416213469472.jpg",
     "categories": [
       "유아식",
       "저염식"
@@ -84126,6 +84787,7 @@ window.MENU_DATA = [
     "id": "menu_0662",
     "name": "미니 그라탕",
     "dishType": "soup",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20141117/20141117053750_1416213470534.jpg",
     "categories": [
       "유아식",
       "저염식",
@@ -84217,6 +84879,7 @@ window.MENU_DATA = [
     "id": "menu_0663",
     "name": "밀라노 스타일 포크 커틀렛",
     "dishType": "side",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20141117/20141117053751_1416213471597.jpg",
     "categories": [
       "통풍"
     ],
@@ -84348,6 +85011,7 @@ window.MENU_DATA = [
     "id": "menu_0664",
     "name": "삼색 꽃 화전",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20190409/20190409044715_1554796035825.jpg",
     "categories": [
       "유아식",
       "저염식",
@@ -84446,6 +85110,7 @@ window.MENU_DATA = [
     "id": "menu_0665",
     "name": "알록달록연근튀김",
     "dishType": "side",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20200313/20200313045226_1584085946849.JPG",
     "categories": [
       "저염식"
     ],
@@ -84557,6 +85222,7 @@ window.MENU_DATA = [
     "id": "menu_0666",
     "name": "잎채소튀김",
     "dishType": "side",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20200313/20200313054047_1584088847182.JPG",
     "categories": [
       "저염식",
       "통풍"
@@ -84653,6 +85319,7 @@ window.MENU_DATA = [
     "id": "menu_0667",
     "name": "포항초사과샐러드",
     "dishType": "side",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20210129/20210129095326_1611881606107.JPG",
     "categories": [
       "유아식",
       "저염식",
@@ -84755,6 +85422,7 @@ window.MENU_DATA = [
     "id": "menu_0668",
     "name": "생선 파피요트",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20210310/20210310094937_1615337377707.JPG",
     "categories": [
       "고지혈증",
       "당뇨"
@@ -84890,6 +85558,7 @@ window.MENU_DATA = [
     "id": "menu_0669",
     "name": "시금치 후무스",
     "dishType": "main",
+    "imageUrl": "https://www.foodsafetykorea.go.kr/common/ecmFileView.do?ecm_file_no=1NxSkgr98ge",
     "categories": [
       "유아식",
       "저염식",
@@ -85003,6 +85672,7 @@ window.MENU_DATA = [
     "id": "menu_0670",
     "name": "매실장아찌와 과매기구이",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/",
     "categories": [
       "당뇨"
     ],
@@ -85145,6 +85815,7 @@ window.MENU_DATA = [
     "id": "menu_0671",
     "name": "김치밥그라탕",
     "dishType": "soup",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20141118/20141118102011_1416273611901.jpg",
     "categories": [],
     "allergens": [
       "우유",
@@ -85251,6 +85922,7 @@ window.MENU_DATA = [
     "id": "menu_0672",
     "name": "누룽지굴죽",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20141118/20141118102012_1416273612744.jpg",
     "categories": [
       "유아식",
       "저염식",
@@ -85346,6 +86018,7 @@ window.MENU_DATA = [
     "id": "menu_0673",
     "name": "콩비지완자탕",
     "dishType": "soup",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20141118/20141118102014_1416273614929.jpg",
     "categories": [],
     "allergens": [
       "난류",
@@ -85483,6 +86156,7 @@ window.MENU_DATA = [
     "id": "menu_0674",
     "name": "돼지갈비구이와 백김치와인조림",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20141118/20141118102015_1416273615804.jpg",
     "categories": [
       "통풍"
     ],
@@ -85606,6 +86280,7 @@ window.MENU_DATA = [
     "id": "menu_0675",
     "name": "오징어오곡밥순대",
     "dishType": "side",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20141118/20141118102016_1416273616990.jpg",
     "categories": [
       "저염식"
     ],
@@ -85742,6 +86417,7 @@ window.MENU_DATA = [
     "id": "menu_0676",
     "name": "코다리 양념구이",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20141118/20141118102018_1416273618224.jpg",
     "categories": [
       "저염식",
       "고혈압"
@@ -85857,6 +86533,7 @@ window.MENU_DATA = [
     "id": "menu_0677",
     "name": "대구버섯구이",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20141118/20141118102019_1416273619379.jpg",
     "categories": [
       "저염식",
       "고혈압",
@@ -85976,6 +86653,7 @@ window.MENU_DATA = [
     "id": "menu_0678",
     "name": "잔멸치땅콩볶음",
     "dishType": "side",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20141118/20141118102020_1416273620679.jpg",
     "categories": [
       "저염식",
       "고혈압"
@@ -86106,6 +86784,7 @@ window.MENU_DATA = [
     "id": "menu_0679",
     "name": "버섯을 넣은 가지 라자냐",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20141117/20141117053754_1416213474657.jpg",
     "categories": [
       "유아식"
     ],
@@ -86250,6 +86929,7 @@ window.MENU_DATA = [
     "id": "menu_0680",
     "name": "생선찜 채소말이",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20141117/20141117053756_1416213476798.jpg",
     "categories": [
       "유아식"
     ],
@@ -86337,6 +87017,7 @@ window.MENU_DATA = [
     "id": "menu_0681",
     "name": "쇠고기말이 쌈밥",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20141117/20141117053757_1416213477943.jpg",
     "categories": [
       "저염식",
       "고혈압",
@@ -86426,6 +87107,7 @@ window.MENU_DATA = [
     "id": "menu_0682",
     "name": "스테이크 샐러드",
     "dishType": "side",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20141117/20141117053759_1416213479021.jpg",
     "categories": [
       "저염식",
       "고혈압",
@@ -86543,6 +87225,7 @@ window.MENU_DATA = [
     "id": "menu_0683",
     "name": "씨앗죽",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20141117/20141117053801_1416213481209.jpg",
     "categories": [
       "유아식",
       "저염식",
@@ -86642,6 +87325,7 @@ window.MENU_DATA = [
     "id": "menu_0684",
     "name": "참치 쇠고기 양상추 쌈",
     "dishType": "side",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20141117/20141117053804_1416213484318.jpg",
     "categories": [
       "저염식",
       "고혈압"
@@ -86758,6 +87442,7 @@ window.MENU_DATA = [
     "id": "menu_0685",
     "name": "커리향이 들어간 치킨샐러드 샌드위치",
     "dishType": "side",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20141117/20141117053806_1416213486379.jpg",
     "categories": [
       "저염식",
       "당뇨"
@@ -86881,6 +87566,7 @@ window.MENU_DATA = [
     "id": "menu_0686",
     "name": "토마토 야채 오븐구이",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20141117/20141117053809_1416213489835.jpg",
     "categories": [],
     "allergens": [
       "우유",
@@ -87017,6 +87703,7 @@ window.MENU_DATA = [
     "id": "menu_0687",
     "name": "시금치비트무침",
     "dishType": "side",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20141118/20141118102021_1416273621709.jpg",
     "categories": [
       "유아식",
       "저염식",
@@ -87108,6 +87795,7 @@ window.MENU_DATA = [
     "id": "menu_0688",
     "name": "해초탕수",
     "dishType": "side",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20141118/20141118102023_1416273623333.jpg",
     "categories": [
       "저염식",
       "통풍"
@@ -87232,6 +87920,7 @@ window.MENU_DATA = [
     "id": "menu_0689",
     "name": "죽순콩나물밥",
     "dishType": "side",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20141118/20141118102026_1416273626970.jpg",
     "categories": [
       "저염식",
       "고혈압"
@@ -87366,6 +88055,7 @@ window.MENU_DATA = [
     "id": "menu_0690",
     "name": "멍게비빔밥",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20141118/20141118102027_1416273627985.jpg",
     "categories": [
       "저염식",
       "고혈압"
@@ -87487,6 +88177,7 @@ window.MENU_DATA = [
     "id": "menu_0691",
     "name": "키조개샤브샤브",
     "dishType": "soup",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20141118/20141118102029_1416273629141.jpg",
     "categories": [
       "저염식",
       "고혈압"
@@ -87603,6 +88294,7 @@ window.MENU_DATA = [
     "id": "menu_0692",
     "name": "가자미쑥국",
     "dishType": "soup",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20141118/20141118102030_1416273630141.jpg",
     "categories": [
       "저염식",
       "고지혈증",
@@ -87698,6 +88390,7 @@ window.MENU_DATA = [
     "id": "menu_0693",
     "name": "달래바싹불고기",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20141118/20141118102031_1416273631031.jpg",
     "categories": [
       "저염식",
       "고혈압"
@@ -87793,6 +88486,7 @@ window.MENU_DATA = [
     "id": "menu_0694",
     "name": "오리고기곰피쌈",
     "dishType": "side",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20141118/20141118102033_1416273633876.jpg",
     "categories": [
       "저염식",
       "고혈압",
@@ -87893,6 +88587,7 @@ window.MENU_DATA = [
     "id": "menu_0695",
     "name": "바지락수제비볶음",
     "dishType": "side",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20141118/20141118102034_1416273634751.jpg",
     "categories": [
       "저염식",
       "고혈압"
@@ -88037,6 +88732,7 @@ window.MENU_DATA = [
     "id": "menu_0696",
     "name": "민들레무침",
     "dishType": "side",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20141118/20141118102036_1416273636697.jpg",
     "categories": [
       "저염식",
       "고혈압",
@@ -88130,6 +88826,7 @@ window.MENU_DATA = [
     "id": "menu_0697",
     "name": "취나물들깨무침",
     "dishType": "side",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20141118/20141118102037_1416273637730.jpg",
     "categories": [
       "유아식",
       "저염식",
@@ -88225,6 +88922,7 @@ window.MENU_DATA = [
     "id": "menu_0698",
     "name": "토마토소박이",
     "dishType": "side",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20141118/20141118102038_1416273638917.jpg",
     "categories": [
       "고지혈증",
       "통풍"
@@ -88319,6 +89017,7 @@ window.MENU_DATA = [
     "id": "menu_0699",
     "name": "풋마늘오징어김치",
     "dishType": "side",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20141118/20141118102039_1416273639916.jpg",
     "categories": [
       "고지혈증"
     ],
@@ -88441,6 +89140,7 @@ window.MENU_DATA = [
     "id": "menu_0700",
     "name": "가지볶음",
     "dishType": "side",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20141117/20141117053359_1416213239319.jpg",
     "categories": [
       "저염식",
       "고혈압",
@@ -88530,6 +89230,7 @@ window.MENU_DATA = [
     "id": "menu_0701",
     "name": "고등어 강정",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20141117/20141117053815_1416213495241.jpg",
     "categories": [
       "저염식"
     ],
@@ -88639,6 +89340,7 @@ window.MENU_DATA = [
     "id": "menu_0702",
     "name": "꽃게볶음",
     "dishType": "side",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20141117/20141117053816_1416213496599.jpg",
     "categories": [
       "저염식"
     ],
@@ -88712,6 +89414,7 @@ window.MENU_DATA = [
     "id": "menu_0703",
     "name": "브로콜리 쇠고기 볶음",
     "dishType": "side",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20141117/20141117053818_1416213498790.jpg",
     "categories": [
       "유아식",
       "저염식",
@@ -88830,6 +89533,7 @@ window.MENU_DATA = [
     "id": "menu_0704",
     "name": "새우살을 채운 두부 스프(미네스트로네)",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20141117/20141117053819_1416213499570.jpg",
     "categories": [
       "저염식",
       "고혈압",
@@ -88904,6 +89608,7 @@ window.MENU_DATA = [
     "id": "menu_0705",
     "name": "시저 샐러드",
     "dishType": "side",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20141117/20141117053821_1416213501772.jpg",
     "categories": [
       "통풍"
     ],
@@ -88985,6 +89690,7 @@ window.MENU_DATA = [
     "id": "menu_0706",
     "name": "연두부 무순 냉국",
     "dishType": "soup",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20141117/20141117053823_1416213503163.jpg",
     "categories": [
       "저염식",
       "고혈압"
@@ -89066,6 +89772,7 @@ window.MENU_DATA = [
     "id": "menu_0707",
     "name": "태국식 불고기 샐러드",
     "dishType": "side",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20141117/20141117053826_1416213506192.jpg",
     "categories": [
       "저염식",
       "고혈압",
@@ -89175,6 +89882,7 @@ window.MENU_DATA = [
     "id": "menu_0708",
     "name": "팽이버섯 야채볶음",
     "dishType": "side",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20141117/20141117053827_1416213507603.jpg",
     "categories": [
       "유아식",
       "저염식",
@@ -89264,6 +89972,7 @@ window.MENU_DATA = [
     "id": "menu_0709",
     "name": "구운 주먹밥",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20160503/20160503104705_1462240025010.jpg",
     "categories": [
       "유아식",
       "저염식",
@@ -89367,6 +90076,7 @@ window.MENU_DATA = [
     "id": "menu_0710",
     "name": "롤 삼계탕",
     "dishType": "soup",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20160708/20160708060607_1467968767734.jpg",
     "categories": [
       "저염식",
       "고혈압",
@@ -89490,6 +90200,7 @@ window.MENU_DATA = [
     "id": "menu_0711",
     "name": "효종갱(曉鍾羹)",
     "dishType": "soup",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20160913/20160913012533_1473740733647.jpg",
     "categories": [
       "유아식",
       "저염식",
@@ -89578,6 +90289,7 @@ window.MENU_DATA = [
     "id": "menu_0712",
     "name": "갯벌의 여왕 모시조개의 달콤한 유혹",
     "dishType": "side",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20161205/20161205092004_1480940404421.jpg",
     "categories": [
       "당뇨"
     ],
@@ -89693,6 +90405,7 @@ window.MENU_DATA = [
     "id": "menu_0713",
     "name": "고구마 타락죽",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20141117/20141117053334_1416213214596.jpg",
     "categories": [
       "유아식",
       "저염식",
@@ -89795,6 +90508,7 @@ window.MENU_DATA = [
     "id": "menu_0714",
     "name": "두부 채소 볶음밥",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20141117/20141117053336_1416213216938.jpg",
     "categories": [
       "저염식",
       "고혈압"
@@ -89885,6 +90599,7 @@ window.MENU_DATA = [
     "id": "menu_0715",
     "name": "청국장지짐 케일쌈밥",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_01059_1.png",
     "categories": [
       "유아식",
       "저염식",
@@ -89988,6 +90703,7 @@ window.MENU_DATA = [
     "id": "menu_0716",
     "name": "마늘 불고기 덮밥",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_01060_1.png",
     "categories": [
       "유아식",
       "저염식",
@@ -90105,6 +90821,7 @@ window.MENU_DATA = [
     "id": "menu_0717",
     "name": "잡곡강정밥",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_01061_1.png",
     "categories": [
       "유아식",
       "저염식",
@@ -90214,6 +90931,7 @@ window.MENU_DATA = [
     "id": "menu_0718",
     "name": "함박스테이크 볼 밥",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_01062_1.png",
     "categories": [
       "저염식",
       "고혈압"
@@ -90366,6 +91084,7 @@ window.MENU_DATA = [
     "id": "menu_0719",
     "name": "곤드레 밥버거",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_01063_1.png",
     "categories": [
       "유아식",
       "저염식",
@@ -90567,6 +91286,7 @@ window.MENU_DATA = [
     "id": "menu_0720",
     "name": "대추닭살리조또",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_01064_1.png",
     "categories": [
       "유아식"
     ],
@@ -90696,6 +91416,7 @@ window.MENU_DATA = [
     "id": "menu_0721",
     "name": "먹골배 카레주먹밥",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_01065_1.png",
     "categories": [
       "유아식"
     ],
@@ -90792,6 +91513,7 @@ window.MENU_DATA = [
     "id": "menu_0722",
     "name": "신호등 통통이(어린이 곤약삼색주먹밥)",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_01066_1.png",
     "categories": [
       "유아식",
       "저염식",
@@ -90935,6 +91657,7 @@ window.MENU_DATA = [
     "id": "menu_0723",
     "name": "양배추롤&참치두부쌈장",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_01067_1.png",
     "categories": [
       "저염식",
       "고혈압",
@@ -91074,6 +91797,7 @@ window.MENU_DATA = [
     "id": "menu_0724",
     "name": "쌈밥",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20141117/20141117053342_1416213222185.jpg",
     "categories": [
       "저염식"
     ],
@@ -91171,6 +91895,7 @@ window.MENU_DATA = [
     "id": "menu_0725",
     "name": "영양밥",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20141117/20141117053343_1416213223105.jpg",
     "categories": [
       "저염식",
       "고혈압"
@@ -91265,6 +91990,7 @@ window.MENU_DATA = [
     "id": "menu_0726",
     "name": "팥죽",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20141117/20141117053344_1416213224293.jpg",
     "categories": [
       "유아식",
       "저염식",
@@ -91346,6 +92072,7 @@ window.MENU_DATA = [
     "id": "menu_0727",
     "name": "호박만두",
     "dishType": "side",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20141117/20141117053345_1416213225823.jpg",
     "categories": [
       "유아식",
       "저염식",
@@ -91418,6 +92145,7 @@ window.MENU_DATA = [
     "id": "menu_0728",
     "name": "감자 팬케익",
     "dishType": "side",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20141117/20141117053346_1416213226963.jpg",
     "categories": [
       "유아식",
       "저염식",
@@ -91496,6 +92224,7 @@ window.MENU_DATA = [
     "id": "menu_0729",
     "name": "단호박 두부 포타주",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20141117/20141117053347_1416213227837.jpg",
     "categories": [
       "저염식",
       "고혈압",
@@ -91587,6 +92316,7 @@ window.MENU_DATA = [
     "id": "menu_0730",
     "name": "쇠고기와 검은콩 요리",
     "dishType": "side",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20141117/20141117053349_1416213229507.jpg",
     "categories": [
       "유아식"
     ],
@@ -91740,6 +92470,7 @@ window.MENU_DATA = [
     "id": "menu_0731",
     "name": "채소 커리를 곁들인 팬케익",
     "dishType": "side",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20141117/20141117053350_1416213230319.jpg",
     "categories": [
       "유아식",
       "저염식",
@@ -91794,6 +92525,7 @@ window.MENU_DATA = [
     "id": "menu_0732",
     "name": "양송이버섯 달걀 크레페",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20141117/20141117053351_1416213231334.jpg",
     "categories": [
       "유아식",
       "통풍"
@@ -91942,6 +92674,7 @@ window.MENU_DATA = [
     "id": "menu_0733",
     "name": "순창 고추장 두부강정",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_01070_1.png",
     "categories": [
       "저염식"
     ],
@@ -92102,6 +92835,7 @@ window.MENU_DATA = [
     "id": "menu_0734",
     "name": "곤약 백김치 말이",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_01071_1.png",
     "categories": [
       "고지혈증",
       "당뇨"
@@ -92202,6 +92936,7 @@ window.MENU_DATA = [
     "id": "menu_0735",
     "name": "묵은지비프롤",
     "dishType": "side",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_01072_1.png",
     "categories": [
       "유아식",
       "당뇨"
@@ -92340,6 +93075,7 @@ window.MENU_DATA = [
     "id": "menu_0736",
     "name": "바나나를 감싼 일본식 달걀말이",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_01073_1.png",
     "categories": [
       "유아식",
       "저염식",
@@ -92415,6 +93151,7 @@ window.MENU_DATA = [
     "id": "menu_0737",
     "name": "그린커리",
     "dishType": "side",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_01074_1.png",
     "categories": [
       "유아식",
       "저염식",
@@ -92523,6 +93260,7 @@ window.MENU_DATA = [
     "id": "menu_0738",
     "name": "현미 고구마 아란치니",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_01075_1.png",
     "categories": [
       "저염식",
       "통풍"
@@ -92653,6 +93391,7 @@ window.MENU_DATA = [
     "id": "menu_0739",
     "name": "유자 치킨 꿔바로우",
     "dishType": "side",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_01076_1.png",
     "categories": [
       "저염식"
     ],
@@ -92781,6 +93520,7 @@ window.MENU_DATA = [
     "id": "menu_0740",
     "name": "펌킨크로켓",
     "dishType": "side",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_01077_1.png",
     "categories": [
       "통풍"
     ],
@@ -92897,6 +93637,7 @@ window.MENU_DATA = [
     "id": "menu_0741",
     "name": "이태리튀밥",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_01078_1.png",
     "categories": [
       "통풍"
     ],
@@ -93021,6 +93762,7 @@ window.MENU_DATA = [
     "id": "menu_0742",
     "name": "현미 입은 미트볼",
     "dishType": "side",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_01079_1.png",
     "categories": [
       "유아식",
       "저염식",
@@ -93174,6 +93916,7 @@ window.MENU_DATA = [
     "id": "menu_0743",
     "name": "새우채소꼬치구이",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_01081_1.png",
     "categories": [
       "저염식",
       "고혈압",
@@ -93264,6 +94007,7 @@ window.MENU_DATA = [
     "id": "menu_0744",
     "name": "영유아를 위한 고소한 닭꼬치",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_01082_1.png",
     "categories": [
       "유아식",
       "저염식",
@@ -93360,6 +94104,7 @@ window.MENU_DATA = [
     "id": "menu_0745",
     "name": "얌얌 맛있게타",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_01083_1.png",
     "categories": [
       "유아식"
     ],
@@ -93467,6 +94212,7 @@ window.MENU_DATA = [
     "id": "menu_0746",
     "name": "오! 푸룻한 뿌리채소",
     "dishType": "side",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_01084_1.png",
     "categories": [
       "유아식",
       "저염식",
@@ -93593,6 +94339,7 @@ window.MENU_DATA = [
     "id": "menu_0747",
     "name": "채소 팬케익",
     "dishType": "side",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20141117/20141117053352_1416213232021.jpg",
     "categories": [
       "유아식",
       "저염식",
@@ -93728,6 +94475,7 @@ window.MENU_DATA = [
     "id": "menu_0748",
     "name": "모듬탕수",
     "dishType": "side",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20141117/20141117053354_1416213234285.jpg",
     "categories": [
       "저염식"
     ],
@@ -93806,6 +94554,7 @@ window.MENU_DATA = [
     "id": "menu_0749",
     "name": "새싹 비빔밥",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20141117/20141117053356_1416213236259.jpg",
     "categories": [
       "저염식",
       "고혈압",
@@ -93921,6 +94670,7 @@ window.MENU_DATA = [
     "id": "menu_0750",
     "name": "감자냉채",
     "dishType": "side",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20141117/20141117053400_1416213240973.jpg",
     "categories": [
       "저염식",
       "고혈압",
@@ -94034,6 +94784,7 @@ window.MENU_DATA = [
     "id": "menu_0751",
     "name": "고추잡채",
     "dishType": "side",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20141117/20141117053402_1416213242394.jpg",
     "categories": [
       "저염식",
       "고혈압",
@@ -94109,6 +94860,7 @@ window.MENU_DATA = [
     "id": "menu_0752",
     "name": "나박김치",
     "dishType": "side",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20141117/20141117053404_1416213244017.jpg",
     "categories": [
       "고지혈증",
       "당뇨",
@@ -94236,6 +94988,7 @@ window.MENU_DATA = [
     "id": "menu_0753",
     "name": "냉잡채",
     "dishType": "side",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20141117/20141117053405_1416213245344.jpg",
     "categories": [
       "저염식",
       "고혈압"
@@ -94331,6 +95084,7 @@ window.MENU_DATA = [
     "id": "menu_0754",
     "name": "단호박 두부찜",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20141117/20141117053407_1416213247545.jpg",
     "categories": [
       "저염식",
       "고혈압"
@@ -94426,6 +95180,7 @@ window.MENU_DATA = [
     "id": "menu_0755",
     "name": "단호박전",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20141117/20141117053408_1416213248950.jpg",
     "categories": [
       "유아식",
       "저염식",
@@ -94507,6 +95262,7 @@ window.MENU_DATA = [
     "id": "menu_0756",
     "name": "발사믹으로 양념한 채소요리",
     "dishType": "side",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20141117/20141117053412_1416213252650.jpg",
     "categories": [
       "유아식",
       "저염식",
@@ -94596,6 +95352,7 @@ window.MENU_DATA = [
     "id": "menu_0757",
     "name": "상추 겉절이",
     "dishType": "side",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20141117/20141117053417_1416213257888.jpg",
     "categories": [
       "저염식",
       "고혈압",
@@ -94712,6 +95469,7 @@ window.MENU_DATA = [
     "id": "menu_0758",
     "name": "파프리카깍두기(어린이용)",
     "dishType": "side",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_01086_1.png",
     "categories": [
       "유아식",
       "고지혈증"
@@ -94824,6 +95582,7 @@ window.MENU_DATA = [
     "id": "menu_0759",
     "name": "과일 김치",
     "dishType": "side",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_01087_1.png",
     "categories": [
       "고지혈증",
       "당뇨",
@@ -94941,6 +95700,7 @@ window.MENU_DATA = [
     "id": "menu_0760",
     "name": "오이 짱아지 무침",
     "dishType": "side",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_01088_1.png",
     "categories": [
       "저염식",
       "고혈압",
@@ -95034,6 +95794,7 @@ window.MENU_DATA = [
     "id": "menu_0761",
     "name": "비트 배추피클",
     "dishType": "side",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_01089_1.png",
     "categories": [
       "저염식",
       "고혈압",
@@ -95148,6 +95909,7 @@ window.MENU_DATA = [
     "id": "menu_0762",
     "name": "오징어와사비마요무침",
     "dishType": "side",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/cook/10_01090_1.png",
     "categories": [
       "저염식",
       "고혈압",
@@ -95234,6 +95996,7 @@ window.MENU_DATA = [
     "id": "menu_0763",
     "name": "수삼 냉채",
     "dishType": "side",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20141117/20141117053419_1416213259232.jpg",
     "categories": [
       "유아식",
       "저염식",
@@ -95314,6 +96077,7 @@ window.MENU_DATA = [
     "id": "menu_0764",
     "name": "아시아식 채소 두부 볶음",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20141117/20141117053420_1416213260840.jpg",
     "categories": [
       "유아식",
       "저염식",
@@ -95454,6 +96218,7 @@ window.MENU_DATA = [
     "id": "menu_0765",
     "name": "양배추 깻잎 피클",
     "dishType": "side",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20141117/20141117053421_1416213261401.jpg",
     "categories": [
       "저염식",
       "고혈압",
@@ -95519,6 +96284,7 @@ window.MENU_DATA = [
     "id": "menu_0766",
     "name": "얼갈이 무침",
     "dishType": "side",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20141117/20141117053422_1416213262832.jpg",
     "categories": [
       "저염식",
       "고혈압",
@@ -95624,6 +96390,7 @@ window.MENU_DATA = [
     "id": "menu_0767",
     "name": "오이초절임",
     "dishType": "side",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20230313/20230313010525_1678680325416.jpg",
     "categories": [
       "저염식",
       "고혈압",
@@ -95738,6 +96505,7 @@ window.MENU_DATA = [
     "id": "menu_0768",
     "name": "잡채",
     "dishType": "side",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20141117/20141117053427_1416213267031.jpg",
     "categories": [
       "유아식",
       "저염식",
@@ -95813,6 +96581,7 @@ window.MENU_DATA = [
     "id": "menu_0769",
     "name": "참기름 드레싱의 즉석 샐러드",
     "dishType": "side",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20141117/20141117053428_1416213268062.jpg",
     "categories": [
       "저염식",
       "고혈압"
@@ -95922,6 +96691,7 @@ window.MENU_DATA = [
     "id": "menu_0770",
     "name": "호박 프리타타",
     "dishType": "side",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20141117/20141117053429_1416213269545.jpg",
     "categories": [
       "유아식",
       "당뇨",
@@ -96062,6 +96832,7 @@ window.MENU_DATA = [
     "id": "menu_0771",
     "name": "고구마 빠스",
     "dishType": "side",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20141117/20141117053430_1416213270309.jpg",
     "categories": [
       "저염식",
       "통풍"
@@ -96139,6 +96910,7 @@ window.MENU_DATA = [
     "id": "menu_0772",
     "name": "검은콩 스프",
     "dishType": "soup",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20141117/20141117053431_1416213271961.jpg",
     "categories": [
       "유아식",
       "저염식",
@@ -96272,6 +97044,7 @@ window.MENU_DATA = [
     "id": "menu_0773",
     "name": "도토리묵 콩국",
     "dishType": "soup",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20141117/20141117053433_1416213273867.jpg",
     "categories": [
       "저염식",
       "고혈압"
@@ -96351,6 +97124,7 @@ window.MENU_DATA = [
     "id": "menu_0774",
     "name": "두부 달걀전",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20141117/20141117053435_1416213275631.jpg",
     "categories": [
       "저염식",
       "고혈압"
@@ -96428,6 +97202,7 @@ window.MENU_DATA = [
     "id": "menu_0775",
     "name": "두부 튀김 조림",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20141117/20141117053437_1416213277067.jpg",
     "categories": [
       "저염식"
     ],
@@ -96550,6 +97325,7 @@ window.MENU_DATA = [
     "id": "menu_0776",
     "name": "청국장 시래기전",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20141117/20141117053439_1416213279588.jpg",
     "categories": [
       "저염식",
       "고혈압",
@@ -96661,6 +97437,7 @@ window.MENU_DATA = [
     "id": "menu_0777",
     "name": "바지락 미역국",
     "dishType": "soup",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20190405/20190405050145_1554451305215.jpg",
     "categories": [
       "당뇨"
     ],
@@ -96779,6 +97556,7 @@ window.MENU_DATA = [
     "id": "menu_0778",
     "name": "단호박견과류샐러드",
     "dishType": "side",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20230309/20230309102743_1678325263324.jpg",
     "categories": [
       "유아식",
       "저염식",
@@ -96884,6 +97662,7 @@ window.MENU_DATA = [
     "id": "menu_0779",
     "name": "모둠채소 수제피클",
     "dishType": "side",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20230309/20230309112543_1678328743510.jpg",
     "categories": [
       "유아식",
       "저염식",
@@ -96978,6 +97757,7 @@ window.MENU_DATA = [
     "id": "menu_0780",
     "name": "바지락 맑은국",
     "dishType": "soup",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20190408/20190408093833_1554683913153.jpg",
     "categories": [
       "저염식",
       "고혈압",
@@ -97082,6 +97862,7 @@ window.MENU_DATA = [
     "id": "menu_0781",
     "name": "일본식 계란말이",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20190408/20190408094417_1554684257181.jpg",
     "categories": [
       "유아식",
       "저염식",
@@ -97164,6 +97945,7 @@ window.MENU_DATA = [
     "id": "menu_0782",
     "name": "두부해물완자",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20190408/20190408112129_1554690089645.jpg",
     "categories": [
       "저염식",
       "고혈압"
@@ -97298,6 +98080,7 @@ window.MENU_DATA = [
     "id": "menu_0783",
     "name": "톳나물 두부무침",
     "dishType": "side",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20190408/20190408010351_1554696231364.jpg",
     "categories": [
       "유아식",
       "저염식",
@@ -97390,6 +98173,7 @@ window.MENU_DATA = [
     "id": "menu_0784",
     "name": "퀴노아 팥수프",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20190409/20190409045409_1554796449459.jpg",
     "categories": [
       "유아식",
       "저염식",
@@ -97508,6 +98292,7 @@ window.MENU_DATA = [
     "id": "menu_0785",
     "name": "참치 두부 함박스테이크",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20190409/20190409045909_1554796749564.jpg",
     "categories": [
       "저염식",
       "고혈압"
@@ -97627,6 +98412,7 @@ window.MENU_DATA = [
     "id": "menu_0786",
     "name": "김치양배추볶음",
     "dishType": "side",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20190409/20190409051448_1554797688680.jpg",
     "categories": [
       "유아식",
       "당뇨"
@@ -97735,6 +98521,7 @@ window.MENU_DATA = [
     "id": "menu_0787",
     "name": "돈수육, 해물냉채",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20190409/20190409052532_1554798332288.jpg",
     "categories": [
       "저염식"
     ],
@@ -97915,6 +98702,7 @@ window.MENU_DATA = [
     "id": "menu_0788",
     "name": "알록달록화전, 멸치두부전",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20190419/20190419034509_1555656309000.jpg",
     "categories": [
       "유아식",
       "저염식",
@@ -98029,6 +98817,7 @@ window.MENU_DATA = [
     "id": "menu_0789",
     "name": "만가닥버섯볶음",
     "dishType": "side",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20190408/20190408101045_1554685845492.jpg",
     "categories": [
       "저염식",
       "고혈압",
@@ -98130,6 +98919,7 @@ window.MENU_DATA = [
     "id": "menu_0790",
     "name": "양파홍초절임",
     "dishType": "side",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20190408/20190408114233_1554691353312.jpg",
     "categories": [
       "저염식",
       "고혈압"
@@ -98217,6 +99007,7 @@ window.MENU_DATA = [
     "id": "menu_0791",
     "name": "고구마순나물",
     "dishType": "side",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20190409/20190409054717_1554799637484.jpg",
     "categories": [
       "유아식",
       "저염식",
@@ -98330,6 +99121,7 @@ window.MENU_DATA = [
     "id": "menu_0792",
     "name": "저염 겉절이",
     "dishType": "side",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20230306/20230306035652_1678085812321.jpg",
     "categories": [
       "고지혈증",
       "통풍"
@@ -98447,6 +99239,7 @@ window.MENU_DATA = [
     "id": "menu_0793",
     "name": "아욱 된장무침",
     "dishType": "side",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20190410/20190410114017_1554864017124.jpg",
     "categories": [
       "유아식",
       "저염식",
@@ -98541,6 +99334,7 @@ window.MENU_DATA = [
     "id": "menu_0794",
     "name": "검은콩부추전",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20200313/20200313054355_1584089035280.JPG",
     "categories": [
       "저염식",
       "고혈압"
@@ -98672,6 +99466,7 @@ window.MENU_DATA = [
     "id": "menu_0795",
     "name": "고사리파전&단감전",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20200313/20200313054649_1584089209559.JPG",
     "categories": [
       "저염식",
       "고혈압",
@@ -98787,6 +99582,7 @@ window.MENU_DATA = [
     "id": "menu_0796",
     "name": "바지락매생이전",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20200313/20200313055015_1584089415472.JPG",
     "categories": [
       "저염식"
     ],
@@ -98874,6 +99670,7 @@ window.MENU_DATA = [
     "id": "menu_0797",
     "name": "알콩달콩전",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20200317/20200317104819_1584409699178.JPG",
     "categories": [
       "유아식",
       "저염식",
@@ -98992,6 +99789,7 @@ window.MENU_DATA = [
     "id": "menu_0798",
     "name": "통도라지양념구이",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20200317/20200317111149_1584411109592.JPG",
     "categories": [
       "저염식",
       "고혈압",
@@ -99101,6 +99899,7 @@ window.MENU_DATA = [
     "id": "menu_0799",
     "name": "삼색계란찜",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20200317/20200317111454_1584411294913.JPG",
     "categories": [
       "저염식",
       "고혈압",
@@ -99201,6 +100000,7 @@ window.MENU_DATA = [
     "id": "menu_0800",
     "name": "고구마순들깨나물",
     "dishType": "side",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20210129/20210129101744_1611883064025.JPG",
     "categories": [
       "유아식",
       "저염식",
@@ -99282,6 +100082,7 @@ window.MENU_DATA = [
     "id": "menu_0801",
     "name": "시금치토마토무침",
     "dishType": "side",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20210129/20210129103208_1611883928994.JPG",
     "categories": [
       "유아식",
       "저염식",
@@ -99376,6 +100177,7 @@ window.MENU_DATA = [
     "id": "menu_0802",
     "name": "카카오 깜빠뉴",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20210129/20210129032341_1611901421638.jpg",
     "categories": [
       "유아식",
       "저염식",
@@ -99509,6 +100311,7 @@ window.MENU_DATA = [
     "id": "menu_0803",
     "name": "곶감 베이글",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20210129/20210129043511_1611905711125.jpg",
     "categories": [
       "유아식",
       "저염식",
@@ -99620,6 +100423,7 @@ window.MENU_DATA = [
     "id": "menu_0804",
     "name": "단호박크림을 곁들인 브로콜리 베이글",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20210129/20210129044208_1611906128946.jpg",
     "categories": [
       "유아식",
       "저염식",
@@ -99725,6 +100529,7 @@ window.MENU_DATA = [
     "id": "menu_0805",
     "name": "어묵 잡채",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20210310/20210310100359_1615338239834.JPG",
     "categories": [
       "고지혈증",
       "당뇨"
@@ -99840,6 +100645,7 @@ window.MENU_DATA = [
     "id": "menu_0806",
     "name": "유부초절임",
     "dishType": "side",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20190408/20190408101726_1554686246668.jpg",
     "categories": [
       "유아식",
       "저염식",
@@ -99945,6 +100751,7 @@ window.MENU_DATA = [
     "id": "menu_0807",
     "name": "토마토 미소 된장국",
     "dishType": "soup",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20190409/20190409055824_1554800304712.jpg",
     "categories": [
       "저염식",
       "고지혈증",
@@ -100056,6 +100863,7 @@ window.MENU_DATA = [
     "id": "menu_0808",
     "name": "미역 미소국",
     "dishType": "soup",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20230309/20230309031449_1678342489136.jpg",
     "categories": [
       "유아식",
       "저염식",
@@ -100139,6 +100947,7 @@ window.MENU_DATA = [
     "id": "menu_0809",
     "name": "포두부채소잡채",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20230308/20230308054053_1678264853411.jpg",
     "categories": [
       "유아식",
       "저염식",
@@ -100271,6 +101080,7 @@ window.MENU_DATA = [
     "id": "menu_0810",
     "name": "채소말이와 고구마가지구이",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20210310/20210310023819_1615354699431.JPG",
     "categories": [
       "유아식",
       "통풍"
@@ -100453,6 +101263,7 @@ window.MENU_DATA = [
     "id": "menu_0811",
     "name": "들깨 곤약 냉채",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20210310/20210310035246_1615359166437.jpg",
     "categories": [
       "유아식",
       "저염식",
@@ -100591,6 +101402,7 @@ window.MENU_DATA = [
     "id": "menu_0812",
     "name": "요거트 단호박 샐러드",
     "dishType": "side",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20210310/20210310040220_1615359740862.JPG",
     "categories": [
       "유아식",
       "저염식",
@@ -100718,6 +101530,7 @@ window.MENU_DATA = [
     "id": "menu_0813",
     "name": "타이거새우 현미볶음밥",
     "dishType": "main",
+    "imageUrl": "https://www.foodsafetykorea.go.kr/common/ecmFileView.do?ecm_file_no=1NxSkgr98ty",
     "categories": [
       "저염식",
       "고혈압"
@@ -100834,6 +101647,7 @@ window.MENU_DATA = [
     "id": "menu_0814",
     "name": "카레크림 두부면 파스타",
     "dishType": "main",
+    "imageUrl": "https://www.foodsafetykorea.go.kr/common/ecmFileView.do?ecm_file_no=1NxSkgr9A_2",
     "categories": [
       "유아식",
       "저염식",
@@ -100967,6 +101781,7 @@ window.MENU_DATA = [
     "id": "menu_0815",
     "name": "홍합 배춧국",
     "dishType": "soup",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20190408/20190408102341_1554686621303.jpg",
     "categories": [
       "저염식",
       "고혈압",
@@ -101061,6 +101876,7 @@ window.MENU_DATA = [
     "id": "menu_0816",
     "name": "얼큰 콩나물 수제비",
     "dishType": "side",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20190408/20190408011349_1554696829756.jpg",
     "categories": [
       "저염식",
       "고혈압",
@@ -101148,6 +101964,7 @@ window.MENU_DATA = [
     "id": "menu_0817",
     "name": "낙지모듬초말이",
     "dishType": "main",
+    "imageUrl": "http://www.foodsafetykorea.go.kr/uploadimg/20200317/20200317112606_1584411966711.JPG",
     "categories": [
       "저염식",
       "고혈압"
@@ -101291,6 +102108,7 @@ window.MENU_DATA = [
     "id": "menu_0818",
     "name": "양파토마토스튜",
     "dishType": "soup",
+    "imageUrl": "https://www.foodsafetykorea.go.kr/common/ecmFileView.do?ecm_file_no=1NxSkgr9bX4",
     "categories": [
       "유아식",
       "저염식",
@@ -101381,6 +102199,7 @@ window.MENU_DATA = [
     "id": "menu_0819",
     "name": "황금팽이 비빔국수",
     "dishType": "main",
+    "imageUrl": "https://www.foodsafetykorea.go.kr/common/ecmFileView.do?ecm_file_no=1NxSkgr9cDE",
     "categories": [
       "저염식",
       "고혈압"
@@ -101533,6 +102352,7 @@ window.MENU_DATA = [
     "id": "menu_0820",
     "name": "맛살 미역줄기전",
     "dishType": "main",
+    "imageUrl": "https://www.foodsafetykorea.go.kr/common/ecmFileView.do?ecm_file_no=1NxSkgr9kug",
     "categories": [
       "저염식"
     ],
@@ -101633,6 +102453,7 @@ window.MENU_DATA = [
     "id": "menu_0821",
     "name": "매운요거트 토마토샐러드",
     "dishType": "side",
+    "imageUrl": "https://www.foodsafetykorea.go.kr/common/ecmFileView.do?ecm_file_no=1NxSkgr9nOn",
     "categories": [
       "저염식",
       "고혈압",
